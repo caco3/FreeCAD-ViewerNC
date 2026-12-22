@@ -16,7 +16,7 @@ const FcstdView = {
 	render(h) {
 		// The widget's colours follow the Nextcloud theme (light, dark, high contrast, custom colours).
 		return h('div', {
-			class: 'fcstdnc-host',
+			class: 'freecadviewernc-host',
 			style: {
 				width: '100%',
 				height: '100%',
@@ -44,20 +44,20 @@ const FcstdView = {
 		this.ui = mountViewer(this.$el, {
 			wasmUrl,
 			labels: {
-				view: t('fcstdnc', 'View'),
-				iso: t('fcstdnc', 'Isometric'),
-				front: t('fcstdnc', 'Front'),
-				back: t('fcstdnc', 'Back'),
-				top: t('fcstdnc', 'Top'),
-				bottom: t('fcstdnc', 'Bottom'),
-				left: t('fcstdnc', 'Left'),
-				right: t('fcstdnc', 'Right'),
-				fit: t('fcstdnc', 'Fit'),
-				edges: t('fcstdnc', 'Edges'),
-				wireframe: t('fcstdnc', 'Wireframe'),
-				objects: t('fcstdnc', 'Objects'),
-				preparing: t('fcstdnc', 'Preparing {label} ({done}/{total})'),
-				failed: t('fcstdnc', 'This file cannot be shown: {message}'),
+				view: t('freecadviewernc', 'View'),
+				iso: t('freecadviewernc', 'Isometric'),
+				front: t('freecadviewernc', 'Front'),
+				back: t('freecadviewernc', 'Back'),
+				top: t('freecadviewernc', 'Top'),
+				bottom: t('freecadviewernc', 'Bottom'),
+				left: t('freecadviewernc', 'Left'),
+				right: t('freecadviewernc', 'Right'),
+				fit: t('freecadviewernc', 'Fit'),
+				edges: t('freecadviewernc', 'Edges'),
+				wireframe: t('freecadviewernc', 'Wireframe'),
+				objects: t('freecadviewernc', 'Objects'),
+				preparing: t('freecadviewernc', 'Preparing {label} ({done}/{total})'),
+				failed: t('freecadviewernc', 'This file cannot be shown: {message}'),
 			},
 		})
 		try {
@@ -66,7 +66,7 @@ const FcstdView = {
 			await this.ui.load(await response.arrayBuffer())
 		} catch (e) {
 			// the widget shows the message for a broken file; this covers the download
-			console.error('fcstdnc', e)
+			console.error('freecadviewernc', e)
 		}
 	},
 	beforeDestroy() {
@@ -76,7 +76,7 @@ const FcstdView = {
 }
 
 window.OCA?.Viewer?.registerHandler({
-	id: 'fcstdnc',
+	id: 'freecadviewernc',
 	mimes: ['application/x-extension-fcstd'],
 	component: FcstdView,
 })

@@ -1,9 +1,9 @@
-# FCStdNC
+# FreeCAD-ViewerNC
 
 Opens [FreeCAD](https://www.freecad.org/) `.FCStd` files in 3D right in Nextcloud Files, like images and PDFs, and shows the picture stored in the file as thumbnail.
 
 **This is an unofficial companion app.** It is not affiliated with, endorsed by, or supported by the FreeCAD project or
-Nextcloud GmbH. Do not report problems with it to them: use the [issues of this repository](https://github.com/caco3/FCStdNC/issues).
+Nextcloud GmbH. Do not report problems with it to them: use the [issues of this repository](https://github.com/caco3/FreeCAD-ViewerNC/issues).
 It contains no FreeCAD code: it reads the file format (a zip with XML and OpenCASCADE BREP shapes) with the library
 [fcstd-js](https://github.com/caco3/fcstd-js), which renders it with three.js and a WebAssembly build of OpenCASCADE.
 
@@ -26,8 +26,8 @@ Not yet: `App::Link` objects, per-face colours, sketches and other wires, assemb
 
 ## Install
 
-Nextcloud 33–35 (the Viewer app, shipped with Nextcloud, must be enabled). Download `fcstdnc-<version>.tar.gz` from the releases,
-unpack it into `apps/` (or `custom_apps/`) and enable *FCStdNC* under *Apps*, or `php occ app:enable fcstdnc`.
+Nextcloud 33–35 (the Viewer app, shipped with Nextcloud, must be enabled). Download `freecadviewernc-<version>.tar.gz` from the releases,
+unpack it into `apps/` (or `custom_apps/`) and enable *FreeCAD-ViewerNC* under *Apps*, or `php occ app:enable freecadviewernc`.
 After an update of the files, run `php occ upgrade` (the browser shows "Update required").
 
 Installing registers the file type `application/x-extension-fcstd` for `.FCStd` in `config/mimetypemapping.json` and gives
@@ -49,7 +49,7 @@ tools/fetch-lib.sh        # clones fcstd-js next to this repository if you do no
 npm install
 npm test                  # Vitest
 vendor/bin/phpunit        # composer install first (run Composer and PHP 8.2 with the zip extension in Docker if needed)
-tools/package.sh          # build/fcstdnc-<version>.tar.gz
+tools/package.sh          # build/freecadviewernc-<version>.tar.gz
 tools/deploy.sh <ssh-host> [nextcloud-dir] [occ-prefix]
 tests/integration/run.sh  # Nextcloud 35 in Docker with the packed app: API checks and a browser test
 ```

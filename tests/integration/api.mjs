@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const NC = process.env.NC_URL || `http://localhost:${process.env.FCSTDNC_IT_PORT || 8091}`
+const NC = process.env.NC_URL || `http://localhost:${process.env.FREECADVIEWERNC_IT_PORT || 8091}`
 const ALICE = ['alice', 'Test-alice-2026']
 let failures = 0
 const check = (ok, what, detail = '') => {
@@ -61,7 +61,7 @@ check(Buffer.compare(original, back) === 0, 'the file is delivered unchanged')
 // The Viewer handler is loaded on the Files page ...
 const page = await fetch(`${NC}/index.php/apps/files/files`, { headers: { Authorization: auth(ALICE) }, redirect: 'manual' })
 const html = await page.text()
-check(/apps\/fcstdnc\/js\/fcstdnc-main\.mjs/.test(html), 'the Files page loads the FreeCAD handler')
+check(/apps\/freecadviewernc\/js\/freecadviewernc-main\.mjs/.test(html), 'the Files page loads the FreeCAD handler')
 
 // ... and on a public share page
 const share = await fetch(`${NC}/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json`, {
@@ -73,7 +73,7 @@ const token = (await share.json()).ocs?.data?.token
 check(!!token, 'a public link to demo.FCStd can be created', `HTTP ${share.status}`)
 if (token) {
 	const shared = await (await fetch(`${NC}/index.php/s/${token}`)).text()
-	check(/apps\/fcstdnc\/js\/fcstdnc-main\.mjs/.test(shared), 'the public share page loads the FreeCAD handler')
+	check(/apps\/freecadviewernc\/js\/freecadviewernc-main\.mjs/.test(shared), 'the public share page loads the FreeCAD handler')
 	const dl = Buffer.from(await (await fetch(`${NC}/index.php/s/${token}/download`)).arrayBuffer())
 	check(Buffer.compare(original, dl) === 0, 'the public link delivers the file unchanged')
 }

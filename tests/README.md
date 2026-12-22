@@ -17,7 +17,7 @@ user `alice` with the three fixtures of `tests/fixtures` in `/FreeCAD`. Results,
 `tests/integration/results/`.
 
 - Needs Docker, Node, Chrome or Chromium (`CHROME=/path/to/chrome`, default `/usr/bin/google-chrome`) and `fcstd-js` next to this repository (`tools/fetch-lib.sh`).
-- `KEEP=1` leaves the container running (log in as `alice` / `Test-alice-2026`); `SKIP_PACKAGE=1` reuses `build/fcstdnc`; `FCSTDNC_IT_PORT` changes the port.
+- `KEEP=1` leaves the container running (log in as `alice` / `Test-alice-2026`); `SKIP_PACKAGE=1` reuses `build/freecadviewernc`; `FREECADVIEWERNC_IT_PORT` changes the port.
 
 ## Browser test against another Nextcloud
 

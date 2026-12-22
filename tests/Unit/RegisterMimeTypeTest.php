@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FCStdNC\Tests\Unit;
+namespace OCA\FreeCADViewerNC\Tests\Unit;
 
-use OCA\FCStdNC\Migration\RegisterMimeType;
+use OCA\FreeCADViewerNC\Migration\RegisterMimeType;
 use OCP\Files\IMimeTypeLoader;
 use OCP\Migration\IOutput;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -20,7 +20,7 @@ class RegisterMimeTypeTest extends TestCase {
 	private RegisterMimeType $step;
 
 	protected function setUp(): void {
-		$this->dir = sys_get_temp_dir() . '/fcstdnc-test-' . bin2hex(random_bytes(4)) . '/';
+		$this->dir = sys_get_temp_dir() . '/freecadviewernc-test-' . bin2hex(random_bytes(4)) . '/';
 		mkdir($this->dir);
 		\OC::$configDir = $this->dir;
 		$this->loader = $this->createMock(IMimeTypeLoader::class);

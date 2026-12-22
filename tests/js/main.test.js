@@ -14,7 +14,7 @@ describe('Viewer handler', () => {
 
 	it('registers the FreeCAD file type', () => {
 		expect(handlers).toHaveLength(1)
-		expect(handlers[0].id).toBe('fcstdnc')
+		expect(handlers[0].id).toBe('freecadviewernc')
 		expect(handlers[0].mimes).toEqual(['application/x-extension-fcstd'])
 	})
 

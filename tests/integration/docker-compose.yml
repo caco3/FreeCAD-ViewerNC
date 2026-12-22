@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Test system for FCStdNC: a Nextcloud with the packaged app. Started by tests/integration/run.sh.
-name: fcstdnc-it
+# Test system for FreeCAD-ViewerNC: a Nextcloud with the packaged app. Started by tests/integration/run.sh.
+name: freecadviewernc-it
 
 services:
   nextcloud:
@@ -9,12 +9,12 @@ services:
       SQLITE_DATABASE: nextcloud
       NEXTCLOUD_ADMIN_USER: admin
       NEXTCLOUD_ADMIN_PASSWORD: Test-Admin-2026
-      NEXTCLOUD_TRUSTED_DOMAINS: localhost localhost:${FCSTDNC_IT_PORT:-8091} nextcloud
+      NEXTCLOUD_TRUSTED_DOMAINS: localhost localhost:${FREECADVIEWERNC_IT_PORT:-8091} nextcloud
     ports:
-      - "127.0.0.1:${FCSTDNC_IT_PORT:-8091}:80"
+      - "127.0.0.1:${FREECADVIEWERNC_IT_PORT:-8091}:80"
     volumes:
       # The packaged app (tools/package.sh), as it would be installed from the App Store.
-      - ../../build/fcstdnc:/var/www/html/custom_apps/fcstdnc:ro
+      - ../../build/freecadviewernc:/var/www/html/custom_apps/freecadviewernc:ro
       - ../fixtures:/fixtures:ro
       - ./setup.sh:/setup.sh:ro
     healthcheck:

@@ -4,12 +4,12 @@
 # and files (setup.sh), then runs the API checks (api.mjs) and the browser test
 # (../ui/smoke.mjs, needs Chrome or Chromium; CHROME=/path overrides /usr/bin/google-chrome).
 # KEEP=1 leaves the container running (http://localhost:8091, alice / Test-alice-2026);
-# SKIP_PACKAGE=1 uses the existing build/fcstdnc.
+# SKIP_PACKAGE=1 uses the existing build/freecadviewernc.
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
 COMPOSE=(docker compose -f "$HERE/docker-compose.yml")
-export FCSTDNC_IT_PORT=${FCSTDNC_IT_PORT:-8091}
+export FREECADVIEWERNC_IT_PORT=${FREECADVIEWERNC_IT_PORT:-8091}
 RESULTS=$HERE/results
 rm -rf "$RESULTS" && mkdir -p "$RESULTS"
 
@@ -25,7 +25,7 @@ echo "## API" | tee "$RESULTS/results.md"
 node "$HERE/api.mjs" 2>&1 | tee -a "$RESULTS/results.md"
 [ "${PIPESTATUS[0]}" -eq 0 ] || STATUS=1
 echo "## Browser" | tee -a "$RESULTS/results.md"
-NC_URL=http://localhost:$FCSTDNC_IT_PORT NC_USER=alice NC_PASS=Test-alice-2026 DIR=/FreeCAD SHOTS="$RESULTS/screenshots" \
+NC_URL=http://localhost:$FREECADVIEWERNC_IT_PORT NC_USER=alice NC_PASS=Test-alice-2026 DIR=/FreeCAD SHOTS="$RESULTS/screenshots" \
 	node "$ROOT/tests/ui/smoke.mjs" 2>&1 | tee -a "$RESULTS/results.md"
 [ "${PIPESTATUS[0]}" -eq 0 ] || STATUS=1
 

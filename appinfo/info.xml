@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
-    <id>fcstdnc</id>
-    <name>FCStdNC</name>
+    <id>freecadviewernc</id>
+    <name>FreeCAD-ViewerNC</name>
     <summary>View FreeCAD (.FCStd) files in 3D directly in Nextcloud Files</summary>
     <description><![CDATA[Opens **FreeCAD** documents (`.FCStd`) in Nextcloud's file viewer, like images and PDFs, and shows the preview picture stored in the file as thumbnail in the file list.
 
@@ -16,14 +16,14 @@ Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI ass
     <version>0.0.0</version>
     <licence>AGPL-3.0-or-later</licence>
     <author homepage="https://github.com/caco3">CaCO3</author>
-    <namespace>FCStdNC</namespace>
+    <namespace>FreeCADViewerNC</namespace>
     <category>multimedia</category>
     <category>files</category>
-    <website>https://github.com/caco3/FCStdNC</website>
-    <bugs>https://github.com/caco3/FCStdNC/issues</bugs>
-    <repository type="git">https://github.com/caco3/FCStdNC.git</repository>
-    <screenshot>https://raw.githubusercontent.com/caco3/FCStdNC/main/docs/screenshots/viewer.png</screenshot>
-    <screenshot>https://raw.githubusercontent.com/caco3/FCStdNC/main/docs/screenshots/files.png</screenshot>
+    <website>https://github.com/caco3/FreeCAD-ViewerNC</website>
+    <bugs>https://github.com/caco3/FreeCAD-ViewerNC/issues</bugs>
+    <repository type="git">https://github.com/caco3/FreeCAD-ViewerNC.git</repository>
+    <screenshot>https://raw.githubusercontent.com/caco3/FreeCAD-ViewerNC/main/docs/screenshots/viewer.png</screenshot>
+    <screenshot>https://raw.githubusercontent.com/caco3/FreeCAD-ViewerNC/main/docs/screenshots/files.png</screenshot>
     <dependencies>
         <php min-version="8.2"/>
         <lib>zip</lib>
@@ -31,10 +31,10 @@ Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI ass
     </dependencies>
     <repair-steps>
         <post-migration>
-            <step>OCA\FCStdNC\Migration\RegisterMimeType</step>
+            <step>OCA\FreeCADViewerNC\Migration\RegisterMimeType</step>
         </post-migration>
         <install>
-            <step>OCA\FCStdNC\Migration\RegisterMimeType</step>
+            <step>OCA\FreeCADViewerNC\Migration\RegisterMimeType</step>
         </install>
     </repair-steps>
 </info>

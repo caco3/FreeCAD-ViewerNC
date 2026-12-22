@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FCStdNC\Tests\Unit;
+namespace OCA\FreeCADViewerNC\Tests\Unit;
 
-use OCA\FCStdNC\Preview\FcstdPreview;
+use OCA\FreeCADViewerNC\Preview\FcstdPreview;
 use PHPUnit\Framework\TestCase;
 
 class FcstdPreviewTest extends TestCase {

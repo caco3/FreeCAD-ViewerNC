@@ -39,10 +39,10 @@ jobs:
         run: |
           sudo apt-get install -y -qq libxml2-utils >/dev/null
           curl -sSfo "$RUNNER_TEMP/info.xsd" https://apps.nextcloud.com/schema/apps/info.xsd
-          xmllint --noout --schema "$RUNNER_TEMP/info.xsd" build/fcstdnc/appinfo/info.xml
+          xmllint --noout --schema "$RUNNER_TEMP/info.xsd" build/freecadviewernc/appinfo/info.xml
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           notes=$(awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## " v "( |$)" {on=1; next} /^## / {on=0} on' CHANGELOG.md)
-          gh release create "$GITHUB_REF_NAME" build/fcstdnc-*.tar.gz --title "$GITHUB_REF_NAME" --notes "$notes"
+          gh release create "$GITHUB_REF_NAME" build/freecadviewernc-*.tar.gz --title "$GITHUB_REF_NAME" --notes "$notes"

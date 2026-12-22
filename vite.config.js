@@ -3,7 +3,7 @@
 import { createAppConfig } from '@nextcloud/vite-config'
 import { fileURLToPath } from 'node:url'
 
-const appName = 'fcstdnc'
+const appName = 'freecadviewernc'
 
 export default createAppConfig({
 	main: 'src/main.js',

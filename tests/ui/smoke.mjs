@@ -33,12 +33,12 @@ page.setDefaultNavigationTimeout(120_000)
 const errors = []
 // Uncaught errors of this app (other apps of the test system have their own: e.g. the recommendations app gets a 401)
 page.on('pageerror', (e) => {
-	if (/fcstd|wasm|eval/i.test(e.message) || /fcstdnc/.test(e.stack || '')) errors.push(e.message)
+	if (/fcstd|wasm|eval/i.test(e.message) || /freecadviewernc/.test(e.stack || '')) errors.push(e.message)
 })
 // Console errors of this app and CSP violations (the test VM has unrelated noise from other apps).
 page.on('console', (m) => {
 	const text = m.text()
-	if (m.type() === 'error' && (/fcstd|wasm|script-src|unsafe-eval/i.test(text) || /fcstdnc/.test(m.location()?.url || ''))) errors.push(text)
+	if (m.type() === 'error' && (/fcstd|wasm|script-src|unsafe-eval/i.test(text) || /freecadviewernc/.test(m.location()?.url || ''))) errors.push(text)
 })
 
 // The test VM's login form cannot be driven headless: log in with basic auth once, then use the session cookie.

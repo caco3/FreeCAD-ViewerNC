@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FCStdNC\Migration;
+namespace OCA\FreeCADViewerNC\Migration;
 
-use OCA\FCStdNC\AppInfo\Application;
+use OCA\FreeCADViewerNC\AppInfo\Application;
 use OCP\Files\IMimeTypeLoader;
 use OCP\Migration\IOutput;
 use OCP\Migration\IRepairStep;

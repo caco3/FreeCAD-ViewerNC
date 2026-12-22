@@ -1,4 +1,4 @@
-# FreeCAD Viewer for Nextcloud
+# FCStdNC
 
 Opens FreeCAD `.FCStd` files in Nextcloud's file viewer (the modal that shows images and PDFs) and uses the picture stored in the file as thumbnail in the file list.
 The 3D view is [fcstd-js](../fcstd-js) and runs entirely in the browser: the server only delivers the file.
@@ -14,7 +14,7 @@ Needs the Viewer app (shipped with Nextcloud). Nextcloud 33–35.
 ## Build and install
 ```
 npm install
-tools/package.sh          # build/fcstdviewer-<version>.tar.gz, unpack into apps/ or custom_apps/
+tools/package.sh          # build/fcstdnc-<version>.tar.gz, unpack into apps/ or custom_apps/
 tools/deploy.sh <ssh-host> [nextcloud-dir] [occ-prefix]
 ```
 The version comes from git tags (`tools/version.sh`), as in AegisNC.

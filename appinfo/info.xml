@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
-    <id>fcstdviewer</id>
-    <name>FreeCAD Viewer</name>
+    <id>fcstdnc</id>
+    <name>FCStdNC</name>
     <summary>View FreeCAD (.FCStd) files in 3D directly in Nextcloud Files</summary>
     <description><![CDATA[Opens **FreeCAD** documents (`.FCStd`) in Nextcloud's file viewer, like images and PDFs, and shows the preview picture stored in the file as thumbnail in the file list.
 
@@ -16,7 +16,7 @@ Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI ass
     <version>0.0.0</version>
     <licence>AGPL-3.0-or-later</licence>
     <author homepage="https://github.com/caco3">CaCO3</author>
-    <namespace>FCStdViewer</namespace>
+    <namespace>FCStdNC</namespace>
     <category>multimedia</category>
     <category>files</category>
     <dependencies>
@@ -25,10 +25,10 @@ Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI ass
     </dependencies>
     <repair-steps>
         <install>
-            <step>OCA\FCStdViewer\Migration\RegisterMimeType</step>
+            <step>OCA\FCStdNC\Migration\RegisterMimeType</step>
         </install>
         <post-migration>
-            <step>OCA\FCStdViewer\Migration\RegisterMimeType</step>
+            <step>OCA\FCStdNC\Migration\RegisterMimeType</step>
         </post-migration>
     </repair-steps>
 </info>

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FCStdViewer\AppInfo;
+namespace OCA\FCStdNC\AppInfo;
 
-use OCA\FCStdViewer\Listener\LoadViewerListener;
-use OCA\FCStdViewer\Preview\FcstdPreview;
+use OCA\FCStdNC\Listener\LoadViewerListener;
+use OCA\FCStdNC\Preview\FcstdPreview;
 use OCA\Viewer\Event\LoadViewer;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
@@ -15,7 +15,7 @@ use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
 
 class Application extends App implements IBootstrap {
-	public const APP_ID = 'fcstdviewer';
+	public const APP_ID = 'fcstdnc';
 	public const MIME_TYPE = 'application/x-extension-fcstd';
 
 	public function __construct() {

@@ -14,7 +14,7 @@ const FcstdView = {
 	},
 	data: () => ({ ui: null, gone: false }),
 	render(h) {
-		return h('div', { class: 'fcstdviewer-host', style: { width: '100%', height: '100%' } })
+		return h('div', { class: 'fcstdnc-host', style: { width: '100%', height: '100%' } })
 	},
 	async mounted() {
 		// The Viewer shows its spinner until a handler reports that it is loaded; the widget has its own progress note.
@@ -29,20 +29,20 @@ const FcstdView = {
 		this.ui = mountViewer(this.$el, {
 			wasmUrl,
 			labels: {
-				view: t('fcstdviewer', 'View'),
-				iso: t('fcstdviewer', 'Isometric'),
-				front: t('fcstdviewer', 'Front'),
-				back: t('fcstdviewer', 'Back'),
-				top: t('fcstdviewer', 'Top'),
-				bottom: t('fcstdviewer', 'Bottom'),
-				left: t('fcstdviewer', 'Left'),
-				right: t('fcstdviewer', 'Right'),
-				fit: t('fcstdviewer', 'Fit'),
-				edges: t('fcstdviewer', 'Edges'),
-				wireframe: t('fcstdviewer', 'Wireframe'),
-				objects: t('fcstdviewer', 'Objects'),
-				preparing: t('fcstdviewer', 'Preparing {label} ({done}/{total})'),
-				failed: t('fcstdviewer', 'This file cannot be shown: {message}'),
+				view: t('fcstdnc', 'View'),
+				iso: t('fcstdnc', 'Isometric'),
+				front: t('fcstdnc', 'Front'),
+				back: t('fcstdnc', 'Back'),
+				top: t('fcstdnc', 'Top'),
+				bottom: t('fcstdnc', 'Bottom'),
+				left: t('fcstdnc', 'Left'),
+				right: t('fcstdnc', 'Right'),
+				fit: t('fcstdnc', 'Fit'),
+				edges: t('fcstdnc', 'Edges'),
+				wireframe: t('fcstdnc', 'Wireframe'),
+				objects: t('fcstdnc', 'Objects'),
+				preparing: t('fcstdnc', 'Preparing {label} ({done}/{total})'),
+				failed: t('fcstdnc', 'This file cannot be shown: {message}'),
 			},
 		})
 		try {
@@ -51,7 +51,7 @@ const FcstdView = {
 			await this.ui.load(await response.arrayBuffer())
 		} catch (e) {
 			// the widget shows the message for a broken file; this covers the download
-			console.error('fcstdviewer', e)
+			console.error('fcstdnc', e)
 		}
 	},
 	beforeDestroy() {
@@ -61,7 +61,7 @@ const FcstdView = {
 }
 
 window.OCA?.Viewer?.registerHandler({
-	id: 'fcstdviewer',
+	id: 'fcstdnc',
 	mimes: ['application/x-extension-fcstd'],
 	component: FcstdView,
 })

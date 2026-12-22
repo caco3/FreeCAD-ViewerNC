@@ -1,14 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Browser test against a running Nextcloud with the app enabled: opens a .FCStd file from the file list
-// in the Viewer, checks that the 3D view and the object tree appear, and takes screenshots.
-//   NC_URL=http://localhost:8081 NC_USER=admin NC_PASS=... FILE=p.FCStd node tests/ui/smoke.mjs
+// Browser test against a running Nextcloud with the app enabled and tests/fixtures/demo.FCStd in the user's files
+// (tools/make-demo-fcstd.py): the file is opened from the file list in the Viewer, the 3D view and the object tree
+// are checked, and screenshots are taken.
+//   NC_URL=http://localhost:8081 NC_USER=admin NC_PASS=... DIR=/FreeCAD FILE=demo.FCStd node tests/ui/smoke.mjs
 import { mkdirSync } from 'node:fs'
 import puppeteer from 'puppeteer-core'
 
 const NC = process.env.NC_URL || 'http://localhost:8081'
 const USER = process.env.NC_USER || 'admin'
 const PASS = process.env.NC_PASS
-const FILE = process.env.FILE || 'p.FCStd'
+const FILE = process.env.FILE || 'demo.FCStd'
+// The folder with the file: the file list only renders the rows in view.
+const DIR = process.env.DIR || '/'
 const SHOTS = process.env.SHOTS || 'build/shots'
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 let failures = 0
@@ -29,8 +32,10 @@ page.setDefaultTimeout(60_000)
 page.setDefaultNavigationTimeout(120_000)
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
+// Console errors of this app and CSP violations (the test VM has unrelated noise from other apps).
 page.on('console', (m) => {
-	if (m.type() === 'error' && /fcstd|wasm|script-src/i.test(m.text())) errors.push(m.text())
+	const text = m.text()
+	if (m.type() === 'error' && (/fcstd|wasm|script-src|unsafe-eval/i.test(text) || /fcstdnc/.test(m.location()?.url || ''))) errors.push(text)
 })
 
 // The test VM's login form cannot be driven headless: log in with basic auth once, then use the session cookie.
@@ -46,22 +51,37 @@ async function open(path, selector) {
 	}
 }
 
-await open('/index.php/apps/files/files', '.files-list, [data-cy-files-content]')
-await sleep(5000)
+await open('/index.php/apps/files/files?dir=' + encodeURIComponent(DIR), '.files-list, [data-cy-files-content]')
+
+// The file list shows the picture stored in the file
+const rowSelector = `[data-cy-files-list-row-name="${FILE}"]`
+await page.waitForSelector(rowSelector)
+await sleep(3000)
+check(await page.$eval(rowSelector, (row) => !!row.querySelector('img[src*="preview"]')), 'the file list shows the thumbnail from the file')
 await page.screenshot({ path: `${SHOTS}/files.png` })
 
-// Click the file in the list, as a user does
-const row = `[data-cy-files-list-row-name="${FILE}"] [data-cy-files-list-row-name-link], [data-cy-files-list-row-name="${FILE}"] .files-list__row-name-link`
-await page.waitForSelector(row)
-await page.click(row)
-await page.waitForSelector('.fcstd canvas', { timeout: 60_000 }).catch(() => {})
-check(!!(await page.$('.fcstd canvas')), 'the 3D view opens in the Viewer')
-await page.waitForSelector('.fcstd .tree .row', { timeout: 60_000 }).catch(() => {})
-check((await page.$$('.fcstd .tree .row')).length > 0, 'the object tree is shown')
-await sleep(4000)
-const note = await page.$('.fcstd .note.error')
-check(!note, 'no error message')
+// Click the file, as a user does
+await page.click(`${rowSelector} [data-cy-files-list-row-name-link], ${rowSelector} .files-list__row-name-link`)
+await page.waitForSelector('.fcstd-ui canvas', { timeout: 60_000 }).catch(() => {})
+check(!!(await page.$('.fcstd-ui canvas')), 'the 3D view opens in the Viewer')
+await page.waitForSelector('.fcstd-tree .fcstd-row', { timeout: 60_000 }).catch(() => {})
+const labels = await page.$$eval('.fcstd-tree .fcstd-label', (els) => els.map((e) => e.textContent))
+check(['Demo assembly', 'Plate', 'Pin', 'Hidden cube'].every((l) => labels.includes(l)), 'the object tree follows the FreeCAD groups: ' + labels.join(', '))
+
+const state = () => page.$$eval('.fcstd-tree .fcstd-row', (rows) => Object.fromEntries(rows.map((r) => [r.querySelector('.fcstd-label').textContent, r.querySelector('input').checked])))
+const before = await state()
+check(before.Plate && before.Pin && !before['Hidden cube'], 'default visibility comes from the file')
+await sleep(3000)
+check(!(await page.$('.fcstd-note.error')), 'no error message')
 await page.screenshot({ path: `${SHOTS}/viewer.png` })
+
+// Switch the hidden cube on: its shape is converted on demand
+for (const row of await page.$$('.fcstd-tree .fcstd-row')) {
+	if ((await row.$eval('.fcstd-label', (e) => e.textContent)) === 'Hidden cube') await (await row.$('input')).click()
+}
+await sleep(3000)
+check((await state())['Hidden cube'] === true, 'a hidden object can be switched on')
+check(!(await page.$('.fcstd-note.error')), 'still no error message')
 check(errors.length === 0, 'no errors in the console' + (errors.length ? ': ' + errors.join(' | ') : ''))
 
 await browser.close()

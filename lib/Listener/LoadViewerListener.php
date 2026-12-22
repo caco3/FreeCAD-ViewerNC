@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FCStdViewer\Listener;
+namespace OCA\FCStdNC\Listener;
 
-use OCA\FCStdViewer\AppInfo\Application;
+use OCA\FCStdNC\AppInfo\Application;
 use OCA\Viewer\Event\LoadViewer;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;

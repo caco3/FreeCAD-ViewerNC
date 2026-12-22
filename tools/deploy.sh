@@ -3,19 +3,19 @@
 # Packs the app (tools/package.sh), copies it to a Nextcloud over SSH and enables it.
 # Usage: tools/deploy.sh <ssh-host> [nextcloud-dir] [occ-prefix]
 #   tools/deploy.sh me@cloud.example.org www/nextcloud
-# FCSTDVIEWER_SSH overrides the ssh command (e.g. "ssh -p 2222 -i key"). With occ-prefix "sudo -u www-data"
+# FCSTDNC_SSH overrides the ssh command (e.g. "ssh -p 2222 -i key"). With occ-prefix "sudo -u www-data"
 # the files are copied as the SSH user to a temporary folder and moved into place with that prefix.
 set -euo pipefail
 
-HOST=${1:-${FCSTDVIEWER_DEPLOY_HOST:-}}
+HOST=${1:-${FCSTDNC_DEPLOY_HOST:-}}
 if [ -z "$HOST" ]; then
 	echo "Usage: $0 <ssh-host> [nextcloud-dir] [occ-prefix]" >&2
 	exit 1
 fi
 NC_DIR=${2:-www/nextcloud}
 PREFIX=${3:-}
-SSH=${FCSTDVIEWER_SSH:-ssh}
-APP_ID=fcstdviewer
+SSH=${FCSTDNC_SSH:-ssh}
+APP_ID=fcstdnc
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
 # The version comes from git: uncommitted changes would be deployed under the version of the last commit,
@@ -26,7 +26,7 @@ if [ -n "$(git -C "$ROOT" status --porcelain)" ] && [ "${ALLOW_DIRTY:-}" != 1 ];
 fi
 # The packed app (version from git written into appinfo/info.xml), not the source tree.
 (cd "$ROOT" && tools/package.sh >/dev/null)
-SRC=$ROOT/build/fcstdviewer/
+SRC=$ROOT/build/fcstdnc/
 
 if [ -z "$PREFIX" ]; then
 	rsync -rlt --delete --chmod=D755,F644 -e "$SSH" "$SRC" "$HOST:$NC_DIR/apps/$APP_ID/"

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FCStdViewer\Preview;
+namespace OCA\FCStdNC\Preview;
 
 use OCP\Files\File;
 use OCP\Files\FileInfo;
@@ -69,7 +69,7 @@ class FcstdPreview implements IProviderV2 {
 			$image->scaleDownToFit($maxX, $maxY);
 			return $image;
 		} catch (\Throwable $e) {
-			$this->logger->debug('FreeCAD thumbnail failed: ' . $e->getMessage(), ['app' => 'fcstdviewer']);
+			$this->logger->debug('FreeCAD thumbnail failed: ' . $e->getMessage(), ['app' => 'fcstdnc']);
 			return null;
 		} finally {
 			$this->tempManager->clean();

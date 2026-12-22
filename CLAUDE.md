@@ -1,6 +1,6 @@
-# fcstd-viewer-nextcloud – notes for AI assistants
+# FCStdNC – notes for AI assistants
 
-Nextcloud app `fcstdviewer` (namespace `OCA\FCStdViewer`): Viewer-app handler for `.FCStd`. Part of three repos:
+Nextcloud app `fcstdnc` (namespace `OCA\FCStdNC`): Viewer-app handler for `.FCStd`. Part of three repos:
 `fcstd-js` (library: parser + three.js scene), `fcstd-viewer-web` (standalone viewer), this one (Nextcloud).
 Rendering logic belongs in fcstd-js, not here; this repo only has the Nextcloud glue (`lib/`) and the Vue shell (`src/`).
 

@@ -14,7 +14,22 @@ const FcstdView = {
 	},
 	data: () => ({ ui: null, gone: false }),
 	render(h) {
-		return h('div', { class: 'fcstdnc-host', style: { width: '100%', height: '100%' } })
+		// The widget's colours follow the Nextcloud theme (light, dark, high contrast, custom colours).
+		return h('div', {
+			class: 'fcstdnc-host',
+			style: {
+				width: '100%',
+				height: '100%',
+				'--fcstd-bg': 'var(--color-main-background)',
+				'--fcstd-fg': 'var(--color-main-text)',
+				'--fcstd-muted': 'var(--color-text-maxcontrast)',
+				'--fcstd-panel': 'var(--color-main-background)',
+				'--fcstd-border': 'var(--color-border-dark)',
+				'--fcstd-accent': 'var(--color-primary-element)',
+				'--fcstd-accent-text': 'var(--color-primary-element-text)',
+				'--fcstd-radius': 'var(--border-radius-large, 12px)',
+			},
+		})
 	},
 	async mounted() {
 		// The Viewer shows its spinner until a handler reports that it is loaded; the widget has its own progress note.

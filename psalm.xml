@@ -15,6 +15,24 @@
 			<directory name="vendor" />
 		</ignoreFiles>
 	</projectFiles>
+	<issueHandlers>
+		<MissingDependency>
+			<errorLevel type="suppress">
+				<!-- OCP\Image extends OC\Image, which is core-internal and not in the public API package. -->
+				<file name="lib/Preview/FcstdPreview.php" />
+			</errorLevel>
+		</MissingDependency>
+		<UndefinedMethod>
+			<errorLevel type="suppress">
+				<!-- the methods of OC\Image, see above -->
+				<file name="lib/Preview/FcstdPreview.php" />
+			</errorLevel>
+		</UndefinedMethod>
+	</issueHandlers>
+	<stubs>
+		<file name="tests/stubs/oc.php" />
+		<file name="tests/stubs/viewer.php" />
+	</stubs>
 	<extraFiles>
 		<directory name="vendor/nextcloud/ocp" />
 	</extraFiles>

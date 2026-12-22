@@ -9,8 +9,8 @@ namespace OCA\FCStdNC\Preview;
 use OCP\Files\File;
 use OCP\Files\FileInfo;
 use OCP\IImage;
-use OCP\ITempManager;
 use OCP\Image;
+use OCP\ITempManager;
 use OCP\Preview\IProviderV2;
 use Psr\Log\LoggerInterface;
 
@@ -39,6 +39,19 @@ class FcstdPreview implements IProviderV2 {
 		return $file->getSize() > 0 && $file->getSize() <= self::MAX_SIZE && class_exists(\ZipArchive::class);
 	}
 
+	/**
+	 * The PNG stored in a .FCStd file (a zip), or null when there is none or the file is no zip.
+	 */
+	public static function thumbnailPng(string $path): ?string {
+		$zip = new \ZipArchive();
+		if ($zip->open($path, \ZipArchive::RDONLY) !== true) {
+			return null;
+		}
+		$png = $zip->getFromName(self::THUMBNAIL);
+		$zip->close();
+		return is_string($png) && str_starts_with($png, "\x89PNG") ? $png : null;
+	}
+
 	#[\Override]
 	public function getThumbnail(File $file, int $maxX, int $maxY): ?IImage {
 		$tmp = $this->tempManager->getTemporaryFile('.zip');
@@ -52,13 +65,8 @@ class FcstdPreview implements IProviderV2 {
 			fclose($in);
 			fclose($out);
 
-			$zip = new \ZipArchive();
-			if ($zip->open($tmp) !== true) {
-				return null;
-			}
-			$png = $zip->getFromName(self::THUMBNAIL);
-			$zip->close();
-			if ($png === false || $png === '') {
+			$png = self::thumbnailPng($tmp);
+			if ($png === null) {
 				return null;
 			}
 			$image = new Image();

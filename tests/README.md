@@ -1,0 +1,25 @@
+# Tests
+
+| What | Command | Covers |
+|---|---|---|
+| JavaScript | `npm test` | the Viewer handler (registered for the FreeCAD file type, Vue 2 component, tells the Viewer it is loaded, theme variables, no Viewer app = no error) |
+| PHP | `vendor/bin/phpunit` | thumbnail from the zip (picture inside, none inside, no zip, not a PNG), file type step (creates/merges `mimetypemapping.json`, idempotent, invalid JSON or unwritable config reported and left alone) |
+| End to end | `tests/integration/run.sh` | everything below, in Docker (Nextcloud 35 with the packed app); also runs in GitHub CI |
+| API | `tests/integration/api.mjs` (started by `run.sh`) | `.FCStd` files get the FreeCAD type (also upper case, also when uploaded later), thumbnail is the stored 64 × 64 picture, none for files without picture or no zip, file delivered unchanged, Viewer handler loaded on the Files page and on public share pages |
+| Browser | `NC_URL=… NC_USER=… NC_PASS=… DIR=/FreeCAD node tests/ui/smoke.mjs` | thumbnail in the file list, click opens the 3D view in the Viewer (software WebGL in headless Chrome), tree follows the groups, default visibility from the file, hidden object switched on, no errors or CSP violations |
+
+The library has its own tests (parser, tessellation with the real OpenCASCADE module): `fcstd-js`.
+
+## End to end
+
+`tests/integration/run.sh` packs the app, starts `nextcloud:35-apache` (SQLite) on http://localhost:8091 and runs `setup.sh` in it:
+user `alice` with the three fixtures of `tests/fixtures` in `/FreeCAD`. Results, screenshots and (on failure) the logs land in
+`tests/integration/results/`.
+
+- Needs Docker, Node, Chrome or Chromium (`CHROME=/path/to/chrome`, default `/usr/bin/google-chrome`) and `fcstd-js` next to this repository (`tools/fetch-lib.sh`).
+- `KEEP=1` leaves the container running (log in as `alice` / `Test-alice-2026`); `SKIP_PACKAGE=1` reuses `build/fcstdnc`; `FCSTDNC_IT_PORT` changes the port.
+
+## Browser test against another Nextcloud
+
+Needs the app enabled and `tests/fixtures/demo.FCStd` in the user's files (folder `DIR`). It only reads; it does not change settings.
+Without `SHOTS` the screenshots go to `build/shots`. The test VM's login form cannot be driven headless: the test logs in with basic auth once.

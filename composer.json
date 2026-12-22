@@ -9,7 +9,11 @@
 			"OCA\\FCStdNC\\Tests\\": "tests/",
 			"OCP\\": "vendor/nextcloud/ocp/OCP/",
 			"NCU\\": "vendor/nextcloud/ocp/NCU/"
-		}
+		},
+		"files": [
+			"tests/stubs/oc.php",
+			"tests/stubs/viewer.php"
+		]
 	},
 	"require-dev": {
 		"nextcloud/coding-standard": "^1.3",

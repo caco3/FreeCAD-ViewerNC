@@ -1,0 +1,19 @@
+{
+    "translations": {
+        "Back": "Hinten",
+        "Bottom": "Unten",
+        "Edges": "Kanten",
+        "Fit": "Einpassen",
+        "Front": "Vorne",
+        "Isometric": "Isometrisch",
+        "Left": "Links",
+        "Objects": "Objekte",
+        "Preparing {label} ({done}/{total})": "{label} wird aufbereitet ({done}/{total})",
+        "Right": "Rechts",
+        "This file cannot be shown: {message}": "Diese Datei kann nicht angezeigt werden: {message}",
+        "Top": "Oben",
+        "View": "Ansicht",
+        "Wireframe": "Drahtgitter"
+    },
+    "pluralForm": "nplurals=2; plural=(n != 1);"
+}

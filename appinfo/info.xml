@@ -19,8 +19,12 @@ Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI ass
     <namespace>FCStdNC</namespace>
     <category>multimedia</category>
     <category>files</category>
+    <website>https://github.com/caco3/FCStdNC</website>
+    <bugs>https://github.com/caco3/FCStdNC/issues</bugs>
+    <repository type="git">https://github.com/caco3/FCStdNC.git</repository>
     <dependencies>
         <php min-version="8.2"/>
+        <lib>zip</lib>
         <nextcloud min-version="33" max-version="35"/>
     </dependencies>
     <repair-steps>

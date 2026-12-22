@@ -58,3 +58,8 @@ See [tests/README.md](tests/README.md) and [CLAUDE.md](CLAUDE.md). The version c
 The same 3D view as a standalone web page: [fcstd-viewer-web](https://github.com/caco3/fcstd-viewer-web).
 
 Licence AGPL-3.0-or-later. three.js (MIT), JSZip (MIT), occt-import-js (LGPL-2.1) and OpenCASCADE (LGPL-2.1 with exception) are bundled in the built app; their licence texts are in `js/*.license`.
+
+## GitHub Actions
+`CI` (PHP 8.2–8.4: lint, unit tests, php-cs-fixer, Psalm; frontend: ESLint, tests, package, App Store schema check), `Integration` (Nextcloud 35 in Docker),
+`Release` (tag `v*`: package attached to a GitHub release) and `App Store` (by hand). They fetch the library with `tools/fetch-lib.sh`;
+while `fcstd-js` is private, add a read-only token for it as repository secret `FCSTD_JS_TOKEN`.

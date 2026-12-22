@@ -25,6 +25,8 @@ jobs:
           node-version: 22
           cache: npm
       - name: Fetch the fcstd-js library (version in FCSTD_JS_REF)
+        env:
+          FCSTD_JS_TOKEN: ${{ secrets.FCSTD_JS_TOKEN }}
         run: tools/fetch-lib.sh
       - run: npm ci
       - run: tests/integration/run.sh

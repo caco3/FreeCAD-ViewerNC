@@ -11,5 +11,7 @@ if [ -d "$LIB" ]; then
 	echo "Using $(cd "$LIB" && pwd) (not touched)"
 	exit 0
 fi
-git clone --quiet --depth 1 --branch "$REF" https://github.com/caco3/fcstd-js "$LIB"
+# FCSTD_JS_TOKEN: only needed while fcstd-js is a private repository
+URL=https://${FCSTD_JS_TOKEN:+x-access-token:$FCSTD_JS_TOKEN@}github.com/caco3/fcstd-js
+git clone --quiet --depth 1 --branch "$REF" "$URL" "$LIB"
 echo "Cloned fcstd-js $REF"

@@ -31,7 +31,10 @@ const page = await browser.newPage()
 page.setDefaultTimeout(60_000)
 page.setDefaultNavigationTimeout(120_000)
 const errors = []
-page.on('pageerror', (e) => errors.push(e.message))
+// Uncaught errors of this app (other apps of the test system have their own: e.g. the recommendations app gets a 401)
+page.on('pageerror', (e) => {
+	if (/fcstd|wasm|eval/i.test(e.message) || /fcstdnc/.test(e.stack || '')) errors.push(e.message)
+})
 // Console errors of this app and CSP violations (the test VM has unrelated noise from other apps).
 page.on('console', (m) => {
 	const text = m.text()

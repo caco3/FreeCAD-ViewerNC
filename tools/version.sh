@@ -11,15 +11,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-describe=$(git describe --tags --long --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null) || {
-	echo "No version tag v<x.y.z> found in the git history (a shallow clone needs fetch-depth: 0)." >&2
-	exit 1
-}
-# v0.2.0-3-g5ff6662
-tag=${describe%-*-g*}
-tag=${tag#v}
-rest=${describe#"v$tag-"}
-count=${rest%%-g*}
+if describe=$(git describe --tags --long --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null); then
+	# v0.2.0-3-g5ff6662
+	tag=${describe%-*-g*}
+	tag=${tag#v}
+	rest=${describe#"v$tag-"}
+	count=${rest%%-g*}
+else
+	# No release tag yet (before the first release): 0.0.0 plus all commits
+	tag=0.0.0
+	count=$(git rev-list --count HEAD)
+fi
 hash=$(git rev-parse --short=8 HEAD)
 
 case "${1:-}" in

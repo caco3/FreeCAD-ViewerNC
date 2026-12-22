@@ -24,7 +24,7 @@ Same conventions as AegisNC and JoplinNC (`../AegisNC`, `../JoplinNC`): tooling,
 - Keep `appinfo/info.xml` valid against the App Store schema; changes go under `## [Unreleased]` in CHANGELOG.md. Versions come from git only
   (`tools/version.sh`): tag `v<x.y.z>` gives x.y.z, later commits x.y.z-<commits>; never set a version in `appinfo/info.xml` (it stays 0.0.0).
   Every commit is an upgrade: run `occ upgrade` after deploying. A release is a CHANGELOG section plus an annotated tag, pushed only when
-  the user asks. No tag exists except the local development tag v0.0.0.
+  the user asks. No release tag exists yet: until then the version is 0.0.0-<commits> (tools/version.sh).
 - Deploy with `tools/deploy.sh` (uploads build/freecadviewernc; refuses uncommitted changes). Deploy only to a local test Nextcloud
   (VM or Docker) or to the user's own local cloud, never to a production server without being asked.
 - The repository will be public: never commit private hosts, paths or data.

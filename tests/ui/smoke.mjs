@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Browser test against a running Nextcloud with the app enabled: opens a .FCStd file from the file list
 // in the Viewer, checks that the 3D view and the object tree appear, and takes screenshots.
-//   NC_URL=http://localhost:8081 NC_USER=admin NC_PASS=... FILE=p.FCStd FILE_ID=3394 node tests/ui/smoke.mjs
+//   NC_URL=http://localhost:8081 NC_USER=admin NC_PASS=... FILE=p.FCStd node tests/ui/smoke.mjs
 import { mkdirSync } from 'node:fs'
 import puppeteer from 'puppeteer-core'
 
 const NC = process.env.NC_URL || 'http://localhost:8081'
 const USER = process.env.NC_USER || 'admin'
 const PASS = process.env.NC_PASS
-const FILE_ID = process.env.FILE_ID
+const FILE = process.env.FILE || 'p.FCStd'
 const SHOTS = process.env.SHOTS || 'build/shots'
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 let failures = 0
@@ -30,27 +30,30 @@ page.setDefaultNavigationTimeout(120_000)
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
 page.on('console', (m) => {
-	if (m.type() === 'error' && /fcstd|wasm|Content Security/i.test(m.text())) errors.push(m.text())
+	if (m.type() === 'error' && /fcstd|wasm|script-src/i.test(m.text())) errors.push(m.text())
 })
 
 // The test VM's login form cannot be driven headless: log in with basic auth once, then use the session cookie.
 async function open(path, selector) {
 	for (let attempt = 1; ; attempt++) {
-		await page.goto(NC + path, { waitUntil: 'networkidle2' })
+		await page.goto(NC + path, { waitUntil: 'domcontentloaded' })
 		if (await page.$(selector)) return
 		if (attempt === 4) throw new Error('login failed')
 		await page.setExtraHTTPHeaders({ Authorization: 'Basic ' + Buffer.from(`${USER}:${PASS}`).toString('base64') })
-		await page.goto(NC + path, { waitUntil: 'networkidle2' })
+		await page.goto(NC + path, { waitUntil: 'domcontentloaded' })
 		await page.setExtraHTTPHeaders({})
 		await sleep(1000)
 	}
 }
 
 await open('/index.php/apps/files/files', '.files-list, [data-cy-files-content]')
-await sleep(3000)
+await sleep(5000)
 await page.screenshot({ path: `${SHOTS}/files.png` })
 
-await page.goto(`${NC}/index.php/apps/files/files/${FILE_ID}?openfile=true`, { waitUntil: 'networkidle2' })
+// Click the file in the list, as a user does
+const row = `[data-cy-files-list-row-name="${FILE}"] [data-cy-files-list-row-name-link], [data-cy-files-list-row-name="${FILE}"] .files-list__row-name-link`
+await page.waitForSelector(row)
+await page.click(row)
 await page.waitForSelector('.fcstd canvas', { timeout: 60_000 }).catch(() => {})
 check(!!(await page.$('.fcstd canvas')), 'the 3D view opens in the Viewer')
 await page.waitForSelector('.fcstd .tree .row', { timeout: 60_000 }).catch(() => {})

@@ -1,4 +1,4 @@
-# FreeCAD-ViewerNC – notes for AI assistants
+# FreeCADViewerNC – notes for AI assistants
 
 Nextcloud app (`freecadviewernc`, namespace `OCA\FreeCADViewerNC`) that opens FreeCAD `.FCStd` files in Nextcloud's Viewer app and uses the
 picture inside the file as thumbnail. Licence AGPL-3.0-or-later; every file carries an SPDX header. One of three repos:

@@ -2,7 +2,7 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
     <id>freecadviewernc</id>
-    <name>FreeCAD-ViewerNC</name>
+    <name>FreeCADViewerNC</name>
     <summary>View FreeCAD (.FCStd) files in 3D directly in Nextcloud Files</summary>
     <description><![CDATA[Opens **FreeCAD** documents (`.FCStd`) in Nextcloud's file viewer, like images and PDFs, and shows the preview picture stored in the file as thumbnail in the file list.
 
@@ -19,11 +19,11 @@ Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI ass
     <namespace>FreeCADViewerNC</namespace>
     <category>multimedia</category>
     <category>files</category>
-    <website>https://github.com/caco3/FreeCAD-ViewerNC</website>
-    <bugs>https://github.com/caco3/FreeCAD-ViewerNC/issues</bugs>
-    <repository type="git">https://github.com/caco3/FreeCAD-ViewerNC.git</repository>
-    <screenshot>https://raw.githubusercontent.com/caco3/FreeCAD-ViewerNC/main/docs/screenshots/viewer.png</screenshot>
-    <screenshot>https://raw.githubusercontent.com/caco3/FreeCAD-ViewerNC/main/docs/screenshots/files.png</screenshot>
+    <website>https://github.com/caco3/FreeCADViewerNC</website>
+    <bugs>https://github.com/caco3/FreeCADViewerNC/issues</bugs>
+    <repository type="git">https://github.com/caco3/FreeCADViewerNC.git</repository>
+    <screenshot>https://raw.githubusercontent.com/caco3/FreeCADViewerNC/main/docs/screenshots/viewer.png</screenshot>
+    <screenshot>https://raw.githubusercontent.com/caco3/FreeCADViewerNC/main/docs/screenshots/files.png</screenshot>
     <dependencies>
         <php min-version="8.2"/>
         <lib>zip</lib>

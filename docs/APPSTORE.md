@@ -30,7 +30,7 @@ openssl req -nodes -newkey rsa:4096 -keyout freecadviewernc.key -out freecadview
 ```
 
 Keep `freecadviewernc.key` secret and never commit it. Submit `freecadviewernc.csr` at
-https://apps.nextcloud.com/developer/apps/submit (App ID `freecadviewernc`, repository https://github.com/caco3/FreeCAD-ViewerNC).
+https://apps.nextcloud.com/developer/apps/submit (App ID `freecadviewernc`, repository https://github.com/caco3/FreeCADViewerNC).
 This opens a pull request on [nextcloud/app-certificate-requests](https://github.com/nextcloud/app-certificate-requests).
 After it is merged, save the signed certificate as `~/.nextcloud/certificates/freecadviewernc.crt`.
 
@@ -52,7 +52,7 @@ archive name `freecadviewernc-X.Y.Z+<commits>-<hash>.tar.gz`.
 1. Rename `## [Unreleased]` in `CHANGELOG.md` to `## <version> – <date>` (and start a new empty `[Unreleased]`);
    the Release workflow refuses a tag without that section.
 2. Run the tests: `npm test`, `vendor/bin/phpunit` and `tests/integration/run.sh` (see `tests/README.md`).
-3. Commit, then `git tag -a v<version> -m "FreeCAD-ViewerNC <version>" && git push origin v<version>`.
+3. Commit, then `git tag -a v<version> -m "FreeCADViewerNC <version>" && git push origin v<version>`.
 
 The Release workflow (`.github/workflows/release.yml`) runs the tests, validates `info.xml`, checks that the tag
 is the version of the commit and has a CHANGELOG section, builds the archive, validates the packed `info.xml` and creates the GitHub release with the changelog entry.
@@ -67,14 +67,14 @@ Once, in GitHub → Settings → Secrets and variables → Actions, add the repo
 Then for each release: GitHub → Actions → **App Store** → *Run workflow*, enter the tag (e.g. `v0.2.0`).
 The workflow (`.github/workflows/appstore.yml`) downloads the archive of that GitHub release, checks that
 its `info.xml` has the tag's version, signs exactly that file and registers its download link on the App Store.
-From the command line: `gh workflow run appstore.yml -R caco3/FreeCAD-ViewerNC -f tag=v0.2.0`.
+From the command line: `gh workflow run appstore.yml -R caco3/FreeCADViewerNC -f tag=v0.2.0`.
 
 Without the workflow: sign exactly the archive attached to the GitHub release (a local build has different bytes):
 
 ```sh
-gh release download v<version> -R caco3/FreeCAD-ViewerNC -p 'freecadviewernc-*.tar.gz' -D /tmp/freecadviewernc-release
+gh release download v<version> -R caco3/FreeCADViewerNC -p 'freecadviewernc-*.tar.gz' -D /tmp/freecadviewernc-release
 openssl dgst -sha512 -sign ~/.nextcloud/certificates/freecadviewernc.key /tmp/freecadviewernc-release/freecadviewernc-<version>.tar.gz | openssl base64 -A
 ```
 
 At https://apps.nextcloud.com/developer/apps/releases/new enter the download link of that archive
-(`https://github.com/caco3/FreeCAD-ViewerNC/releases/download/v<version>/freecadviewernc-<version>.tar.gz`) and the signature.
+(`https://github.com/caco3/FreeCADViewerNC/releases/download/v<version>/freecadviewernc-<version>.tar.gz`) and the signature.

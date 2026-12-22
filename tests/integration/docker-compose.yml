@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Test system for FreeCAD-ViewerNC: a Nextcloud with the packaged app. Started by tests/integration/run.sh.
+# Test system for FreeCADViewerNC: a Nextcloud with the packaged app. Started by tests/integration/run.sh.
 name: freecadviewernc-it
 
 services:

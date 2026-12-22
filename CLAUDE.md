@@ -25,6 +25,6 @@ Same conventions as AegisNC and JoplinNC (`../AegisNC`, `../JoplinNC`): tooling,
   (`tools/version.sh`): tag `v<x.y.z>` gives x.y.z, later commits x.y.z-<commits>; never set a version in `appinfo/info.xml` (it stays 0.0.0).
   Every commit is an upgrade: run `occ upgrade` after deploying. A release is a CHANGELOG section plus an annotated tag, pushed only when
   the user asks. No tag exists except the local development tag v0.0.0.
-- Deploy with `tools/deploy.sh` (uploads build/fcstdnc; refuses uncommitted changes). Test Nextcloud: Debian VM in `/media/data/nc-vms`
-  (`http://127.0.0.1:8081`); deploy only there or to the user's local cloud, never to the Hostpoint server.
+- Deploy with `tools/deploy.sh` (uploads build/fcstdnc; refuses uncommitted changes). Deploy only to a local test Nextcloud
+  (VM or Docker) or to the user's own local cloud, never to a production server without being asked.
 - The repository will be public: never commit private hosts, paths or data.

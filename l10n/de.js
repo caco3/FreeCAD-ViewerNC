@@ -10,6 +10,7 @@ OC.L10N.register(
     "Isometric": "Isometrisch",
     "Left": "Links",
     "Objects": "Objekte",
+    "WebGL is not available in this browser, so the 3D view cannot be shown. In Chrome, switch on \"Use graphics acceleration when available\" in the system settings and check chrome://gpu.": "WebGL ist in diesem Browser nicht verfügbar, darum kann die 3D-Ansicht nicht angezeigt werden. Schalte in Chrome in den Systemeinstellungen «Grafikbeschleunigung verwenden, wenn verfügbar» ein und prüfe chrome://gpu.",
     "Preparing {label} ({done}/{total})": "{label} wird aufbereitet ({done}/{total})",
     "Right": "Rechts",
     "This file cannot be shown: {message}": "Diese Datei kann nicht angezeigt werden: {message}",

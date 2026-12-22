@@ -30,11 +30,11 @@ Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI ass
         <nextcloud min-version="33" max-version="35"/>
     </dependencies>
     <repair-steps>
-        <install>
-            <step>OCA\FCStdNC\Migration\RegisterMimeType</step>
-        </install>
         <post-migration>
             <step>OCA\FCStdNC\Migration\RegisterMimeType</step>
         </post-migration>
+        <install>
+            <step>OCA\FCStdNC\Migration\RegisterMimeType</step>
+        </install>
     </repair-steps>
 </info>

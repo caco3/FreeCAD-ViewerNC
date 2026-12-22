@@ -24,7 +24,8 @@ mkdirSync(SHOTS, { recursive: true })
 const browser = await puppeteer.launch({
 	executablePath: process.env.CHROME || '/usr/bin/google-chrome',
 	headless: true,
-	args: ['--no-first-run', '--lang=en-GB', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+	// Software WebGL by default (CI has no GPU); CHROME_ARGS (JSON array) replaces these flags, e.g. '["--ignore-gpu-blocklist"]' to use the real GPU
+	args: ['--no-first-run', '--lang=en-GB', ...(process.env.CHROME_ARGS ? JSON.parse(process.env.CHROME_ARGS) : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])],
 	defaultViewport: { width: 1280, height: 800 },
 })
 const page = await browser.newPage()
@@ -38,6 +39,7 @@ page.on('pageerror', (e) => {
 // Console errors of this app and CSP violations (the test VM has unrelated noise from other apps).
 page.on('console', (m) => {
 	const text = m.text()
+	if (process.env.VERBOSE && !/recommendations|violates/.test(text)) console.log('console', m.type(), text.slice(0, 250))
 	if (m.type() === 'error' && (/fcstd|wasm|script-src|unsafe-eval/i.test(text) || /freecadviewernc/.test(m.location()?.url || ''))) errors.push(text)
 })
 

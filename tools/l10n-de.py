@@ -13,6 +13,7 @@ PLURAL = 'nplurals=2; plural=(n != 1);'
 T = {
     'Back': 'Hinten',
     'Bottom': 'Unten',
+    'Could not convert {label}: {message}': '{label} konnte nicht umgewandelt werden: {message}',
     'Edges': 'Kanten',
     'Fit': 'Einpassen',
     'Front': 'Vorne',

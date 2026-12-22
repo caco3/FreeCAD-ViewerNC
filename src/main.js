@@ -57,6 +57,7 @@ const FcstdView = {
 				wireframe: t('freecadviewernc', 'Wireframe'),
 				objects: t('freecadviewernc', 'Objects'),
 				preparing: t('freecadviewernc', 'Preparing {label} ({done}/{total})'),
+				convertFailed: t('freecadviewernc', 'Could not convert {label}: {message}'),
 				failed: t('freecadviewernc', 'This file cannot be shown: {message}'),
 			},
 		})

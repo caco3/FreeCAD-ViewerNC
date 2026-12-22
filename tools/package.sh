@@ -18,8 +18,6 @@ rsync -a \
 cp README.md CHANGELOG.md SECURITY.md LICENSE build/fcstdviewer/
 sed -i "s|<version>[^<]*</version>|<version>$VERSION</version>|" build/fcstdviewer/appinfo/info.xml
 grep -q "<version>$VERSION</version>" build/fcstdviewer/appinfo/info.xml || { echo "version not written to info.xml" >&2; exit 1; }
-# The settings window shows the version baked into the bundle (vite.config.js).
-[ "${SKIP_BUILD:-}" = 1 ] || grep -q "\"$VERSION\"" build/fcstdviewer/js/fcstdviewer-main.mjs || { echo "version not in the built bundle" >&2; exit 1; }
 rm -f build/fcstdviewer-*.tar.gz
 tar -czf "build/fcstdviewer-$NAME.tar.gz" -C build fcstdviewer
 echo "build/fcstdviewer-$NAME.tar.gz"

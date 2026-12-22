@@ -10,3 +10,4 @@ node_modules/
 /tests/integration/results/
 .php-cs-fixer.cache
 /dist/
+/assets/

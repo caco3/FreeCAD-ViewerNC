@@ -7,7 +7,7 @@ The 3D view is [fcstd-js](../fcstd-js) and runs entirely in the browser: the ser
 - registers the file type `application/x-extension-fcstd` for `.FCStd` (adds it to `config/mimetypemapping.json` on install/upgrade and fixes already uploaded files)
 - registers a handler in the Viewer app: click a `.FCStd` file in Files (or in a public share) to see it in 3D
 - thumbnail provider: `thumbnails/Thumbnail.png` from inside the file
-- allows WebAssembly in the Content-Security-Policy (`'wasm-unsafe-eval'`, not JavaScript eval): the 3D kernel is OpenCASCADE compiled to WebAssembly
+- runs the 3D kernel (OpenCASCADE, WebAssembly) in a web worker, so the Content-Security-Policy needs no changes
 
 Needs the Viewer app (shipped with Nextcloud). Nextcloud 33–35.
 

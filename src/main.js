@@ -81,4 +81,6 @@ window.OCA?.Viewer?.registerHandler({
 	id: 'freecadviewernc',
 	mimes: ['application/x-extension-fcstd'],
 	component: FcstdView,
+	// the Viewer's light modal (like text files and PDFs) instead of the black one it uses for images
+	theme: 'default',
 })

@@ -61,5 +61,5 @@ Licence AGPL-3.0-or-later. three.js (MIT), JSZip (MIT), occt-import-js (LGPL-2.1
 
 ## GitHub Actions
 `CI` (PHP 8.2–8.4: lint, unit tests, php-cs-fixer, Psalm; frontend: ESLint, tests, package, App Store schema check), `Integration` (Nextcloud 35 in Docker),
-`Release` (tag `v*`: package attached to a GitHub release) and `App Store` (by hand). They fetch the library with `tools/fetch-lib.sh`;
+`Build` (every push to main: the package as the rolling pre-release "Latest build"), `Release` (tag `v*`: package attached to a GitHub release) and `App Store` (by hand). They fetch the library with `tools/fetch-lib.sh`;
 while `fcstd-js` is private, add a read-only token for it as repository secret `FCSTD_JS_TOKEN`.

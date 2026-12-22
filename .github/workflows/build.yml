@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Every push to main: builds the app package and publishes it as the rolling pre-release "latest build"
+# (freecadviewernc-<version>.tar.gz), so the current state can be installed without a login or a tag.
+# Releases proper come from tags (release.yml).
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: latest-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the version comes from git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Fetch the fcstd-js library (version in FCSTD_JS_REF)
+        env:
+          FCSTD_JS_TOKEN: ${{ secrets.FCSTD_JS_TOKEN }}
+        run: tools/fetch-lib.sh
+      - run: npm ci
+      - name: Package
+        id: package
+        run: echo "file=$(tools/package.sh | tail -1)" >> "$GITHUB_OUTPUT"
+      - name: Publish as "latest build"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ steps.package.outputs.file }}
+        run: |
+          [ -f "$FILE" ] || { echo "::error::No package built"; exit 1; }
+          gh release delete latest --cleanup-tag --yes 2>/dev/null || true
+          gh release create latest "$FILE" --prerelease --target "$GITHUB_SHA" --title "Latest build" \
+            --notes "Automatic build of the current main branch ($(basename "$FILE")). Not a release: use the releases below for stable versions."

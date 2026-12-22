@@ -9,3 +9,4 @@ node_modules/
 .phpunit.result.cache
 /tests/integration/results/
 .php-cs-fixer.cache
+/dist/

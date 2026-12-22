@@ -14,4 +14,6 @@ fi
 # FCSTD_JS_TOKEN: only needed while fcstd-js is a private repository
 URL=https://${FCSTD_JS_TOKEN:+x-access-token:$FCSTD_JS_TOKEN@}github.com/caco3/fcstd-js
 git clone --quiet --depth 1 --branch "$REF" "$URL" "$LIB"
+# The library resolves three, JSZip and occt-import-js from its own node_modules
+(cd "$LIB" && npm ci --omit=dev --no-audit --no-fund --silent)
 echo "Cloned fcstd-js $REF"

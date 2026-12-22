@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>fcstdviewer</id>
+    <name>FreeCAD Viewer</name>
+    <summary>View FreeCAD (.FCStd) files in 3D directly in Nextcloud Files</summary>
+    <description><![CDATA[Opens **FreeCAD** documents (`.FCStd`) in Nextcloud's file viewer, like images and PDFs, and shows the preview picture stored in the file as thumbnail in the file list.
+
+- Interactive 3D view: orbit, pan, zoom, standard views, edges and wireframe
+- Object tree with visibility toggles, follows the groups and parts of the FreeCAD document, uses its colours and transparency
+- Everything runs **in your browser**: the file is only downloaded, never converted or stored on the server
+- Shows the saved geometry of every object; the model is not recomputed, so FreeCAD itself is not needed
+
+Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI assistance.]]></description>
+    <!-- Set from git by tools/package.sh (tools/version.sh); do not edit. -->
+    <version>0.0.0</version>
+    <licence>AGPL-3.0-or-later</licence>
+    <author homepage="https://github.com/caco3">CaCO3</author>
+    <namespace>FCStdViewer</namespace>
+    <category>multimedia</category>
+    <category>files</category>
+    <dependencies>
+        <php min-version="8.2"/>
+        <nextcloud min-version="33" max-version="35"/>
+    </dependencies>
+    <repair-steps>
+        <install>
+            <step>OCA\FCStdViewer\Migration\RegisterMimeType</step>
+        </install>
+        <post-migration>
+            <step>OCA\FCStdViewer\Migration\RegisterMimeType</step>
+        </post-migration>
+    </repair-steps>
+</info>

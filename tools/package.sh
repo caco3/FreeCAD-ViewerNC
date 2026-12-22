@@ -12,7 +12,7 @@ NAME=$(tools/version.sh --name)
 rm -rf build/freecadviewernc && mkdir -p build/freecadviewernc
 rsync -a \
 	--exclude '.git*' --exclude '.github' --exclude 'build' --exclude 'node_modules' --exclude 'vendor' --exclude 'src' \
-	--exclude 'tests' --exclude 'tools' --exclude 'docs' --exclude '*.md' --exclude 'package*.json' --exclude 'composer.*' \
+	--exclude 'tests' --exclude 'tools' --exclude 'docs' --exclude '*.md' --exclude 'package*.json' --exclude 'FCSTD_JS_REF' --exclude 'composer.*' \
 	--exclude 'phpunit.xml' --exclude '.phpunit*' --exclude '.php-cs-fixer*' --exclude 'psalm.xml' --exclude 'eslint.config.mjs' --exclude '*.map' --exclude 'vite.config.js' --exclude 'vitest.config.js' \
 	./ build/freecadviewernc/
 cp README.md CHANGELOG.md SECURITY.md LICENSE build/freecadviewernc/

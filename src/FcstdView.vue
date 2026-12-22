@@ -16,6 +16,10 @@ const props = defineProps({
 	active: { type: Boolean, default: false },
 })
 
+// The Viewer shows its spinner until a handler reports that it is loaded; this view has its own progress note.
+const emit = defineEmits(['update:loaded', 'update:canSwipe', 'update:editing', 'error'])
+defineOptions({ inheritAttrs: false })
+
 const canvas = ref(null)
 const scene = shallowRef(null)
 const tree = ref([])
@@ -49,6 +53,9 @@ async function toggle(name, visible) {
 }
 
 onMounted(async () => {
+	emit('update:loaded', true)
+	// Dragging orbits the model; it must not swipe to the next file.
+	emit('update:canSwipe', false)
 	const s = new FcstdScene(canvas.value, { wasmUrl, background: background() })
 	scene.value = s
 	s.addEventListener('tree', (e) => { tree.value = e.detail })

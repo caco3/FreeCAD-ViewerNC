@@ -75,6 +75,15 @@ const state = () => page.$$eval('.fcstd-tree .fcstd-row', (rows) => Object.fromE
 const before = await state()
 check(before.Plate && before.Pin && !before['Hidden cube'], 'default visibility comes from the file')
 await sleep(3000)
+check(await page.evaluate(() => {
+	// the widget is painted in the colours of the Nextcloud theme
+	const probe = document.createElement('div')
+	probe.style.backgroundColor = 'var(--color-main-background)'
+	document.body.append(probe)
+	const theme = getComputedStyle(probe).backgroundColor
+	probe.remove()
+	return getComputedStyle(document.querySelector('.fcstd-ui')).backgroundColor === theme
+}), 'the widget uses the theme colours of Nextcloud')
 check(!(await page.$('.fcstd-note.error')), 'no error message')
 await page.screenshot({ path: `${SHOTS}/viewer.png` })
 

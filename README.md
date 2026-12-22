@@ -7,6 +7,8 @@ Nextcloud GmbH. Do not report problems with it to them: use the [issues of this 
 It contains no FreeCAD code: it reads the file format (a zip with XML and OpenCASCADE BREP shapes) with the library
 [fcstd-js](https://github.com/caco3/fcstd-js), which renders it with three.js and a WebAssembly build of OpenCASCADE.
 
+![3D view in Nextcloud](docs/screenshots/viewer.png)
+
 ## How it works
 
 - Click a `.FCStd` file in Files (or on a public share page): it opens in the same viewer window as images and PDFs.

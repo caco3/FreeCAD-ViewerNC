@@ -22,6 +22,8 @@ Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI ass
     <website>https://github.com/caco3/FCStdNC</website>
     <bugs>https://github.com/caco3/FCStdNC/issues</bugs>
     <repository type="git">https://github.com/caco3/FCStdNC.git</repository>
+    <screenshot>https://raw.githubusercontent.com/caco3/FCStdNC/main/docs/screenshots/viewer.png</screenshot>
+    <screenshot>https://raw.githubusercontent.com/caco3/FCStdNC/main/docs/screenshots/files.png</screenshot>
     <dependencies>
         <php min-version="8.2"/>
         <lib>zip</lib>

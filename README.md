@@ -32,7 +32,7 @@ On a public link to a single file they are not available: share the folder inste
 - [x] Pin `FCSTD_JS_REF` to a library release.
 - [x] Follow links into other documents.
 - [ ] Decide whether to keep converted shapes in the browser (`persistentCache` of fcstd-js): reopening a large file gets faster, but its geometry stays on that computer.
-- [ ] First release: CHANGELOG section, annotated tag `v<x.y.z>`, App Store upload.
+- [ ] App Store upload (certificate pending).
 - [x] Test with large files on a real GPU (GeForce GTX 1050 Ti): 12 MB / 500,000 triangles load in about 23 s and rotate at 50–60 fps.
 
 ## Install

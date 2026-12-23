@@ -4,6 +4,7 @@
     <id>freecadviewernc</id>
     <name>FreeCADViewerNC</name>
     <summary>View FreeCAD (.FCStd) files in 3D directly in Nextcloud Files</summary>
+    <summary lang="de">FreeCAD-Dateien (.FCStd) direkt in Nextcloud Files in 3D ansehen</summary>
     <description><![CDATA[Opens **FreeCAD** documents (`.FCStd`) in Nextcloud's file viewer, like images and PDFs, and shows the preview picture stored in the file as thumbnail in the file list.
 
 - Interactive 3D view: orbit, pan, zoom, standard views, edges and wireframe
@@ -12,6 +13,14 @@
 - Shows the saved geometry of every object; the model is not recomputed, so FreeCAD itself is not needed
 
 Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI assistance.]]></description>
+    <description lang="de"><![CDATA[Öffnet **FreeCAD**-Dokumente (`.FCStd`) im Dateibetrachter von Nextcloud, wie Bilder und PDFs, und zeigt das in der Datei gespeicherte Vorschaubild als Miniatur in der Dateiliste.
+
+- Interaktive 3D-Ansicht: drehen, verschieben, zoomen, Standardansichten, Kanten und Drahtgitter
+- Objektbaum mit ein- und ausblendbaren Objekten, folgt den Gruppen und Teilen des FreeCAD-Dokuments, mit dessen Farben und Transparenz
+- Alles läuft **in deinem Browser**: Die Datei wird nur heruntergeladen, auf dem Server weder umgewandelt noch gespeichert
+- Zeigt die gespeicherte Geometrie jedes Objekts; das Modell wird nicht neu berechnet, FreeCAD selbst ist also nicht nötig
+
+Nicht mit dem FreeCAD-Projekt oder der Nextcloud GmbH verbunden. Mit Unterstützung von KI entwickelt.]]></description>
     <!-- Set from git by tools/package.sh (tools/version.sh); do not edit. -->
     <version>0.0.0</version>
     <licence>AGPL-3.0-or-later</licence>
@@ -36,5 +45,8 @@ Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI ass
         <install>
             <step>OCA\FreeCADViewerNC\Migration\RegisterMimeType</step>
         </install>
+        <uninstall>
+            <step>OCA\FreeCADViewerNC\Migration\UnregisterMimeType</step>
+        </uninstall>
     </repair-steps>
 </info>

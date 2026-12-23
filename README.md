@@ -36,6 +36,7 @@ Not yet: sketches and other wires, assemblies with external links (see the to do
 
 Nextcloud 33–35 (the Viewer app, shipped with Nextcloud, must be enabled). Download `freecadviewernc-<version>.tar.gz` from the releases,
 unpack it into `apps/` (or `custom_apps/`) and enable *FreeCADViewerNC* under *Apps*, or `php occ app:enable freecadviewernc`.
+Removing the app (not only disabling it) takes the file type out of `config/mimetypemapping.json` again.
 After an update of the files, run `php occ upgrade` (the browser shows "Update required").
 
 Installing registers the file type `application/x-extension-fcstd` for `.FCStd` in `config/mimetypemapping.json` and gives
@@ -65,9 +66,9 @@ tests/integration/run.sh  # Nextcloud 35 in Docker with the packed app: API chec
 See [tests/README.md](tests/README.md) and [CLAUDE.md](CLAUDE.md). The version comes from git tags (`tools/version.sh`).
 The same 3D view as a standalone web page: [fcstd-viewer-web](https://github.com/caco3/fcstd-viewer-web).
 
-Licence AGPL-3.0-or-later. three.js (MIT), JSZip (MIT), occt-import-js (LGPL-2.1) and OpenCASCADE (LGPL-2.1 with exception) are bundled in the built app; their licence texts are in `js/*.license`.
+Licence AGPL-3.0-or-later. three.js (MIT), JSZip (MIT), occt-import-js (LGPL-2.1) and OpenCASCADE (LGPL-2.1 with exception) are bundled in the built app; the release archive has their licence texts in `licenses/`.
 
 ## GitHub Actions
 `CI` (PHP 8.2–8.4: lint, unit tests, php-cs-fixer, Psalm; frontend: ESLint, tests, package, App Store schema check), `Integration` (Nextcloud 35 in Docker),
-`Build` (every push to main: the package as the rolling pre-release "Latest build"), `Release` (tag `v*`: package attached to a GitHub release) and `App Store` (by hand). They fetch the library with `tools/fetch-lib.sh`;
-while `fcstd-js` is private, add a read-only token for it as repository secret `FCSTD_JS_TOKEN`.
+`Build` (every push to main: the package as the rolling pre-release "Latest build"), `Release` (tag `v*`: package attached to a GitHub release) and `App Store` (by hand). They fetch the library with `tools/fetch-lib.sh`.
+How a release is published: [docs/APPSTORE.md](docs/APPSTORE.md).

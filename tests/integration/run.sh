@@ -29,6 +29,14 @@ NC_URL=http://localhost:$FREECADVIEWERNC_IT_PORT NC_USER=alice NC_PASS=Test-alic
 	node "$ROOT/tests/ui/smoke.mjs" 2>&1 | tee -a "$RESULTS/results.md"
 [ "${PIPESTATUS[0]}" -eq 0 ] || STATUS=1
 
+# Last, as it removes the app: uninstalling takes the file type back.
+echo "## Uninstall" | tee -a "$RESULTS/results.md"
+"${COMPOSE[@]}" exec -T -u www-data nextcloud sh -c '
+	php occ app:remove freecadviewernc >/dev/null || exit 1
+	! grep -q fcstd config/mimetypemapping.json' \
+	&& echo "ok   removing the app removes the file type" | tee -a "$RESULTS/results.md" \
+	|| { echo "FAIL removing the app removes the file type" | tee -a "$RESULTS/results.md"; STATUS=1; }
+
 if [ $STATUS -ne 0 ]; then
 	"${COMPOSE[@]}" logs --no-color > "$RESULTS/containers.log" 2>&1
 	"${COMPOSE[@]}" exec -T -u www-data nextcloud sh -c 'cat data/nextcloud.log 2>/dev/null' > "$RESULTS/nextcloud.log" 2>&1

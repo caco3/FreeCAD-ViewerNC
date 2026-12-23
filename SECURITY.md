@@ -12,7 +12,7 @@
 - FreeCAD files can hold Python (macros, `Part::FeaturePython`), but this app never runs it: it reads only the XML of the
   document and the BREP geometry. Names and labels from the file are inserted as text, never as HTML.
 - The app stores nothing: no settings, no database tables, no user data. The only thing it writes is its entry in
-  `config/mimetypemapping.json` (the file type of `.FCStd`).
+  `config/mimetypemapping.json` (the file type of `.FCStd`), which is removed again when the app is uninstalled.
 
 ## What this does not protect against
 

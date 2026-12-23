@@ -14,7 +14,8 @@ services:
       - "127.0.0.1:${FREECADVIEWERNC_IT_PORT:-8091}:80"
     volumes:
       # The packaged app (tools/package.sh), as it would be installed from the App Store.
-      - ../../build/freecadviewernc:/var/www/html/custom_apps/freecadviewernc:ro
+      # Copied into custom_apps by setup.sh, so that the uninstall check can remove it.
+      - ../../build/freecadviewernc:/app:ro
       - ../fixtures:/fixtures:ro
       - ./setup.sh:/setup.sh:ro
     healthcheck:

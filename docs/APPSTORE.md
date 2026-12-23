@@ -13,7 +13,9 @@ Steps 0–3 are done once by the maintainer; after that every release is publish
 - Release archive `freecadviewernc-<version>.tar.gz` with a single top-level folder `freecadviewernc/` (`tools/package.sh`),
   without `.git`, `node_modules`, sources or tests.
 - The app stores no settings and creates no tables; the only change outside the app folder is its entry in
-  `config/mimetypemapping.json` (the file type of `.FCStd`), which is harmless to leave behind.
+  `config/mimetypemapping.json` (the file type of `.FCStd`), which the uninstall repair step
+  (`OCA\FreeCADViewerNC\Migration\UnregisterMimeType`) removes, as the App Store rules require.
+- The licence texts of the bundled libraries (OpenCASCADE, occt-import-js, three.js, JSZip) are in `licenses/`.
 - The name does not contain "Nextcloud" (App Store rule).
 - The repository is public, so the screenshot URLs and release downloads work.
 
@@ -49,6 +51,12 @@ The version is never written by hand: `tools/version.sh` takes it from the last 
 tags get `X.Y.Z-<commits since the tag>` in `info.xml` (Nextcloud sees them as newer than `X.Y.Z`) and the
 archive name `freecadviewernc-X.Y.Z+<commits>-<hash>.tar.gz`.
 
+Before changing the texts in `appinfo/info.xml`: `tools/preview-appinfo.py --open` shows name, summary and description
+(English and German) as a page. The store checks `info.xml` only when a release is uploaded, and takes the listing from it.
+
+The release is built with the library version in `FCSTD_JS_REF`, not with your local `../fcstd-js`: tag and push
+`fcstd-js` first, write that tag into `FCSTD_JS_REF`, and commit.
+
 1. Rename `## [Unreleased]` in `CHANGELOG.md` to `## <version> – <date>` (and start a new empty `[Unreleased]`);
    the Release workflow refuses a tag without that section.
 2. Run the tests: `npm test`, `vendor/bin/phpunit` and `tests/integration/run.sh` (see `tests/README.md`).
@@ -78,3 +86,6 @@ openssl dgst -sha512 -sign ~/.nextcloud/certificates/freecadviewernc.key /tmp/fr
 
 At https://apps.nextcloud.com/developer/apps/releases/new enter the download link of that archive
 (`https://github.com/caco3/FreeCADViewerNC/releases/download/v<version>/freecadviewernc-<version>.tar.gz`) and the signature.
+
+After the first release is listed, add the store link (https://apps.nextcloud.com/apps/freecadviewernc) and
+`php occ app:install freecadviewernc` to the README's *Install* section.

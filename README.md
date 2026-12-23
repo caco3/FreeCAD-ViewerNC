@@ -22,7 +22,7 @@ It contains no FreeCAD code: it reads the file format (a zip with XML and OpenCA
 - The file list shows the picture that FreeCAD stored in the file (`thumbnails/Thumbnail.png`); files without one keep the generic icon.
 - The colours follow your Nextcloud theme (light, dark, custom colours).
 
-Not yet: per-face colours, sketches and other wires, assemblies with external links (see the to do list below).
+Not yet: sketches and other wires, assemblies with external links (see the to do list below).
 
 ## To do
 

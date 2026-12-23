@@ -4,6 +4,8 @@ All notable changes to FreeCADViewerNC. The format follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## 0.1.1 – 2026-12-24
+
 ### Security
 - Thumbnails: a picture in the file that is larger than 5 MiB is not read, so a crafted file cannot make the preview request run out of memory.
 

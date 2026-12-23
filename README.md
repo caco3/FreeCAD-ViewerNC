@@ -28,7 +28,7 @@ Not yet: sketches and other wires, assemblies with external links (see the to do
 
 - [ ] Rendering and performance live in [fcstd-js](https://github.com/caco3/fcstd-js#to-do): per-face colours, sketches, faster loading, rotating and zooming.
 - [ ] Look at the `oc_sharing_share_recipients` schema warning that `occ upgrade` prints on the test server.
-- [ ] Pin `FCSTD_JS_REF` to a library release.
+- [x] Pin `FCSTD_JS_REF` to a library release.
 - [ ] First release: CHANGELOG section, annotated tag `v<x.y.z>`, App Store upload.
 - [ ] Test with large files on a real GPU (the CI browser uses software WebGL).
 

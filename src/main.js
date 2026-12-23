@@ -60,6 +60,8 @@ const FcstdView = {
 				convertFailed: t('freecadviewernc', 'Could not convert {label}: {message}'),
 				noWebgl: t('freecadviewernc', 'WebGL is not available in this browser, so the 3D view cannot be shown. In Chrome, switch on "Use graphics acceleration when available" in the system settings and check chrome://gpu.'),
 				failed: t('freecadviewernc', 'This file cannot be shown: {message}'),
+				missing: t('freecadviewernc', 'Linked files not available: {files}'),
+				document: t('freecadviewernc', 'Document'),
 			},
 		})
 		try {

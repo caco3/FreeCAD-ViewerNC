@@ -89,6 +89,12 @@ check(await page.evaluate(() => {
 check(!(await page.$('.fcstd-note.error')), 'no error message')
 await page.screenshot({ path: `${SHOTS}/viewer.png` })
 
+// The tree starts folded: only the root is listed; opening it shows the rest
+const shown = () => page.$$eval('.fcstd-tree .fcstd-row', (rows) => rows.filter((r) => r.offsetParent).map((r) => r.querySelector('.fcstd-label').textContent))
+check((await shown()).join() === 'Demo assembly', 'the tree is folded at the start: ' + (await shown()).join())
+await page.click('.fcstd-tree .fcstd-fold')
+check((await shown()).includes('Hidden cube'), 'opening the root shows its children')
+
 // Switch the hidden cube on: its shape is converted on demand
 for (const row of await page.$$('.fcstd-tree .fcstd-row')) {
 	if ((await row.$eval('.fcstd-label', (e) => e.textContent)) === 'Hidden cube') await (await row.$('input')).click()

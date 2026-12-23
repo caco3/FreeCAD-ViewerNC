@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { translate as t } from '@nextcloud/l10n'
+import { linkedFileUrl } from './linked.js'
 
 // The Viewer app of Nextcloud 33-35 is written in Vue 2: a handler is a Vue 2 component. This one only
 // provides an element; the view itself is the framework-free widget of fcstd-js. It, three.js and the
@@ -41,8 +42,15 @@ const FcstdView = {
 			import('fcstd-js/wasm'),
 		])
 		if (this.gone) return
+		const path = this.filename.replace(/^\/+/, '')
 		this.ui = mountViewer(this.$el, {
 			wasmUrl,
+			// Documents that the file links to are read next to it, with the same rights as the file itself
+			resolve: async (linked) => {
+				const url = linkedFileUrl(this.source, this.filename, linked)
+				const response = url && await fetch(url, { credentials: 'same-origin' })
+				return response?.ok ? response.arrayBuffer() : null
+			},
 			labels: {
 				view: t('freecadviewernc', 'View'),
 				iso: t('freecadviewernc', 'Isometric'),
@@ -67,7 +75,7 @@ const FcstdView = {
 		try {
 			const response = await fetch(this.source, { credentials: 'same-origin' })
 			if (!response.ok) throw new Error('HTTP ' + response.status)
-			await this.ui.load(await response.arrayBuffer())
+			await this.ui.load(await response.arrayBuffer(), { path })
 		} catch (e) {
 			// the widget shows the message for a broken file; this covers the download
 			console.error('freecadviewernc', e)

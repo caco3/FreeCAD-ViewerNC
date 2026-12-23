@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Browser test against a running Nextcloud with the app enabled and tests/fixtures/demo.FCStd in the user's files
 // (tools/make-demo-fcstd.py): the file is opened from the file list in the Viewer, the 3D view and the object tree
-// are checked, and screenshots are taken.
+// are checked (with linked.FCStd there too: a link into another file), and screenshots are taken.
 //   NC_URL=http://localhost:8081 NC_USER=admin NC_PASS=... DIR=/FreeCAD FILE=demo.FCStd node tests/ui/smoke.mjs
 import { mkdirSync } from 'node:fs'
 import puppeteer from 'puppeteer-core'
@@ -104,6 +104,20 @@ for (const row of await page.$$('.fcstd-tree .fcstd-row')) {
 await sleep(3000)
 check((await state())['Hidden cube'] === true, 'a hidden object can be switched on')
 check(!(await page.$('.fcstd-note.error')), 'still no error message')
+// A document that links into another file: the other file is downloaded from next to it
+await open('/index.php/apps/files/files?dir=' + encodeURIComponent(DIR), '.files-list, [data-cy-files-content]')
+const linkedRow = '[data-cy-files-list-row-name="linked.FCStd"]'
+if (await page.waitForSelector(linkedRow, { timeout: 10_000 }).catch(() => null)) {
+	const downloads = []
+	page.on('request', (r) => downloads.push(new URL(r.url()).pathname))
+	await page.click(`${linkedRow} [data-cy-files-list-row-name-link], ${linkedRow} .files-list__row-name-link`)
+	await page.waitForFunction(() => [...document.querySelectorAll('.fcstd-tree .fcstd-label')].some((e) => e.textContent === 'Linked pin'), { timeout: 60_000 }).catch(() => {})
+	await sleep(3000)
+	check(downloads.some((p) => p.endsWith('/FreeCAD/demo.FCStd')), 'the linked document is downloaded: ' + downloads.filter((p) => /fcstd$/i.test(p)).join(', '))
+	check(!(await page.$('.fcstd-note.error')), 'the linked shape is shown without error')
+	await page.screenshot({ path: `${SHOTS}/linked.png` })
+}
+
 check(errors.length === 0, 'no errors in the console' + (errors.length ? ': ' + errors.join(' | ') : ''))
 
 await browser.close()

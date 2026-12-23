@@ -14,6 +14,10 @@
 - The app stores nothing: no settings, no database tables, no user data. The only thing it writes is its entry in
   `config/mimetypemapping.json` (the file type of `.FCStd`), which is removed again when the app is uninstalled.
 
+- A document can link to other documents. The browser downloads them with the viewer's own rights and accepts only
+  `.FCStd` files below the same DAV root (the user's files, or the public share); absolute paths and `..` are refused.
+  What it reads is only shown to that viewer, not sent anywhere.
+
 ## What this does not protect against
 
 - A very large or crafted file can make the browser tab slow or run out of memory. Close the tab.

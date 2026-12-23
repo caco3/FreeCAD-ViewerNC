@@ -22,15 +22,18 @@ It contains no FreeCAD code: it reads the file format (a zip with XML and OpenCA
 - The file list shows the picture that FreeCAD stored in the file (`thumbnails/Thumbnail.png`); files without one keep the generic icon.
 - The colours follow your Nextcloud theme (light, dark, custom colours).
 
-Not yet: sketches and other wires, assemblies with external links (see the to do list below).
+Links into other FreeCAD files (assemblies) are followed when those files are in the same folder structure as in FreeCAD.
+On a public link to a single file they are not available: share the folder instead.
 
 ## To do
 
-- [ ] Rendering and performance live in [fcstd-js](https://github.com/caco3/fcstd-js#to-do): per-face colours, sketches, faster loading, rotating and zooming.
-- [ ] Look at the `oc_sharing_share_recipients` schema warning that `occ upgrade` prints on the test server.
+- [ ] Rendering and performance live in [fcstd-js](https://github.com/caco3/fcstd-js#to-do): texts and dimensions, faster first load of large files.
+- [x] `oc_sharing_share_recipients` warning of `occ upgrade`: the table belongs to Nextcloud's own `sharing` app (this app creates no tables); it did not show up on the current Nextcloud 35 image.
 - [x] Pin `FCSTD_JS_REF` to a library release.
+- [x] Follow links into other documents.
+- [ ] Decide whether to keep converted shapes in the browser (`persistentCache` of fcstd-js): reopening a large file gets faster, but its geometry stays on that computer.
 - [ ] First release: CHANGELOG section, annotated tag `v<x.y.z>`, App Store upload.
-- [ ] Test with large files on a real GPU (the CI browser uses software WebGL).
+- [x] Test with large files on a real GPU (GeForce GTX 1050 Ti): 12 MB / 500,000 triangles load in about 23 s and rotate at 50–60 fps.
 
 ## Install
 
@@ -51,7 +54,9 @@ yourself and run `php occ maintenance:mimetype:update-db --repair-filecache`:
 
 [SECURITY.md](SECURITY.md): the server does not process the 3D data; the page's Content-Security-Policy is not relaxed.
 
-## Develop
+## Development
+
+This app is developed with AI assistance (Claude), reviewed and tested by the author.
 
 ```
 tools/fetch-lib.sh        # clones fcstd-js next to this repository if you do not have it (package.json uses file:../fcstd-js)

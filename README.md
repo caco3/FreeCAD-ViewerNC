@@ -22,11 +22,11 @@ It contains no FreeCAD code: it reads the file format (a zip with XML and OpenCA
 - The file list shows the picture that FreeCAD stored in the file (`thumbnails/Thumbnail.png`); files without one keep the generic icon.
 - The colours follow your Nextcloud theme (light, dark, custom colours).
 
-Not yet: links and link arrays, per-face colours, sketches and other wires, assemblies with external links (see the to do list below).
+Not yet: per-face colours, sketches and other wires, assemblies with external links (see the to do list below).
 
 ## To do
 
-- [ ] Rendering and performance live in [fcstd-js](https://github.com/caco3/fcstd-js#to-do): links and arrays, per-face colours, sketches, faster loading, rotating and zooming.
+- [ ] Rendering and performance live in [fcstd-js](https://github.com/caco3/fcstd-js#to-do): per-face colours, sketches, faster loading, rotating and zooming.
 - [ ] Look at the `oc_sharing_share_recipients` schema warning that `occ upgrade` prints on the test server.
 - [ ] Pin `FCSTD_JS_REF` to a library release.
 - [ ] First release: CHANGELOG section, annotated tag `v<x.y.z>`, App Store upload.

@@ -5,7 +5,7 @@
 - The server never opens the 3D data: the Viewer app downloads the file as stored, and the browser reads it. Nothing
   is converted, cached or stored on the server. The server only reads one thing from the file: the picture
   `thumbnails/Thumbnail.png`, for the thumbnail in the file list (PHP `ZipArchive`, only if it starts with the PNG signature;
-  the file is copied to a temporary file first, which is removed afterwards; files over 256 MiB are skipped).
+  the file is copied to a temporary file first, which is removed afterwards; files over 256 MiB are skipped, and a picture over 5 MiB inside the file is not read).
 - The 3D kernel (OpenCASCADE, built to WebAssembly) and the zip/XML parsing run in the browser, the kernel in a web worker.
   A file that crashes or hangs them affects only the viewer tab. The page's Content-Security-Policy is not relaxed:
   neither `unsafe-eval` nor `wasm-unsafe-eval` is added.

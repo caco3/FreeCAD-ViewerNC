@@ -29,6 +29,20 @@ class FcstdPreviewTest extends TestCase {
 		$this->assertNull(FcstdPreview::thumbnailPng(self::FIXTURES . 'does-not-exist.FCStd'));
 	}
 
+	public function testAnOversizedPictureIsNotRead(): void {
+		$path = tempnam(sys_get_temp_dir(), 'fcstd');
+		$zip = new \ZipArchive();
+		$zip->open($path, \ZipArchive::OVERWRITE);
+		// zeros compress well: a few kilobytes on disk
+		$zip->addFromString('thumbnails/Thumbnail.png', "\x89PNG" . str_repeat("\0", FcstdPreview::MAX_THUMBNAIL_SIZE));
+		$zip->close();
+		try {
+			$this->assertNull(FcstdPreview::thumbnailPng($path));
+		} finally {
+			unlink($path);
+		}
+	}
+
 	public function testOnlyAPngIsAccepted(): void {
 		$path = tempnam(sys_get_temp_dir(), 'fcstd');
 		$zip = new \ZipArchive();

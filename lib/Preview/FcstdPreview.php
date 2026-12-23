@@ -22,6 +22,8 @@ class FcstdPreview implements IProviderV2 {
 	private const THUMBNAIL = 'thumbnails/Thumbnail.png';
 	/** Larger files are not opened here: reading a zip needs a local copy. */
 	private const MAX_SIZE = 256 * 1024 * 1024;
+	/** FreeCAD stores a small picture; a larger entry is not read into memory. */
+	public const MAX_THUMBNAIL_SIZE = 5 * 1024 * 1024;
 
 	public function __construct(
 		private ITempManager $tempManager,
@@ -47,7 +49,9 @@ class FcstdPreview implements IProviderV2 {
 		if ($zip->open($path, \ZipArchive::RDONLY) !== true) {
 			return null;
 		}
-		$png = $zip->getFromName(self::THUMBNAIL);
+		// The size is checked first: a small file can declare a huge entry (zip bomb).
+		$entry = $zip->statName(self::THUMBNAIL);
+		$png = $entry !== false && $entry['size'] <= self::MAX_THUMBNAIL_SIZE ? $zip->getFromName(self::THUMBNAIL) : false;
 		$zip->close();
 		return is_string($png) && str_starts_with($png, "\x89PNG") ? $png : null;
 	}

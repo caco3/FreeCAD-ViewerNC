@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# End-to-end tests: packs the app, starts Nextcloud 35 in Docker with it, creates the test user
+# End-to-end tests: packs the app, starts Nextcloud 35 (NC_VERSION=33 or 34 for the older ones) in Docker with it, creates the test user
 # and files (setup.sh), then runs the API checks (api.mjs) and the browser test
 # (../ui/smoke.mjs, needs Chrome or Chromium; CHROME=/path overrides /usr/bin/google-chrome).
 # KEEP=1 leaves the container running (http://localhost:8091, alice / Test-alice-2026);
@@ -11,6 +11,7 @@ ROOT=$(cd "$HERE/../.." && pwd)
 COMPOSE=(docker compose -f "$HERE/docker-compose.yml")
 export FREECADVIEWERNC_IT_PORT=${FREECADVIEWERNC_IT_PORT:-8091}
 RESULTS=$HERE/results
+export NC_VERSION=${NC_VERSION:-35}
 rm -rf "$RESULTS" && mkdir -p "$RESULTS"
 
 if [ "${SKIP_PACKAGE:-0}" != 1 ]; then
@@ -21,7 +22,8 @@ fi
 "${COMPOSE[@]}" exec -T nextcloud sh /setup.sh || { "${COMPOSE[@]}" logs --tail 100; exit 1; }
 
 STATUS=0
-echo "## API" | tee "$RESULTS/results.md"
+echo "# Nextcloud $NC_VERSION" | tee "$RESULTS/results.md"
+echo "## API" | tee -a "$RESULTS/results.md"
 node "$HERE/api.mjs" 2>&1 | tee -a "$RESULTS/results.md"
 [ "${PIPESTATUS[0]}" -eq 0 ] || STATUS=1
 echo "## Browser" | tee -a "$RESULTS/results.md"

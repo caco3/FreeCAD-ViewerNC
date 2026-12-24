@@ -4,7 +4,7 @@ name: freecadviewernc-it
 
 services:
   nextcloud:
-    image: nextcloud:35-apache
+    image: nextcloud:${NC_VERSION:-35}-apache
     environment:
       SQLITE_DATABASE: nextcloud
       NEXTCLOUD_ADMIN_USER: admin

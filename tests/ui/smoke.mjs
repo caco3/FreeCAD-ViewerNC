@@ -141,6 +141,29 @@ if (FILE === 'demo.FCStd') {
 	check(!note, 'on a public folder link the linked shape is shown without error' + (note ? ': ' + await note.evaluate((e) => e.textContent) : ''))
 }
 
+// A public link to a single file: the 3D view works there without a login
+if (FILE === 'demo.FCStd') {
+	const share = await fetch(`${NC}/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json`, {
+		method: 'POST',
+		headers: { Authorization: 'Basic ' + Buffer.from(`${USER}:${PASS}`).toString('base64'), 'OCS-APIRequest': 'true' },
+		body: new URLSearchParams({ path: `${DIR.replace(/\/$/, '')}/${FILE}`, shareType: '3', permissions: '1' }),
+	})
+	const token = (await share.json()).ocs?.data?.token
+	const guest = await (await browser.createBrowserContext()).newPage()
+	await guest.goto(`${NC}/index.php/s/${token}`, { waitUntil: 'domcontentloaded' })
+	// The viewer opens by itself; if the page shows the file list instead, click the file
+	const row = `[data-cy-files-list-row-name="${FILE}"]`
+	await guest.waitForSelector(`.fcstd-ui canvas, ${row}`, { timeout: 60_000 }).catch(() => {})
+	if (!(await guest.$('.fcstd-ui canvas'))) await guest.click(`${row} [data-cy-files-list-row-name-link], ${row} .files-list__row-name-link`).catch(() => {})
+	await guest.waitForFunction(() => [...document.querySelectorAll('.fcstd-tree .fcstd-label')].some((e) => e.textContent === 'Demo assembly'), { timeout: 60_000 }).catch(() => {})
+	await sleep(3000)
+	const labels = await guest.$$eval('.fcstd-tree .fcstd-label', (els) => els.map((e) => e.textContent))
+	const note = await guest.$('.fcstd-note.error')
+	await guest.screenshot({ path: `${SHOTS}/public-file.png` })
+	check(labels.includes('Demo assembly'), 'on a public file link the 3D view opens: ' + labels.join(', '))
+	check(!note, 'on a public file link the shapes are shown without error' + (note ? ': ' + await note.evaluate((e) => e.textContent) : ''))
+}
+
 check(errors.length === 0, 'no errors in the console' + (errors.length ? ': ' + errors.join(' | ') : ''))
 
 await browser.close()

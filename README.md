@@ -71,7 +71,7 @@ npm test                  # Vitest
 vendor/bin/phpunit        # composer install first (run Composer and PHP 8.2 with the zip extension in Docker if needed)
 tools/package.sh          # build/freecadviewernc-<version>.tar.gz
 tools/deploy.sh <ssh-host> [nextcloud-dir] [occ-prefix]
-tests/integration/run.sh  # Nextcloud 35 in Docker with the packed app: API checks and a browser test
+tests/integration/run.sh  # Nextcloud 35 (NC_VERSION=33/34) in Docker with the packed app: API checks and a browser test
 ```
 
 See [tests/README.md](tests/README.md) and [CLAUDE.md](CLAUDE.md). The version comes from git tags (`tools/version.sh`).
@@ -80,6 +80,6 @@ The same 3D view as a standalone web page: [fcstd-viewer-web](https://github.com
 Licence AGPL-3.0-or-later. three.js (MIT), JSZip (MIT), occt-import-js (LGPL-2.1) and OpenCASCADE (LGPL-2.1 with exception) are bundled in the built app; the release archive has their licence texts in `licenses/`.
 
 ## GitHub Actions
-`CI` (PHP 8.2–8.4: lint, unit tests, php-cs-fixer, Psalm; frontend: ESLint, tests, package, App Store schema check), `Integration` (Nextcloud 35 in Docker),
+`CI` (PHP 8.2–8.4: lint, unit tests, php-cs-fixer, Psalm; frontend: ESLint, tests, package, App Store schema check), `Integration` (Nextcloud 33, 34 and 35 in Docker),
 `Build` (every push to main: the package as the rolling pre-release "Latest build"), `Release` (tag `v*`: package attached to a GitHub release) and `App Store` (by hand). They fetch the library with `tools/fetch-lib.sh`.
 How a release is published: [docs/APPSTORE.md](docs/APPSTORE.md).

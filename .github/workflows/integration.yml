@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Nextcloud 35 in Docker with the packed app: API and security checks (tests/integration/api.mjs)
+# Nextcloud 33, 34 and 35 in Docker with the packed app: API and security checks (tests/integration/api.mjs)
 # and the browser test (tests/ui/smoke.mjs, headless Chrome of the runner).
 name: Integration
 
@@ -14,8 +14,14 @@ permissions:
 
 jobs:
   integration:
+    name: Nextcloud ${{ matrix.nextcloud }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # every version that appinfo/info.xml claims
+        nextcloud: ['33', '34', '35']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,10 +36,12 @@ jobs:
         run: tools/fetch-lib.sh
       - run: npm ci
       - run: tests/integration/run.sh
+        env:
+          NC_VERSION: ${{ matrix.nextcloud }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: integration-results
+          name: integration-results-nc${{ matrix.nextcloud }}
           path: tests/integration/results/
           if-no-files-found: ignore
       - name: Summary

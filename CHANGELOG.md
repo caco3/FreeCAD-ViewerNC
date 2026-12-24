@@ -4,6 +4,9 @@ All notable changes to FreeCADViewerNC. The format follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Changed
+- Tests: the integration run covers Nextcloud 33, 34 and 35 and a public link to a single file; the viewer component is tested from mounting to closing.
+
 ## 0.1.2 – 2026-12-24
 
 ### Fixed

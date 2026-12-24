@@ -7,7 +7,11 @@ declare(strict_types=1);
 namespace OCA\FreeCADViewerNC\Tests\Unit;
 
 use OCA\FreeCADViewerNC\Preview\FcstdPreview;
+use OCP\Files\File;
+use OCP\Files\Storage\IStorage;
+use OCP\ITempManager;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
 
 class FcstdPreviewTest extends TestCase {
 	private const FIXTURES = __DIR__ . '/../fixtures/';
@@ -40,6 +44,40 @@ class FcstdPreviewTest extends TestCase {
 			$this->assertNull(FcstdPreview::thumbnailPng($path));
 		} finally {
 			unlink($path);
+		}
+	}
+
+	private function preview(string $tmp = ''): FcstdPreview {
+		$temp = $this->createMock(ITempManager::class);
+		$temp->method('getTemporaryFile')->willReturn($tmp);
+		return new FcstdPreview($temp, $this->createMock(LoggerInterface::class));
+	}
+
+	private function file(bool $local, bool $encrypted = false): File {
+		$storage = $this->createMock(IStorage::class);
+		$storage->method('isLocal')->willReturn($local);
+		$storage->method('getLocalFile')->willReturn('/data/demo.FCStd');
+		$file = $this->createMock(File::class);
+		$file->method('getStorage')->willReturn($storage);
+		$file->method('isEncrypted')->willReturn($encrypted);
+		$file->method('getInternalPath')->willReturn('files/demo.FCStd');
+		$file->method('fopen')->willReturnCallback(fn () => fopen(self::FIXTURES . 'demo.FCStd', 'rb'));
+		return $file;
+	}
+
+	public function testALocalFileIsReadWhereItIs(): void {
+		$this->assertSame('/data/demo.FCStd', $this->preview()->localPath($this->file(true)));
+	}
+
+	public function testRemoteAndEncryptedFilesAreCopied(): void {
+		foreach ([$this->file(false), $this->file(true, true)] as $file) {
+			$tmp = tempnam(sys_get_temp_dir(), 'fcstd');
+			try {
+				$this->assertSame($tmp, $this->preview($tmp)->localPath($file));
+				$this->assertFileEquals(self::FIXTURES . 'demo.FCStd', $tmp);
+			} finally {
+				unlink($tmp);
+			}
 		}
 	}
 

@@ -30,19 +30,16 @@ On a public link to a single file they are not available: share the folder inste
 Release
 - [ ] App Store: wait for the [certificate](https://github.com/nextcloud/app-certificate-requests/pull/1647), register the app, add the repository secrets, run the *App Store* workflow ([steps](docs/APPSTORE.md)).
 - [ ] After listing: App Store link and `occ app:install` under *Install*.
-- [ ] Better screenshots: nicer demo models in the file list, the current object tree in the viewer.
 
 Security
-- [ ] Turn on Dependabot alerts; update the development packages that `npm audit` reports.
+- [ ] Development packages: `npm audit` still reports 16 low and moderate issues that need a breaking update of the build tools.
 
 Performance
-- [ ] Show the download progress of large files (the view is empty until the file has arrived).
 - [ ] Decide whether to keep converted shapes in the browser (`persistentCache` of fcstd-js): reopening a large file gets faster, but its geometry stays on that computer.
-- [ ] Thumbnail: read a file on local storage directly instead of copying it first.
 - [ ] Faster first load of large files (12 MB take about 23 s): in [fcstd-js](https://github.com/caco3/fcstd-js#to-do).
 
 Other
-- [ ] Try linked documents with a real assembly and on a public folder share.
+- [ ] Try an assembly made with FreeCAD's Assembly workbench (links between files work).
 
 ## Install
 
@@ -61,7 +58,7 @@ yourself and run `php occ maintenance:mimetype:update-db --repair-filecache`:
 
 ## Security
 
-[SECURITY.md](SECURITY.md): the server does not process the 3D data; the page's Content-Security-Policy is not relaxed.
+[SECURITY.md](SECURITY.md): the server does not process the 3D data; the only addition to the page's Content-Security-Policy is `worker-src 'self'`.
 
 ## Development
 

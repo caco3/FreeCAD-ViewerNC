@@ -72,7 +72,11 @@ const share = await fetch(`${NC}/ocs/v2.php/apps/files_sharing/api/v1/shares?for
 const token = (await share.json()).ocs?.data?.token
 check(!!token, 'a public link to demo.FCStd can be created', `HTTP ${share.status}`)
 if (token) {
-	const shared = await (await fetch(`${NC}/index.php/s/${token}`)).text()
+	const publicPage = await fetch(`${NC}/index.php/s/${token}`)
+	const csp = publicPage.headers.get('content-security-policy') || ''
+	check(/worker-src[^;]*'self'/.test(csp), 'the public share page allows the 3D worker', csp)
+	check(!/unsafe-eval|wasm-unsafe-eval/.test(csp), 'the public share page does not allow eval', csp)
+	const shared = await publicPage.text()
 	check(/apps\/freecadviewernc\/js\/freecadviewernc-main\.mjs/.test(shared), 'the public share page loads the FreeCAD handler')
 	const dl = Buffer.from(await (await fetch(`${NC}/index.php/s/${token}/download`)).arrayBuffer())
 	check(Buffer.compare(original, dl) === 0, 'the public link delivers the file unchanged')

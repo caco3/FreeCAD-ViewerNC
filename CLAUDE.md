@@ -10,6 +10,7 @@ Same conventions as AegisNC and JoplinNC (`../AegisNC`, `../JoplinNC`): tooling,
   WebAssembly in a web worker). PHP only: registers the file type (`RegisterMimeType`, writes `config/mimetypemapping.json`),
   loads the script into the Viewer (`LoadViewerListener`) and makes the thumbnail (`FcstdPreview`, the PNG inside the zip).
   Never add a server-side conversion, and never relax the CSP (`unsafe-eval`, `wasm-unsafe-eval`): the worker is why neither is needed.
+  The only addition is `worker-src 'self'` where the viewer is loaded: public share pages block the worker without it.
 - Rendering logic belongs in fcstd-js, not here. `src/main.js` is only a **Vue 2** component (the Viewer app of Nextcloud 33–35 is
   Vue 2: a handler written in Vue 3 never renders) that mounts the library's widget and maps `--color-*` to the widget's `--fcstd-*` variables.
   The handler must emit `update:loaded` or the Viewer shows its spinner forever.

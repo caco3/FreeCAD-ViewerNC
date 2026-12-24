@@ -58,18 +58,13 @@ class FcstdPreview implements IProviderV2 {
 
 	#[\Override]
 	public function getThumbnail(File $file, int $maxX, int $maxY): ?IImage {
-		$tmp = $this->tempManager->getTemporaryFile('.zip');
 		try {
-			$in = $file->fopen('r');
-			$out = fopen($tmp, 'wb');
-			if ($in === false || $out === false) {
+			$path = $this->localPath($file);
+			if ($path === null) {
 				return null;
 			}
-			stream_copy_to_stream($in, $out);
-			fclose($in);
-			fclose($out);
 
-			$png = self::thumbnailPng($tmp);
+			$png = self::thumbnailPng($path);
 			if ($png === null) {
 				return null;
 			}
@@ -86,5 +81,26 @@ class FcstdPreview implements IProviderV2 {
 		} finally {
 			$this->tempManager->clean();
 		}
+	}
+
+	/**
+	 * A path ZipArchive can read: the file itself on local, unencrypted storage, otherwise a temporary copy
+	 * (object storage, external storage, encryption).
+	 */
+	public function localPath(File $file): ?string {
+		if (!$file->isEncrypted() && $file->getStorage()->isLocal()) {
+			$path = $file->getStorage()->getLocalFile($file->getInternalPath());
+			return $path === false ? null : $path;
+		}
+		$tmp = $this->tempManager->getTemporaryFile('.zip');
+		$in = $file->fopen('r');
+		$out = $tmp === false ? false : fopen($tmp, 'wb');
+		if ($tmp === false || $in === false || $out === false) {
+			return null;
+		}
+		stream_copy_to_stream($in, $out);
+		fclose($in);
+		fclose($out);
+		return $tmp;
 	}
 }

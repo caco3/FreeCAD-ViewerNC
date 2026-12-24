@@ -4,6 +4,15 @@ All notable changes to FreeCADViewerNC. The format follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## 0.1.2 – 2026-12-24
+
+### Fixed
+- The 3D view works on public share links: the browser blocked its web worker there.
+
+### Changed
+- Large files show how much has been downloaded.
+- Thumbnails of files on local, unencrypted storage are read directly instead of from a temporary copy.
+
 ## 0.1.1 – 2026-12-24
 
 ### Security

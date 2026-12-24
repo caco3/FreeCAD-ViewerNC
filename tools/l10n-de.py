@@ -15,6 +15,8 @@ T = {
     'Bottom': 'Unten',
     'Could not convert {label}: {message}': '{label} konnte nicht umgewandelt werden: {message}',
     'Document': 'Dokument',
+    'Downloading: {received} MB': 'Wird heruntergeladen: {received} MB',
+    'Downloading: {received} of {total} MB': 'Wird heruntergeladen: {received} von {total} MB',
     'Edges': 'Kanten',
     'Fit': 'Einpassen',
     'Front': 'Vorne',

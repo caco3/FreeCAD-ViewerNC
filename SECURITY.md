@@ -5,10 +5,11 @@
 - The server never opens the 3D data: the Viewer app downloads the file as stored, and the browser reads it. Nothing
   is converted, cached or stored on the server. The server only reads one thing from the file: the picture
   `thumbnails/Thumbnail.png`, for the thumbnail in the file list (PHP `ZipArchive`, only if it starts with the PNG signature;
-  the file is copied to a temporary file first, which is removed afterwards; files over 256 MiB are skipped, and a picture over 5 MiB inside the file is not read).
+  a file on remote or encrypted storage is copied to a temporary file first, which is removed afterwards; files over 256 MiB are skipped, and a picture over 5 MiB inside the file is not read).
 - The 3D kernel (OpenCASCADE, built to WebAssembly) and the zip/XML parsing run in the browser, the kernel in a web worker.
-  A file that crashes or hangs them affects only the viewer tab. The page's Content-Security-Policy is not relaxed:
-  neither `unsafe-eval` nor `wasm-unsafe-eval` is added.
+  A file that crashes or hangs them affects only the viewer tab. On pages that load the viewer the app adds `worker-src 'self'` to the
+  Content-Security-Policy (public share pages would block the worker otherwise). Neither `unsafe-eval` nor
+  `wasm-unsafe-eval` is added.
 - FreeCAD files can hold Python (macros, `Part::FeaturePython`), but this app never runs it: it reads only the XML of the
   document and the BREP geometry. Names and labels from the file are inserted as text, never as HTML.
 - The app stores nothing: no settings, no database tables, no user data. The only thing it writes is its entry in

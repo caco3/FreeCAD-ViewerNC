@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { translate as t } from '@nextcloud/l10n'
+import { readWithProgress } from './download.js'
 import { linkedFileUrl } from './linked.js'
 
 // The Viewer app of Nextcloud 33-35 is written in Vue 2: a handler is a Vue 2 component. This one only
@@ -19,6 +20,7 @@ const FcstdView = {
 		return h('div', {
 			class: 'freecadviewernc-host',
 			style: {
+				position: 'relative',
 				width: '100%',
 				height: '100%',
 				'--fcstd-bg': 'var(--color-main-background)',
@@ -72,13 +74,27 @@ const FcstdView = {
 				document: t('freecadviewernc', 'Document'),
 			},
 		})
+		// A large file takes a while to arrive: say how far it is, on top of the still empty view
+		const note = document.createElement('div')
+		note.className = 'freecadviewernc-download'
+		note.setAttribute('role', 'status')
+		note.style.cssText = 'position:absolute;left:0;right:0;top:50%;text-align:center;color:var(--color-text-maxcontrast)'
+		this.$el.append(note)
+		const mb = (bytes) => (bytes / 1e6).toFixed(1)
 		try {
 			const response = await fetch(this.source, { credentials: 'same-origin' })
 			if (!response.ok) throw new Error('HTTP ' + response.status)
-			await this.ui.load(await response.arrayBuffer(), { path })
+			const data = await readWithProgress(response, (received, total) => {
+				note.textContent = total
+					? t('freecadviewernc', 'Downloading: {received} of {total} MB', { received: mb(received), total: mb(total) })
+					: t('freecadviewernc', 'Downloading: {received} MB', { received: mb(received) })
+			})
+			note.remove()
+			if (!this.gone) await this.ui.load(data, { path })
 		} catch (e) {
 			// the widget shows the message for a broken file; this covers the download
 			console.error('freecadviewernc', e)
+			if (note.isConnected) note.textContent = t('freecadviewernc', 'This file cannot be shown: {message}', { message: e.message })
 		}
 	},
 	beforeDestroy() {

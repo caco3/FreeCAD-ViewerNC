@@ -118,6 +118,29 @@ if (await page.waitForSelector(linkedRow, { timeout: 10_000 }).catch(() => null)
 	await page.screenshot({ path: `${SHOTS}/linked.png` })
 }
 
+// A public link to the folder: the linked document is read from inside the share, without a login
+if (FILE === 'demo.FCStd') {
+	const share = await fetch(`${NC}/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json`, {
+		method: 'POST',
+		headers: { Authorization: 'Basic ' + Buffer.from(`${USER}:${PASS}`).toString('base64'), 'OCS-APIRequest': 'true' },
+		body: new URLSearchParams({ path: DIR, shareType: '3', permissions: '1' }),
+	})
+	const token = (await share.json()).ocs?.data?.token
+	const guest = await (await browser.createBrowserContext()).newPage()
+	const requests = []
+	guest.on('request', (r) => requests.push(new URL(r.url()).pathname))
+	await guest.goto(`${NC}/index.php/s/${token}`, { waitUntil: 'domcontentloaded' })
+	const row = '[data-cy-files-list-row-name="linked.FCStd"]'
+	await guest.waitForSelector(row, { timeout: 60_000 })
+	await guest.click(`${row} [data-cy-files-list-row-name-link], ${row} .files-list__row-name-link`)
+	await guest.waitForFunction(() => [...document.querySelectorAll('.fcstd-tree .fcstd-label')].some((e) => e.textContent === 'Linked pin'), { timeout: 60_000 }).catch(() => {})
+	await sleep(3000)
+	check(requests.some((p) => p.includes('/public.php/') && p.endsWith('/demo.FCStd')), 'on a public folder link the linked document is downloaded from the share')
+	const note = await guest.$('.fcstd-note.error')
+	await guest.screenshot({ path: `${SHOTS}/public.png` })
+	check(!note, 'on a public folder link the linked shape is shown without error' + (note ? ': ' + await note.evaluate((e) => e.textContent) : ''))
+}
+
 check(errors.length === 0, 'no errors in the console' + (errors.length ? ': ' + errors.join(' | ') : ''))
 
 await browser.close()

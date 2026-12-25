@@ -4,6 +4,8 @@ All notable changes to FreeCADViewerNC. The format follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## 0.2.0 – 2026-12-25
+
 ### Added
 - Image planes, texts, annotations and Draft dimensions are shown (fcstd-js 0.2.1).
 

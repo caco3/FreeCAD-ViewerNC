@@ -164,6 +164,7 @@ for (const [type, id, mime] of [
 	['fcstd', 'cadviewer3d', 'application/x-extension-fcstd'],
 	['step', 'cadviewer3d-step', 'model/step'],
 	['stl', 'cadviewer3d-stl', 'model/stl'],
+	['3mf', 'cadviewer3d-3mf', 'model/3mf'],
 ]) {
 	if (settings[type] === false) continue
 	window.OCA?.Viewer?.registerHandler({

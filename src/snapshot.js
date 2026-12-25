@@ -54,5 +54,5 @@ function picture(scene) {
  * @return {string} e.g. wagon.png
  */
 export function pictureName(path) {
-	return path.split('/').pop().replace(/\.(fcstd|step|stp|stl)$/i, '') + '.png'
+	return path.split('/').pop().replace(/\.(fcstd|step|stp|stl|3mf)$/i, '') + '.png'
 }

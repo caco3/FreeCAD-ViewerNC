@@ -1,6 +1,6 @@
 # CAD Viewer 3D
 
-Opens [FreeCAD](https://www.freecad.org/) `.FCStd`, STEP (`.step`, `.stp`) and STL files in 3D right in Nextcloud Files, like images and PDFs. FreeCAD files show the picture stored in them as thumbnail.
+Opens [FreeCAD](https://www.freecad.org/) `.FCStd`, STEP (`.step`, `.stp`), STL and 3MF files in 3D right in Nextcloud Files, like images and PDFs. FreeCAD and 3MF files show the picture stored in them as thumbnail.
 
 **This is an unofficial companion app.** It is not affiliated with, endorsed by, or supported by the FreeCAD project or
 Nextcloud GmbH. Do not report problems with it to them: use the [issues of this repository](https://github.com/caco3/CADViewer3D/issues).
@@ -16,12 +16,13 @@ It contains no FreeCAD code: it reads the file format (a zip with XML and OpenCA
 | FreeCAD | `.FCStd` | the saved geometry with the object tree, colours, transparency and visibility | yes, the picture in the file |
 | STEP | `.step`, `.stp` | the assembly structure, names and colours | no |
 | STL (binary or text) | `.stl` | a single mesh without colour | no |
+| 3MF | `.3mf` | the parts in their places, with names and colours | yes, if the file holds a PNG |
 
 The same viewer as a web page, without Nextcloud: [CAD Viewer 3D (web)](https://github.com/caco3/CADViewer3D-web).
 
 ## How it works
 
-- Click a `.FCStd`, STEP or STL file in Files (or on a public share page): it opens in the same viewer window as images and PDFs.
+- Click a `.FCStd`, STEP, STL or 3MF file in Files (or on a public share page): it opens in the same viewer window as images and PDFs.
 - Orbit with the left mouse button, pan with the right, zoom with the wheel; standard views, fit, edges, wireframe.
   Click an object to select it in the tree.
 - The **object tree** follows the FreeCAD document (groups, App::Part) and uses its colours, transparency and visibility.
@@ -33,7 +34,9 @@ The same viewer as a web page, without Nextcloud: [CAD Viewer 3D (web)](https://
 - **STEP** files show their assembly structure, names and colours. They are converted in one piece, so a large one takes
   a while before anything appears (at most ten minutes). **STL** files are a single mesh without colour.
   Neither holds a preview picture: they keep the generic icon.
-- Another app that already handles STEP or STL keeps them; FreeCAD files are not affected.
+- **3MF** files show their parts with names, units and colours. The filament colours and painting that slicers such as
+  Bambu Studio store beside the model are not shown.
+- Another app that already handles STEP, STL or 3MF keeps them; FreeCAD files are not affected.
 - **Save image** downloads the current view as a PNG.
 - On phones and tablets, one finger turns the model and two fingers zoom and move it.
 - Files over 50 MB (20 MB on touch devices) are loaded only after you confirm.
@@ -50,10 +53,10 @@ Administration settings → *CAD Viewer 3D*:
 
 | Setting | Default | |
 | --- | --- | --- |
-| FreeCAD, STEP, STL | on | which files open in the 3D viewer; thumbnails of FreeCAD files stay |
+| FreeCAD, STEP, STL, 3MF | on | which files open in the 3D viewer; thumbnails stay |
 | Keep converted models in the browser | on | faster reload. The geometry stays in each user's browser (IndexedDB, at most 512 MB), in some browsers (for example Chrome) also after logging out. Switching it off deletes it the next time the user opens Nextcloud |
 
-From the command line: `php occ config:app:set cadviewer3d types_stl --value=0` (also `types_fcstd`, `types_step`, `cache`).
+From the command line: `php occ config:app:set cadviewer3d types_stl --value=0` (also `types_fcstd`, `types_step`, `types_3mf`, `cache`).
 
 ## To do
 

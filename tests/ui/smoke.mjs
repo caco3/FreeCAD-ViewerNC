@@ -164,8 +164,8 @@ if (await page.waitForSelector(linkedRow, { timeout: 10_000 }).catch(() => null)
 	await page.screenshot({ path: `${SHOTS}/linked.png` })
 }
 
-// STEP and STL files open in the same viewer
-for (const [name, expected] of [['assembly.step', ['Stool', 'Seat', 'Leg']], ['plate.stl', ['plate']]]) {
+// STEP, STL and 3MF files open in the same viewer
+for (const [name, expected] of [['assembly.step', ['Stool', 'Seat', 'Leg']], ['plate.stl', ['plate']], ['blocks.3mf', ['blocks', 'Base', 'Tower']]]) {
 	await open('/index.php/apps/files/files?dir=' + encodeURIComponent(DIR), '.files-list, [data-cy-files-content]', page)
 	const row = `[data-cy-files-list-row-name="${name}"]`
 	if (!await page.waitForSelector(row, { timeout: 10_000 }).catch(() => null)) continue

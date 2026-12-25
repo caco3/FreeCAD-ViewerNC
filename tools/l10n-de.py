@@ -12,6 +12,7 @@ PLURAL = 'nplurals=2; plural=(n != 1);'
 # English: (du, Sie); a plain string is the same for both.
 T = {
     '3D viewer': '3D-Ansicht',
+    '3MF files (.3mf)': '3MF-Dateien (.3mf)',
     'A file opens much faster the next time. The geometry stays in each user\'s browser, in some browsers (for example Chrome) also after logging out. Needs HTTPS. When switched off, it is deleted the next time the user opens Nextcloud.':
         'Eine Datei öffnet sich beim nächsten Mal viel schneller. Die Geometrie bleibt im Browser jeder Person, in manchen Browsern (zum Beispiel Chrome) auch nach dem Abmelden. Braucht HTTPS. Beim Ausschalten wird sie gelöscht, sobald die Person Nextcloud das nächste Mal öffnet.',
     'Back': 'Hinten',

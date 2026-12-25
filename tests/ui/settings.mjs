@@ -67,7 +67,7 @@ async function toggle(label) {
 }
 
 await openSettings()
-check((await boxes()).join() === 'true,true,true,true', 'the settings page has its four boxes, all ticked: ' + (await boxes()).join())
+check((await boxes()).join() === 'true,true,true,true,true', 'the settings page has its five boxes, all ticked: ' + (await boxes()).join())
 await admin.screenshot({ path: `${SHOTS}/settings.png` })
 
 const user = await session(USER)
@@ -91,7 +91,7 @@ check((await databases()).includes('fcstd-js'), 'the converted model is kept in 
 await toggle('STL files (.stl)')
 await toggle('Keep converted models in the browser')
 await openSettings()
-check((await boxes()).join() === 'true,true,false,false', 'the boxes stay as they were set: ' + (await boxes()).join())
+check((await boxes()).join() === 'true,true,false,true,false', 'the boxes stay as they were set: ' + (await boxes()).join())
 
 check(!await opens('plate.stl'), 'a switched off file type no longer opens in the 3D viewer')
 const kernel = []

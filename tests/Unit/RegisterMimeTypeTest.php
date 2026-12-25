@@ -45,14 +45,14 @@ class RegisterMimeTypeTest extends TestCase {
 			return 1;
 		});
 		$this->step->run($this->output);
-		$this->assertSame(['fcstd' => ['application/x-extension-fcstd'], 'step' => ['model/step'], 'stp' => ['model/step'], 'stl' => ['model/stl']], $this->mapping());
-		$this->assertSame(['fcstd' => 29, 'step' => 10, 'stp' => 10, 'stl' => 9], $updated);
+		$this->assertSame(['fcstd' => ['application/x-extension-fcstd'], 'step' => ['model/step'], 'stp' => ['model/step'], 'stl' => ['model/stl'], '3mf' => ['model/3mf']], $this->mapping());
+		$this->assertSame(['fcstd' => 29, 'step' => 10, 'stp' => 10, 'stl' => 9, '3mf' => 9], $updated);
 	}
 
 	public function testKeepsTheAdminsOtherEntries(): void {
 		file_put_contents($this->dir . 'mimetypemapping.json', '{"xyz": ["application/x-xyz"], "fcstd": ["application/octet-stream"]}');
 		$this->step->run($this->output);
-		$this->assertSame(['xyz' => ['application/x-xyz']] + ['fcstd' => ['application/x-extension-fcstd'], 'step' => ['model/step'], 'stp' => ['model/step'], 'stl' => ['model/stl']], $this->mapping());
+		$this->assertSame(['xyz' => ['application/x-xyz']] + ['fcstd' => ['application/x-extension-fcstd'], 'step' => ['model/step'], 'stp' => ['model/step'], 'stl' => ['model/stl'], '3mf' => ['model/3mf']], $this->mapping());
 	}
 
 	public function testATypeChosenByOthersForStlStays(): void {
@@ -64,7 +64,7 @@ class RegisterMimeTypeTest extends TestCase {
 		});
 		$this->step->run($this->output);
 		$this->assertSame(['application/sla'], $this->mapping()['stl']);
-		$this->assertSame(['fcstd', 'step', 'stp'], $updated);
+		$this->assertSame(['fcstd', 'step', 'stp', '3mf'], $updated);
 	}
 
 	public function testRunningTwiceChangesNothing(): void {

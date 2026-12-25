@@ -1,6 +1,6 @@
 # CAD Viewer 3D – notes for AI assistants
 
-Nextcloud app (`cadviewer3d`, namespace `OCA\CADViewer3D`) that opens FreeCAD `.FCStd`, STEP and STL files in Nextcloud's Viewer app and uses the
+Nextcloud app (`cadviewer3d`, namespace `OCA\CADViewer3D`) that opens FreeCAD `.FCStd`, STEP, STL and 3MF files in Nextcloud's Viewer app and uses the
 picture inside a `.FCStd` file as thumbnail. Licence AGPL-3.0-or-later; every file carries an SPDX header. One of three repos:
 `fcstd-js` (library: parser, three.js scene, framework-free widget `mountViewer`), `CADViewer3D-web` (standalone viewer) and this one.
 Same conventions as AegisNC and JoplinNC (`../AegisNC`, `../JoplinNC`): tooling, CI, release, l10n, tests.

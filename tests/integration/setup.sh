@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Runs inside the Nextcloud container (as root): enables the app and creates the test user and files.
 # APP=<dir> (with APP_ID) installs another copy of the app (upgrade.sh); ENCRYPTION=1 switches server-side encryption on first.
-#   alice: FreeCAD files in /FreeCAD: assembly.step, plate.stl, linked.FCStd (links into demo.FCStd), demo.FCStd, nothumb.FCStd (no thumbnail inside), broken.FCStd (no zip)
+#   alice: FreeCAD files in /FreeCAD: assembly.step, plate.stl, blocks.3mf, linked.FCStd (links into demo.FCStd), demo.FCStd, nothumb.FCStd (no thumbnail inside), broken.FCStd (no zip)
 set -eu
 APP_ID=${APP_ID:-cadviewer3d}
 occ() { su -s /bin/sh www-data -c "php /var/www/html/occ $*"; }
@@ -28,13 +28,13 @@ if [ "${ENCRYPTION:-0}" = 1 ]; then
 	# only what is uploaded is encrypted, not what is copied into the data folder
 	dav=http://localhost/remote.php/dav/files/alice
 	curl -sf -u alice:Test-alice-2026 -X MKCOL "$dav/FreeCAD"
-	for f in demo.FCStd linked.FCStd nothumb.FCStd broken.FCStd assembly.step plate.stl; do
+	for f in demo.FCStd linked.FCStd nothumb.FCStd broken.FCStd assembly.step plate.stl blocks.3mf; do
 		curl -sf -u alice:Test-alice-2026 -T "/fixtures/$f" "$dav/FreeCAD/$f"
 	done
 	head -c 6 "$data/alice/files/FreeCAD/demo.FCStd" | grep -q HBEGIN || { echo 'the files are not encrypted' >&2; exit 1; }
 else
 	mkdir -p "$data/alice/files/FreeCAD"
-	cp /fixtures/demo.FCStd /fixtures/linked.FCStd /fixtures/nothumb.FCStd /fixtures/broken.FCStd /fixtures/assembly.step /fixtures/plate.stl "$data/alice/files/FreeCAD/"
+	cp /fixtures/demo.FCStd /fixtures/linked.FCStd /fixtures/nothumb.FCStd /fixtures/broken.FCStd /fixtures/assembly.step /fixtures/plate.stl /fixtures/blocks.3mf "$data/alice/files/FreeCAD/"
 	chown -R www-data:www-data "$data/alice"
 	occ files:scan alice >/dev/null
 fi

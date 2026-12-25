@@ -41,6 +41,7 @@ class AdminForm implements IDeclarativeSettingsForm {
 				$box('fcstd', $this->l10n->t('File types'), $this->l10n->t('FreeCAD files (.FCStd)')),
 				$box('step', '', $this->l10n->t('STEP files (.step, .stp)')),
 				$box('stl', '', $this->l10n->t('STL files (.stl)')),
+				$box('3mf', '', $this->l10n->t('3MF files (.3mf)')),
 				$box(
 					'cache',
 					$this->l10n->t('Faster reload'),

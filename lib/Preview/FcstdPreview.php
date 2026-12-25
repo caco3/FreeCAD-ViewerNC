@@ -15,11 +15,13 @@ use OCP\Preview\IProviderV2;
 use Psr\Log\LoggerInterface;
 
 /**
- * Thumbnail of a FreeCAD file: the picture FreeCAD stores in the file itself (thumbnails/Thumbnail.png),
- * as the preview of the file list. Files saved without a GUI (FreeCAD command line) have none.
+ * Thumbnail of a FreeCAD or 3MF file: the picture stored in the file itself, as the preview of the file list.
+ * FreeCAD files saved without a GUI (command line) have none, and neither have many 3MF files.
  */
 class FcstdPreview implements IProviderV2 {
 	private const THUMBNAIL = 'thumbnails/Thumbnail.png';
+	/** Where slicers put the picture in a 3MF file without naming it */
+	private const THUMBNAILS_3MF = ['Metadata/thumbnail.png', 'Metadata/plate_1.png'];
 	/** Larger files are not opened here: reading a zip needs a local copy. */
 	private const MAX_SIZE = 256 * 1024 * 1024;
 	/** FreeCAD stores a small picture; a larger entry is not read into memory. */
@@ -33,7 +35,7 @@ class FcstdPreview implements IProviderV2 {
 
 	#[\Override]
 	public function getMimeType(): string {
-		return '/^application\/x-extension-fcstd$/';
+		return '/^(application\/x-extension-fcstd|model\/3mf)$/';
 	}
 
 	#[\Override]
@@ -42,18 +44,42 @@ class FcstdPreview implements IProviderV2 {
 	}
 
 	/**
-	 * The PNG stored in a .FCStd file (a zip), or null when there is none or the file is no zip.
+	 * The PNG stored in a .FCStd or .3mf file (both zips), or null when there is none or the file is no zip.
 	 */
 	public static function thumbnailPng(string $path): ?string {
 		$zip = new \ZipArchive();
 		if ($zip->open($path, \ZipArchive::RDONLY) !== true) {
 			return null;
 		}
-		// The size is checked first: a small file can declare a huge entry (zip bomb).
-		$entry = $zip->statName(self::THUMBNAIL);
-		$png = $entry !== false && $entry['size'] <= self::MAX_THUMBNAIL_SIZE ? $zip->getFromName(self::THUMBNAIL) : false;
+		$png = null;
+		foreach ([self::THUMBNAIL, self::namedThumbnail($zip), ...self::THUMBNAILS_3MF] as $name) {
+			$data = $name === null ? null : self::entry($zip, $name);
+			if ($data !== null && str_starts_with($data, "\x89PNG")) {
+				$png = $data;
+				break;
+			}
+		}
 		$zip->close();
-		return is_string($png) && str_starts_with($png, "\x89PNG") ? $png : null;
+		return $png;
+	}
+
+	/** The content of a small entry; the size is checked first: a small file can declare a huge one (zip bomb) */
+	private static function entry(\ZipArchive $zip, string $name): ?string {
+		$entry = $zip->statName($name);
+		$data = $entry !== false && $entry['size'] <= self::MAX_THUMBNAIL_SIZE ? $zip->getFromName($name) : false;
+		return is_string($data) ? $data : null;
+	}
+
+	/** The thumbnail that a 3MF file names in its list of relationships */
+	private static function namedThumbnail(\ZipArchive $zip): ?string {
+		// read with a pattern: no XML parser for a file from anyone
+		preg_match_all('/<Relationship\s[^>]*>/', self::entry($zip, '_rels/.rels') ?? '', $relationships);
+		foreach ($relationships[0] as $relationship) {
+			if (str_contains($relationship, '/metadata/thumbnail"') && preg_match('/\sTarget="\/?([^"]+)"/', $relationship, $target)) {
+				return $target[1];
+			}
+		}
+		return null;
 	}
 
 	#[\Override]
@@ -76,7 +102,7 @@ class FcstdPreview implements IProviderV2 {
 			$image->scaleDownToFit($maxX, $maxY);
 			return $image;
 		} catch (\Throwable $e) {
-			$this->logger->debug('FreeCAD thumbnail failed: ' . $e->getMessage(), ['app' => 'cadviewer3d']);
+			$this->logger->debug('3D thumbnail failed: ' . $e->getMessage(), ['app' => 'cadviewer3d']);
 			return null;
 		} finally {
 			$this->tempManager->clean();

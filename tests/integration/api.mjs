@@ -39,7 +39,7 @@ for (const name of ['demo.FCStd', 'nothumb.FCStd', 'broken.FCStd']) {
 	check(files[name]?.type === 'application/x-extension-fcstd', `${name} has the FreeCAD file type`, files[name]?.type)
 }
 
-for (const [name, type] of [['assembly.step', 'model/step'], ['plate.stl', 'model/stl']]) {
+for (const [name, type] of [['assembly.step', 'model/step'], ['plate.stl', 'model/stl'], ['blocks.3mf', 'model/3mf']]) {
 	check(files[name]?.type === type, `${name} has the type ${type}`, files[name]?.type)
 }
 
@@ -54,6 +54,7 @@ const thumb = await preview(files['demo.FCStd'].id)
 const png = Buffer.from(await thumb.arrayBuffer())
 check(thumb.status === 200 && thumb.headers.get('content-type') === 'image/png' && png.subarray(1, 4).toString() === 'PNG', 'the thumbnail of demo.FCStd is a PNG', `HTTP ${thumb.status}`)
 check(png.length >= 24 && png.readUInt32BE(16) === 64 && png.readUInt32BE(20) === 64, 'the thumbnail is the picture stored in the file (64 x 64, not scaled up)')
+check((await preview(files['blocks.3mf'].id)).status === 200, 'the thumbnail of blocks.3mf is the picture stored in it')
 check((await preview(files['nothumb.FCStd'].id)).status !== 200, 'no thumbnail for a file without picture (generic icon)')
 check((await preview(files['broken.FCStd'].id)).status !== 200, 'no thumbnail for a file that is no zip')
 
@@ -73,7 +74,7 @@ const state = (text) => {
 	const value = /id="initial-state-cadviewer3d-settings" value="([^"]*)"/.exec(text)?.[1]
 	return value ? Buffer.from(value, 'base64').toString() : ''
 }
-check(state(html) === '{"fcstd":true,"step":true,"stl":true,"cache":true}', 'at first every file type and the browser cache are on', state(html))
+check(state(html) === '{"fcstd":true,"step":true,"stl":true,"3mf":true,"cache":true}', 'at first every file type and the browser cache are on', state(html))
 
 // ... and on a public share page
 const share = await fetch(`${NC}/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json`, {

@@ -13,9 +13,9 @@ use OCP\Migration\IRepairStep;
 use Psr\Log\LoggerInterface;
 
 /**
- * Nextcloud does not know .FCStd, .step and .stl: files get application/octet-stream and the Viewer cannot choose a
+ * Nextcloud does not know .FCStd, .step, .stl and .3mf: files get application/octet-stream and the Viewer cannot choose a
  * handler. This adds the extensions to config/mimetypemapping.json (the documented admin mechanism) and gives the
- * files that already exist the new types. A type that an admin or another app chose for STEP or STL stays.
+ * files that already exist the new types. A type that an admin or another app chose for STEP, STL or 3MF stays.
  */
 class RegisterMimeType implements IRepairStep {
 	public const EXTENSION = 'fcstd';
@@ -28,7 +28,7 @@ class RegisterMimeType implements IRepairStep {
 
 	#[\Override]
 	public function getName(): string {
-		return 'Register the file types of the 3D viewer (.FCStd, .step, .stp, .stl)';
+		return 'Register the file types of the 3D viewer (.FCStd, .step, .stp, .stl, .3mf)';
 	}
 
 	#[\Override]

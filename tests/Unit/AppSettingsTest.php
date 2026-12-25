@@ -23,12 +23,12 @@ class AppSettingsTest extends TestCase {
 	}
 
 	public function testEverythingIsOnAtFirst(): void {
-		$this->assertSame(['fcstd' => true, 'step' => true, 'stl' => true, 'cache' => true], $this->settings([]));
+		$this->assertSame(['fcstd' => true, 'step' => true, 'stl' => true, '3mf' => true, 'cache' => true], $this->settings([]));
 	}
 
 	public function testAnEmptyBoxSwitchesOff(): void {
 		$this->assertSame(
-			['fcstd' => true, 'step' => false, 'stl' => false, 'cache' => false],
+			['fcstd' => true, 'step' => false, 'stl' => false, '3mf' => true, 'cache' => false],
 			$this->settings(['types_fcstd' => '1', 'types_step' => '', 'types_stl' => '0', 'cache' => 'false']),
 		);
 	}

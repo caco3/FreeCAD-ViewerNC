@@ -24,6 +24,33 @@ class FcstdPreviewTest extends TestCase {
 		$this->assertSame([64, 64], [$width, $height]);
 	}
 
+	public function testThumbnailOfA3mfFile(): void {
+		$png = FcstdPreview::thumbnailPng(self::FIXTURES . 'blocks.3mf');
+		$this->assertNotNull($png);
+		$this->assertSame([64, 64], array_slice(getimagesizefromstring($png), 0, 2));
+	}
+
+	public function testThePictureNamedByA3mfFileOrWhereSlicersPutIt(): void {
+		$png = FcstdPreview::thumbnailPng(self::FIXTURES . 'demo.FCStd');
+		foreach ([
+			['_rels/.rels' => '<Relationships><Relationship Type="x/metadata/thumbnail" Target="/Other/picture.png"/></Relationships>', 'Other/picture.png' => $png],
+			['Metadata/plate_1.png' => $png],
+		] as $entries) {
+			$path = tempnam(sys_get_temp_dir(), '3mf');
+			$zip = new \ZipArchive();
+			$zip->open($path, \ZipArchive::OVERWRITE);
+			foreach ($entries as $name => $content) {
+				$zip->addFromString($name, $content);
+			}
+			$zip->close();
+			try {
+				$this->assertSame($png, FcstdPreview::thumbnailPng($path));
+			} finally {
+				unlink($path);
+			}
+		}
+	}
+
 	public function testNoThumbnailWhenTheFileHasNone(): void {
 		$this->assertNull(FcstdPreview::thumbnailPng(self::FIXTURES . 'nothumb.FCStd'));
 	}

@@ -4,6 +4,11 @@ All notable changes to CAD Viewer 3D. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## 0.5.0 – 2026-12-25
+
+### Added
+- 3MF files are shown, with their parts, names and colours, and with their preview picture as thumbnail.
+
 ## 0.4.0 – 2026-12-25
 
 ### Added

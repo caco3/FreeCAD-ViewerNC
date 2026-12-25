@@ -3,9 +3,9 @@
       xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
     <id>cadviewer3d</id>
     <name>CAD Viewer 3D</name>
-    <summary>View FreeCAD, STEP and STL files in 3D directly in Nextcloud Files</summary>
-    <summary lang="de">FreeCAD-, STEP- und STL-Dateien direkt in Nextcloud Files in 3D ansehen</summary>
-    <description><![CDATA[Opens **FreeCAD** documents (`.FCStd`), **STEP** (`.step`, `.stp`) and **STL** (`.stl`) files in Nextcloud's file viewer, like images and PDFs. For FreeCAD documents it shows the preview picture stored in the file as thumbnail in the file list.
+    <summary>View FreeCAD, STEP, STL and 3MF files in 3D directly in Nextcloud Files</summary>
+    <summary lang="de">FreeCAD-, STEP-, STL- und 3MF-Dateien direkt in Nextcloud Files in 3D ansehen</summary>
+    <description><![CDATA[Opens **FreeCAD** documents (`.FCStd`), **STEP** (`.step`, `.stp`), **STL** (`.stl`) and **3MF** (`.3mf`) files in Nextcloud's file viewer, like images and PDFs. For FreeCAD documents and 3MF files it shows the preview picture stored in the file as thumbnail in the file list.
 
 - Interactive 3D view: orbit, pan, zoom, standard views, edges and wireframe
 - Object tree with visibility toggles, follows the groups and parts of the FreeCAD document or STEP assembly, uses its colours and transparency
@@ -14,7 +14,7 @@
 - Shows the saved geometry of every object; the model is not recomputed, so FreeCAD itself is not needed
 
 Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI assistance.]]></description>
-    <description lang="de"><![CDATA[Öffnet **FreeCAD**-Dokumente (`.FCStd`), **STEP**- (`.step`, `.stp`) und **STL**-Dateien (`.stl`) im Dateibetrachter von Nextcloud, wie Bilder und PDFs. Bei FreeCAD-Dokumenten erscheint das in der Datei gespeicherte Vorschaubild als Miniatur in der Dateiliste.
+    <description lang="de"><![CDATA[Öffnet **FreeCAD**-Dokumente (`.FCStd`), **STEP**- (`.step`, `.stp`), **STL**- (`.stl`) und **3MF**-Dateien (`.3mf`) im Dateibetrachter von Nextcloud, wie Bilder und PDFs. Bei FreeCAD-Dokumenten und 3MF-Dateien erscheint das in der Datei gespeicherte Vorschaubild als Miniatur in der Dateiliste.
 
 - Interaktive 3D-Ansicht: drehen, verschieben, zoomen, Standardansichten, Kanten und Drahtgitter
 - Objektbaum mit ein- und ausblendbaren Objekten, folgt den Gruppen und Teilen des FreeCAD-Dokuments oder der STEP-Baugruppe, mit deren Farben und Transparenz

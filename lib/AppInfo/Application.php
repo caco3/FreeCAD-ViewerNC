@@ -19,7 +19,7 @@ class Application extends App implements IBootstrap {
 	public const APP_ID = 'cadviewer3d';
 	public const MIME_TYPE = 'application/x-extension-fcstd';
 	/** Further file types the viewer opens: extension => type */
-	public const OTHER_TYPES = ['step' => 'model/step', 'stp' => 'model/step', 'stl' => 'model/stl'];
+	public const OTHER_TYPES = ['step' => 'model/step', 'stp' => 'model/step', 'stl' => 'model/stl', '3mf' => 'model/3mf'];
 
 	public function __construct() {
 		parent::__construct(self::APP_ID);
@@ -30,7 +30,7 @@ class Application extends App implements IBootstrap {
 		// The Viewer app (shipped with Nextcloud) fires LoadViewer whenever it may open a file.
 		$context->registerEventListener(LoadViewer::class, LoadViewerListener::class);
 		$context->registerDeclarativeSettings(AdminForm::class);
-		$context->registerPreviewProvider(FcstdPreview::class, '/^application\/x-extension-fcstd$/');
+		$context->registerPreviewProvider(FcstdPreview::class, '/^(application\/x-extension-fcstd|model\/3mf)$/');
 	}
 
 	#[\Override]

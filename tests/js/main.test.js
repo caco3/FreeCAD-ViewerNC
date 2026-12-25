@@ -19,6 +19,7 @@ describe('Viewer handler', () => {
 			['cadviewer3d', 'application/x-extension-fcstd'],
 			['cadviewer3d-step', 'model/step'],
 			['cadviewer3d-stl', 'model/stl'],
+			['cadviewer3d-3mf', 'model/3mf'],
 		])
 		expect(handlers.every((h) => h.theme === 'default' && h.component === handlers[0].component)).toBe(true)
 	})
@@ -59,9 +60,9 @@ describe('what the administrator switched off', () => {
 	}
 
 	it('registers no handler for that file type', async () => {
-		await load({ fcstd: true, step: false, stl: false, cache: true })
+		await load({ fcstd: true, step: false, stl: false, '3mf': false, cache: true })
 		expect(handlers).toEqual(['cadviewer3d'])
-		await load({ fcstd: false, step: true, stl: true, cache: true })
+		await load({ fcstd: false, step: true, stl: true, '3mf': false, cache: true })
 		expect(handlers).toEqual(['cadviewer3d-step', 'cadviewer3d-stl'])
 	})
 

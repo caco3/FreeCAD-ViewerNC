@@ -12,7 +12,7 @@ use OCP\IAppConfig;
 /** What the administrator has chosen on the settings page */
 class AppSettings {
 	/** The switches, all on unless switched off: name in the browser => name in the app's config */
-	public const KEYS = ['fcstd' => 'types_fcstd', 'step' => 'types_step', 'stl' => 'types_stl', 'cache' => 'cache'];
+	public const KEYS = ['fcstd' => 'types_fcstd', 'step' => 'types_step', 'stl' => 'types_stl', '3mf' => 'types_3mf', 'cache' => 'cache'];
 
 	public function __construct(
 		private IAppConfig $appConfig,

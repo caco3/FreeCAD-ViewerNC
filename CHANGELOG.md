@@ -4,6 +4,14 @@ All notable changes to CAD Viewer 3D. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## 0.3.1 – 2026-12-25
+
+### Changed
+- "Save image" leaves the axis lines out of the picture.
+
+### Fixed
+- "Save image" could leave faces out of the picture on some graphics cards.
+
 ## 0.3.0 – 2026-12-25
 
 **Renamed** from FreeCADViewerNC to **CAD Viewer 3D** (app id `cadviewer3d`). Nextcloud treats it as a new app: remove

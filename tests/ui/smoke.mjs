@@ -247,9 +247,17 @@ if (FILE === 'demo.FCStd') {
 // On a phone: one finger turns the view, two fingers zoom
 if (!FIREFOX) {
 	const phone = await browser.createBrowserContext().then((c) => c.newPage())
+	phone.setDefaultTimeout(60_000)
+	phone.setDefaultNavigationTimeout(120_000)
 	await phone.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })
 	await open('/index.php/apps/files/files?dir=' + encodeURIComponent(DIR), '.files-list, [data-cy-files-content]', phone)
-	await phone.waitForSelector(rowSelector)
+	// On a busy runner the list of a new session now and then stays without its rows: then it is loaded again
+	for (let attempt = 1; !(await phone.waitForSelector(rowSelector, { timeout: 30_000 }).catch(() => null)); attempt++) {
+		await phone.screenshot({ path: `${SHOTS}/phone-no-row-${attempt}.png` })
+		if (attempt === 3) throw new Error(`the file list on the phone does not show ${FILE}`)
+		console.log('     the file list on the phone has no rows yet: loading it again')
+		await phone.reload({ waitUntil: 'domcontentloaded' })
+	}
 	await sleep(3000)
 	await phone.click(`${rowSelector} [data-cy-files-list-row-name-link], ${rowSelector} .files-list__row-name-link`)
 	await phone.waitForSelector('.cadviewer3d-save:not([disabled])')

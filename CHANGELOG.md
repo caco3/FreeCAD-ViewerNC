@@ -4,6 +4,12 @@ All notable changes to CAD Viewer 3D. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## 0.6.2 – 2026-12-25
+
+### Fixed
+
+- The pointer over a clicked checkbox of the viewer no longer turns into the text cursor.
+
 ## 0.6.1 – 2026-12-25
 
 ### Fixed

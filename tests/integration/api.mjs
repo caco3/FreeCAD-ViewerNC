@@ -49,7 +49,7 @@ const preview = (id) => fetch(`${NC}/index.php/core/preview?fileId=${id}&x=128&y
 const thumb = await preview(files['demo.FCStd'].id)
 const png = Buffer.from(await thumb.arrayBuffer())
 check(thumb.status === 200 && thumb.headers.get('content-type') === 'image/png' && png.subarray(1, 4).toString() === 'PNG', 'the thumbnail of demo.FCStd is a PNG', `HTTP ${thumb.status}`)
-check(png.readUInt32BE(16) === 64 && png.readUInt32BE(20) === 64, 'the thumbnail is the picture stored in the file (64 x 64, not scaled up)')
+check(png.length >= 24 && png.readUInt32BE(16) === 64 && png.readUInt32BE(20) === 64, 'the thumbnail is the picture stored in the file (64 x 64, not scaled up)')
 check((await preview(files['nothumb.FCStd'].id)).status !== 200, 'no thumbnail for a file without picture (generic icon)')
 check((await preview(files['broken.FCStd'].id)).status !== 200, 'no thumbnail for a file that is no zip')
 

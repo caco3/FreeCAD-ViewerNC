@@ -20,3 +20,7 @@ cp /fixtures/demo.FCStd /fixtures/linked.FCStd /fixtures/nothumb.FCStd /fixtures
 chown -R www-data:www-data "$data/alice"
 occ files:scan alice >/dev/null
 su -s /bin/sh www-data -c "php /var/www/html/occ app:list --enabled" | grep ' freecadviewernc:'
+
+# The web server keeps the app settings in its cache for 3 s: before that it may not know that the app is enabled
+# (no thumbnail provider yet, HTTP 404).
+sleep 4

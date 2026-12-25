@@ -4,6 +4,15 @@ All notable changes to FreeCADViewerNC. The format follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Added
+- Image planes, texts, annotations and Draft dimensions are shown (fcstd-js 0.2.1).
+
+### Security
+- A small file that unpacks to gigabytes is refused (over 1 GiB unpacked).
+
+### Fixed
+- The joints of an assembly show under "Joints" in the object tree.
+
 ### Changed
 - Tests: the integration run covers Nextcloud 33, 34 and 35 and a public link to a single file; the viewer component is tested from mounting to closing.
 

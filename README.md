@@ -19,6 +19,7 @@ It contains no FreeCAD code: it reads the file format (a zip with XML and OpenCA
 - Everything happens **in your browser**: the server only delivers the file. FreeCAD is not needed, and the model is not
   recomputed: you see the geometry as it was saved. Files saved without the FreeCAD GUI have no visibility information:
   the objects that no other object uses are shown.
+- Sketches, meshes, image planes, texts and dimensions are shown too.
 - The file list shows the picture that FreeCAD stored in the file (`thumbnails/Thumbnail.png`); files without one keep the generic icon.
 - The colours follow your Nextcloud theme (light, dark, custom colours).
 
@@ -37,9 +38,6 @@ Security
 Performance
 - [ ] Decide whether to keep converted shapes in the browser (`persistentCache` of fcstd-js): reopening a large file gets faster, but its geometry stays on that computer.
 - [ ] Faster first load of large files (12 MB take about 23 s): in [fcstd-js](https://github.com/caco3/fcstd-js#to-do).
-
-Other
-- [ ] Try an assembly made with FreeCAD's Assembly workbench (links between files work).
 
 ## Install
 

@@ -4,6 +4,12 @@ All notable changes to CAD Viewer 3D. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## 0.4.0 – 2026-12-25
+
+### Added
+- Administration settings: which file types (FreeCAD, STEP, STL) open in the viewer.
+- Converted models are kept in the browser, so a file opens much faster the next time. Can be switched off in the settings.
+
 ## 0.3.1 – 2026-12-25
 
 ### Changed

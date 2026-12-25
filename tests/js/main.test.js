@@ -2,6 +2,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@nextcloud/l10n', () => ({ translate: (app, text) => text }))
+let state = {}
+vi.mock('@nextcloud/initial-state', () => ({ loadState: (app, key, fallback) => state ?? fallback }))
 
 describe('Viewer handler', () => {
 	let handlers
@@ -40,6 +42,34 @@ describe('Viewer handler', () => {
 		const vnode = handlers[0].component.render((tag, data) => ({ tag, data }))
 		expect(vnode.data.style['--fcstd-bg']).toBe('var(--color-main-background)')
 		expect(vnode.data.style['--fcstd-accent']).toBe('var(--color-primary-element)')
+	})
+})
+
+describe('what the administrator switched off', () => {
+	let handlers, deleteDatabase
+	const load = async (chosen) => {
+		vi.resetModules()
+		state = chosen
+		handlers = []
+		deleteDatabase = vi.fn()
+		window.indexedDB = { deleteDatabase }
+		window.OCA = { Viewer: { registerHandler: (h) => handlers.push(h.id) } }
+		await import('../../src/main.js')
+		state = {}
+	}
+
+	it('registers no handler for that file type', async () => {
+		await load({ fcstd: true, step: false, stl: false, cache: true })
+		expect(handlers).toEqual(['cadviewer3d'])
+		await load({ fcstd: false, step: true, stl: true, cache: true })
+		expect(handlers).toEqual(['cadviewer3d-step', 'cadviewer3d-stl'])
+	})
+
+	it('deletes the kept models when the cache is off, and only then', async () => {
+		await load({ cache: true })
+		expect(deleteDatabase).not.toHaveBeenCalled()
+		await load({ cache: false })
+		expect(deleteDatabase).toHaveBeenCalledWith('fcstd-js')
 	})
 })
 

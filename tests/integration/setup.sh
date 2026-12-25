@@ -13,6 +13,7 @@ cp -r "${APP:-/app}" "/var/www/html/custom_apps/$APP_ID"
 chown -R www-data:www-data "/var/www/html/custom_apps/$APP_ID"
 occ app:enable "$APP_ID"
 su -s /bin/sh www-data -c "OC_PASS=Test-alice-2026 php /var/www/html/occ user:add --password-from-env alice" >/dev/null
+occ user:setting admin core lang en_GB
 occ user:setting alice core lang en_GB
 occ user:setting alice core locale en_GB
 

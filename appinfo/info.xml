@@ -51,4 +51,7 @@ Nicht mit dem FreeCAD-Projekt oder der Nextcloud GmbH verbunden. Mit Unterstütz
             <step>OCA\CADViewer3D\Migration\UnregisterMimeType</step>
         </uninstall>
     </repair-steps>
+	<settings>
+		<admin-section>OCA\CADViewer3D\Settings\AdminSection</admin-section>
+	</settings>
 </info>

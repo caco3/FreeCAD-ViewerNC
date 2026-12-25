@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # End-to-end tests: packs the app, starts Nextcloud 35 (NC_VERSION=33 or 34 for the older ones) in Docker with it, creates the test user
-# and files (setup.sh), then runs the API checks (api.mjs) and the browser test
-# (../ui/smoke.mjs, needs Chrome or Chromium; CHROME=/path overrides /usr/bin/google-chrome).
+# and files (setup.sh), then runs the API checks (api.mjs) and the browser tests
+# (../ui/smoke.mjs and settings.mjs, needs Chrome or Chromium; CHROME=/path overrides /usr/bin/google-chrome).
 # KEEP=1 leaves the container running (http://localhost:8091, alice / Test-alice-2026);
 # ENCRYPTION=1 runs everything with server-side encryption; BROWSER=firefox the browser test in Firefox.
 # SKIP_PACKAGE=1 uses the existing build/cadviewer3d.
@@ -31,6 +31,14 @@ echo "## Browser" | tee -a "$RESULTS/results.md"
 NC_URL=http://localhost:$CADVIEWER3D_IT_PORT NC_USER=alice NC_PASS=Test-alice-2026 DIR=/FreeCAD SHOTS="$RESULTS/screenshots" \
 	node "$ROOT/tests/ui/smoke.mjs" 2>&1 | tee -a "$RESULTS/results.md"
 [ "${PIPESTATUS[0]}" -eq 0 ] || STATUS=1
+
+# The administration page: in Chrome only, it is not about the browser.
+if [ "${BROWSER:-chrome}" != firefox ]; then
+	echo "## Settings" | tee -a "$RESULTS/results.md"
+	NC_URL=http://localhost:$CADVIEWER3D_IT_PORT NC_ADMIN_PASS=Test-Admin-2026 NC_USER=alice NC_PASS=Test-alice-2026 SHOTS="$RESULTS/screenshots" \
+		node "$ROOT/tests/ui/settings.mjs" 2>&1 | tee -a "$RESULTS/results.md"
+	[ "${PIPESTATUS[0]}" -eq 0 ] || STATUS=1
+fi
 
 # Last, as it removes the app: uninstalling takes the file type back.
 echo "## Uninstall" | tee -a "$RESULTS/results.md"

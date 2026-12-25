@@ -8,6 +8,7 @@ namespace OCA\CADViewer3D\AppInfo;
 
 use OCA\CADViewer3D\Listener\LoadViewerListener;
 use OCA\CADViewer3D\Preview\FcstdPreview;
+use OCA\CADViewer3D\Settings\AdminForm;
 use OCA\Viewer\Event\LoadViewer;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
@@ -28,6 +29,7 @@ class Application extends App implements IBootstrap {
 	public function register(IRegistrationContext $context): void {
 		// The Viewer app (shipped with Nextcloud) fires LoadViewer whenever it may open a file.
 		$context->registerEventListener(LoadViewer::class, LoadViewerListener::class);
+		$context->registerDeclarativeSettings(AdminForm::class);
 		$context->registerPreviewProvider(FcstdPreview::class, '/^application\/x-extension-fcstd$/');
 	}
 

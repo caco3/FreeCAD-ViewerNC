@@ -69,6 +69,12 @@ const page = await fetch(`${NC}/index.php/apps/files/files`, { headers: { Author
 const html = await page.text()
 check(/apps\/cadviewer3d\/js\/cadviewer3d-main\.mjs/.test(html), 'the Files page loads the FreeCAD handler')
 
+const state = (text) => {
+	const value = /id="initial-state-cadviewer3d-settings" value="([^"]*)"/.exec(text)?.[1]
+	return value ? Buffer.from(value, 'base64').toString() : ''
+}
+check(state(html) === '{"fcstd":true,"step":true,"stl":true,"cache":true}', 'at first every file type and the browser cache are on', state(html))
+
 // ... and on a public share page
 const share = await fetch(`${NC}/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json`, {
 	method: 'POST',

@@ -7,8 +7,10 @@ declare(strict_types=1);
 namespace OCA\CADViewer3D\Listener;
 
 use OCA\CADViewer3D\AppInfo\Application;
+use OCA\CADViewer3D\Service\AppSettings;
 use OCA\Viewer\Event\LoadViewer;
 use OCP\AppFramework\Http\EmptyContentSecurityPolicy;
+use OCP\AppFramework\Services\IInitialState;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\Security\IContentSecurityPolicyManager;
@@ -20,6 +22,8 @@ use OCP\Util;
 class LoadViewerListener implements IEventListener {
 	public function __construct(
 		private IContentSecurityPolicyManager $cspManager,
+		private IInitialState $initialState,
+		private AppSettings $settings,
 	) {
 	}
 
@@ -29,6 +33,7 @@ class LoadViewerListener implements IEventListener {
 			return;
 		}
 		Util::addScript(Application::APP_ID, Application::APP_ID . '-main', 'viewer');
+		$this->initialState->provideInitialState('settings', $this->settings->all());
 		// The 3D kernel runs in a web worker. Public share pages have no worker-src, so the browser falls back to
 		// script-src, which only knows the page's nonce, and blocks it. Allow workers from this server, nothing else.
 		$policy = new EmptyContentSecurityPolicy();

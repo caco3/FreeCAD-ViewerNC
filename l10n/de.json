@@ -1,5 +1,7 @@
 {
     "translations": {
+        "3D viewer": "3D-Ansicht",
+        "A file opens much faster the next time. The geometry stays in each user's browser, in some browsers (for example Chrome) also after logging out. Needs HTTPS. When switched off, it is deleted the next time the user opens Nextcloud.": "Eine Datei öffnet sich beim nächsten Mal viel schneller. Die Geometrie bleibt im Browser jeder Person, in manchen Browsern (zum Beispiel Chrome) auch nach dem Abmelden. Braucht HTTPS. Beim Ausschalten wird sie gelöscht, sobald die Person Nextcloud das nächste Mal öffnet.",
         "Back": "Hinten",
         "Bottom": "Unten",
         "Could not convert {label}: {message}": "{label} konnte nicht umgewandelt werden: {message}",
@@ -7,7 +9,15 @@
         "Downloading: {received} MB": "Wird heruntergeladen: {received} MB",
         "Downloading: {received} of {total} MB": "Wird heruntergeladen: {received} von {total} MB",
         "Edges": "Kanten",
+        "CAD Viewer 3D": "CAD Viewer 3D",
+        "Faster reload": "Schneller erneut öffnen",
+        "File types": "Dateitypen",
         "Fit": "Einpassen",
+        "FreeCAD files (.FCStd)": "FreeCAD-Dateien (.FCStd)",
+        "Keep converted models in the browser": "Umgewandelte Modelle im Browser behalten",
+        "STEP files (.step, .stp)": "STEP-Dateien (.step, .stp)",
+        "STL files (.stl)": "STL-Dateien (.stl)",
+        "Which files open in the 3D viewer. Changes apply when a page is loaded again.": "Welche Dateien sich in der 3D-Ansicht öffnen. Änderungen gelten, wenn eine Seite neu geladen wird.",
         "Front": "Vorne",
         "Isometric": "Isometrisch",
         "Left": "Links",

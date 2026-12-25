@@ -179,6 +179,25 @@ for (const [name, expected] of [['assembly.step', ['Stool', 'Seat', 'Leg']], ['p
 	await page.screenshot({ path: `${SHOTS}/${name.split('.')[1]}.png` })
 }
 
+// What was converted once is kept in the browser: the next visit shows it without starting the 3D kernel
+if (FILE === 'demo.FCStd') {
+	await open('/index.php/apps/files/files?dir=' + encodeURIComponent(DIR), '.files-list, [data-cy-files-content]', page)
+	const row = '[data-cy-files-list-row-name="assembly.step"]'
+	if (await page.waitForSelector(row, { timeout: 10_000 }).catch(() => null)) {
+		const kernel = []
+		const listen = (r) => {
+			if (/occt/i.test(r.url())) kernel.push(r.url())
+		}
+		page.on('request', listen)
+		await page.click(`${row} [data-cy-files-list-row-name-link], ${row} .files-list__row-name-link`)
+		await page.waitForSelector('.cadviewer3d-save:not([disabled])', { timeout: 60_000 }).catch(() => {})
+		await sleep(2000)
+		const found = await page.$$eval('.fcstd-tree .fcstd-label', (els) => els.map((e) => e.textContent))
+		check(found.includes('Stool') && kernel.length === 0, 'opened again, the STEP file comes from the browser cache' + (kernel.length ? ': loaded ' + kernel.join(', ') : ''))
+		page.off('request', listen)
+	}
+}
+
 // A public link to the folder: the linked document is read from inside the share, without a login
 if (FILE === 'demo.FCStd') {
 	const share = await fetch(`${NC}/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json`, {

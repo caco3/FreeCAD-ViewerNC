@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import { loadState } from '@nextcloud/initial-state'
 import { translate as t } from '@nextcloud/l10n'
 import { readWithProgress } from './download.js'
 import { linkedFileUrl } from './linked.js'
@@ -8,6 +9,12 @@ import { styleToolbar } from './toolbar.js'
 // Above this size the user is asked first: the model needs a multiple of it in memory, and phones have little
 const largeFile = () => window.matchMedia?.('(pointer: coarse)').matches ? 20e6 : 50e6
 const mb = (bytes) => (bytes / 1e6).toFixed(1)
+
+// What the administrator has chosen; everything is on where the server says nothing
+const settings = loadState('cadviewer3d', 'settings', {})
+const keepModels = settings.cache !== false
+// Switched off: what was kept before goes too (the name is the library's)
+if (!keepModels) window.indexedDB?.deleteDatabase('fcstd-js')
 
 /**
  * @param {HTMLElement} note where to ask
@@ -78,6 +85,7 @@ const FcstdView = {
 		const path = this.filename.replace(/^\/+/, '')
 		this.ui = mountViewer(this.$el, {
 			wasmUrl,
+			persistentCache: keepModels,
 			// Documents that the file links to are read next to it, with the same rights as the file itself
 			resolve: async (linked) => {
 				const url = linkedFileUrl(this.source, this.filename, linked)
@@ -152,11 +160,12 @@ const FcstdView = {
 
 // One handler for each kind of file: the Viewer refuses a whole handler if another app has one of its types already,
 // and a second 3D viewer must not take FreeCAD files away from this one.
-for (const [id, mime] of [
-	['cadviewer3d', 'application/x-extension-fcstd'],
-	['cadviewer3d-step', 'model/step'],
-	['cadviewer3d-stl', 'model/stl'],
+for (const [type, id, mime] of [
+	['fcstd', 'cadviewer3d', 'application/x-extension-fcstd'],
+	['step', 'cadviewer3d-step', 'model/step'],
+	['stl', 'cadviewer3d-stl', 'model/stl'],
 ]) {
+	if (settings[type] === false) continue
 	window.OCA?.Viewer?.registerHandler({
 		id,
 		mimes: [mime],

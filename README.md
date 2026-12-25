@@ -39,9 +39,21 @@ The same viewer as a web page, without Nextcloud: [CAD Viewer 3D (web)](https://
 - Files over 50 MB (20 MB on touch devices) are loaded only after you confirm.
 - The file list shows the picture that FreeCAD stored in the file (`thumbnails/Thumbnail.png`); files without one keep the generic icon.
 - The colours follow your Nextcloud theme (light, dark, custom colours).
+- What was converted is kept in the browser, so a file opens much faster the next time (it is still downloaded). Needs HTTPS.
 
 Links into other FreeCAD files (assemblies) are followed when those files are in the same folder structure as in FreeCAD.
 On a public link to a single file they are not available: share the folder instead.
+
+## Settings
+
+Administration settings → *CAD Viewer 3D*:
+
+| Setting | Default | |
+| --- | --- | --- |
+| FreeCAD, STEP, STL | on | which files open in the 3D viewer; thumbnails of FreeCAD files stay |
+| Keep converted models in the browser | on | faster reload. The geometry stays in each user's browser (IndexedDB, at most 512 MB), in some browsers (for example Chrome) also after logging out. Switching it off deletes it the next time the user opens Nextcloud |
+
+From the command line: `php occ config:app:set cadviewer3d types_stl --value=0` (also `types_fcstd`, `types_step`, `cache`).
 
 ## To do
 
@@ -53,7 +65,6 @@ Security
 - [ ] Development packages: `npm audit` still reports 16 low and moderate issues that need a breaking update of the build tools.
 
 Performance
-- [ ] Decide whether to keep converted shapes in the browser (`persistentCache` of fcstd-js): reopening a large file gets faster, but its geometry stays on that computer.
 - [ ] Faster first load of large files (12 MB take about 23 s): in [fcstd-js](https://github.com/caco3/fcstd-js#to-do).
 
 ## Install
@@ -91,7 +102,7 @@ tests/integration/run.sh  # Nextcloud 35 (NC_VERSION=33/34) in Docker with the p
 ```
 
 See [tests/README.md](tests/README.md) and [CLAUDE.md](CLAUDE.md). The version comes from git tags (`tools/version.sh`).
-The same 3D view as a standalone web page: [fcstd-viewer-web](https://github.com/caco3/fcstd-viewer-web).
+The same 3D view as a standalone web page: [CAD Viewer 3D (web)](https://github.com/caco3/CADViewer3D-web).
 
 Licence AGPL-3.0-or-later. three.js (MIT), JSZip (MIT), occt-import-js (LGPL-2.1) and OpenCASCADE (LGPL-2.1 with exception) are bundled in the built app; the release archive has their licence texts in `licenses/`.
 

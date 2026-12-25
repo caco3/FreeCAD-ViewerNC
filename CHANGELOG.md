@@ -4,6 +4,12 @@ All notable changes to CAD Viewer 3D. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## 0.6.1 – 2026-12-25
+
+### Fixed
+
+- The box of a see-through object in the object tree was far too large.
+
 ## 0.6.0 – 2026-12-25
 
 ### Added

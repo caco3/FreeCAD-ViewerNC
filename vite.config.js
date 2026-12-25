@@ -7,6 +7,7 @@ const appName = 'cadviewer3d'
 
 export default createAppConfig({
 	main: 'src/main.js',
+	logout: 'src/logout.js',
 }, {
 	appName,
 	inlineCSS: true,

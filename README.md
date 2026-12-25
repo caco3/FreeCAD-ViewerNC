@@ -54,7 +54,7 @@ Administration settings → *CAD Viewer 3D*:
 | Setting | Default | |
 | --- | --- | --- |
 | FreeCAD, STEP, STL, 3MF | on | which files open in the 3D viewer; thumbnails stay |
-| Keep converted models in the browser | on | faster reload. The geometry stays in each user's browser (IndexedDB, at most 512 MB), in some browsers (for example Chrome) also after logging out. Switching it off deletes it the next time the user opens Nextcloud |
+| Keep cached models in the browser | on | faster reload, and an unchanged file is not downloaded again. The files (at most 512 MB, none above 200 MB) and their geometry (IndexedDB, at most 512 MB) stay in each user's browser until the login page is shown there again (after logging out or when the session has expired). Closing the browser without logging out keeps them. Switching it off deletes them the next time the user opens Nextcloud |
 
 From the command line: `php occ config:app:set cadviewer3d types_stl --value=0` (also `types_fcstd`, `types_step`, `types_3mf`, `cache`).
 

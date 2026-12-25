@@ -4,6 +4,23 @@ All notable changes to CAD Viewer 3D. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## 0.7.0 – 2026-12-25
+
+### Added
+
+- An unchanged file is not downloaded again: it is kept in the browser, and the server is only asked whether it has
+  changed (same setting as the cached models).
+- What the browser keeps is deleted when the login page is shown, so after logging out also in Chrome.
+
+### Changed
+
+- New icon: a machined angle bracket.
+- The settings page is headed with the app's name, and speaks of cached instead of converted models.
+
+### Fixed
+
+- A row of the object tree keeps its height when its object is made see-through.
+
 ## 0.6.2 – 2026-12-25
 
 ### Fixed

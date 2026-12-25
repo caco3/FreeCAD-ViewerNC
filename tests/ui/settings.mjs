@@ -87,9 +87,20 @@ check(await opens('assembly.step'), 'a STEP file opens')
 await user.waitForSelector('.cadviewer3d-save:not([disabled])')
 await sleep(2000)
 check((await databases()).includes('fcstd-js'), 'the converted model is kept in the browser')
+const files_ = () => user.evaluate(() => window.caches.keys())
+check((await files_()).includes('cadviewer3d-files'), 'the file is kept in the browser')
+const statuses = []
+const status = (r) => {
+	if (r.url().endsWith('/assembly.step') && r.request().method() === 'GET') statuses.push(r.status())
+}
+user.on('response', status)
+check(await opens('assembly.step'), 'it opens again')
+await user.waitForSelector('.cadviewer3d-save:not([disabled])')
+check(statuses.join() === '304', 'an unchanged file is not downloaded again: ' + statuses.join())
+user.off('response', status)
 
 await toggle('STL files (.stl)')
-await toggle('Keep converted models in the browser')
+await toggle('Keep cached models in the browser')
 await openSettings()
 check((await boxes()).join() === 'true,true,false,true,false', 'the boxes stay as they were set: ' + (await boxes()).join())
 
@@ -106,10 +117,21 @@ user.off('request', listen)
 await files()
 await sleep(2000)
 check(!(await databases()).includes('fcstd-js'), 'with the cache switched off, what was kept is deleted')
+check(!(await files_()).includes('cadviewer3d-files'), 'and so are the kept files')
 
 await toggle('STL files (.stl)')
-await toggle('Keep converted models in the browser')
+await toggle('Keep cached models in the browser')
 check(await opens('plate.stl'), 'switched on again, the STL file opens again')
+
+await user.waitForSelector('.cadviewer3d-save:not([disabled])')
+await sleep(2000)
+const kept = async () => [...await databases(), ...await user.evaluate(() => window.caches.keys())]
+	.filter((name) => name === 'fcstd-js' || name === 'cadviewer3d-files').length
+check(await kept() === 2, 'the file and the model are kept again')
+await user.goto(NC + '/index.php/logout?requesttoken=' + encodeURIComponent(await user.evaluate(() => window.OC.requestToken)), { waitUntil: 'networkidle2' })
+await user.waitForSelector('input[type=password]')
+await sleep(2000)
+check(await kept() === 0, 'the login page after logging out deletes them')
 
 await browser.close()
 process.exit(failures ? 1 : 0)

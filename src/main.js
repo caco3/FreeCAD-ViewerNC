@@ -2,6 +2,7 @@
 import { loadState } from '@nextcloud/initial-state'
 import { translate as t } from '@nextcloud/l10n'
 import { readWithProgress } from './download.js'
+import { fetchFile, FILE_CACHE } from './filecache.js'
 import { linkedFileUrl } from './linked.js'
 import { addSaveImageButton } from './snapshot.js'
 import { styleToolbar } from './toolbar.js'
@@ -13,8 +14,11 @@ const mb = (bytes) => (bytes / 1e6).toFixed(1)
 // What the administrator has chosen; everything is on where the server says nothing
 const settings = loadState('cadviewer3d', 'settings', {})
 const keepModels = settings.cache !== false
-// Switched off: what was kept before goes too (the name is the library's)
-if (!keepModels) window.indexedDB?.deleteDatabase('fcstd-js')
+// Switched off: what was kept before goes too (the name of the database is the library's)
+if (!keepModels) {
+	window.indexedDB?.deleteDatabase('fcstd-js')
+	window.caches?.delete(FILE_CACHE).catch(() => {})
+}
 
 /**
  * @param {HTMLElement} note where to ask
@@ -89,8 +93,12 @@ const FcstdView = {
 			// Documents that the file links to are read next to it, with the same rights as the file itself
 			resolve: async (linked) => {
 				const url = linkedFileUrl(this.source, this.filename, linked)
-				const response = url && await fetch(url, { credentials: 'same-origin', signal })
-				return response?.ok ? response.arrayBuffer() : null
+				if (!url) return null
+				const { response, store } = await fetchFile(url, { signal, keep: keepModels })
+				if (!response.ok) return null
+				const data = await response.arrayBuffer()
+				store(data)
+				return data
 			},
 			labels: {
 				view: t('cadviewer3d', 'View'),
@@ -123,24 +131,28 @@ const FcstdView = {
 		note.style.cssText = 'position:absolute;left:0;right:0;top:50%;text-align:center;color:var(--color-text-maxcontrast)'
 		this.$el.append(note)
 		const get = async () => {
-			const response = await fetch(this.source, { credentials: 'same-origin', signal })
-			if (!response.ok) throw new Error('HTTP ' + response.status)
-			return response
+			const file = await fetchFile(this.source, { signal, keep: keepModels })
+			if (!file.response.ok) throw new Error('HTTP ' + file.response.status)
+			return file
 		}
 		try {
-			let response = await get()
+			let { response, cached, store } = await get()
 			const size = Number(response.headers.get('content-length')) || 0
 			if (size > largeFile()) {
 				// drop this download while the question is open
 				await response.body?.cancel()
 				if (!await confirmLarge(note, size, signal)) return
-				response = await get()
+				;({ response, cached, store } = await get())
 			}
-			const data = await readWithProgress(response, (received, total) => {
-				note.textContent = total
-					? t('cadviewer3d', 'Downloading: {received} of {total} MB', { received: mb(received), total: mb(total) })
-					: t('cadviewer3d', 'Downloading: {received} MB', { received: mb(received) })
-			})
+			const data = cached
+				? await response.arrayBuffer()
+				: await readWithProgress(response, (received, total) => {
+						note.textContent = total
+							? t('cadviewer3d', 'Downloading: {received} of {total} MB', { received: mb(received), total: mb(total) })
+							: t('cadviewer3d', 'Downloading: {received} MB', { received: mb(received) })
+					})
+			// before the widget gets it
+			store(data)
 			note.remove()
 			if (this.gone) return
 			await this.ui.load(data, { path })

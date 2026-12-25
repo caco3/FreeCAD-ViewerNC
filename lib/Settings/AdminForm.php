@@ -35,8 +35,8 @@ class AdminForm implements IDeclarativeSettingsForm {
 			'section_type' => DeclarativeSettingsTypes::SECTION_TYPE_ADMIN,
 			'section_id' => Application::APP_ID,
 			'storage_type' => DeclarativeSettingsTypes::STORAGE_TYPE_INTERNAL,
-			'title' => $this->l10n->t('3D viewer'),
-			'description' => $this->l10n->t('Which files open in the 3D viewer. Changes apply when a page is loaded again.'),
+			'title' => $this->l10n->t('CAD Viewer 3D'),
+			'description' => $this->l10n->t('Which files open in CAD Viewer 3D. Changes apply when a page is loaded again.'),
 			'fields' => [
 				$box('fcstd', $this->l10n->t('File types'), $this->l10n->t('FreeCAD files (.FCStd)')),
 				$box('step', '', $this->l10n->t('STEP files (.step, .stp)')),
@@ -45,8 +45,8 @@ class AdminForm implements IDeclarativeSettingsForm {
 				$box(
 					'cache',
 					$this->l10n->t('Faster reload'),
-					$this->l10n->t('Keep converted models in the browser'),
-					$this->l10n->t('A file opens much faster the next time. The geometry stays in each user\'s browser, in some browsers (for example Chrome) also after logging out. Needs HTTPS. When switched off, it is deleted the next time the user opens Nextcloud.'),
+					$this->l10n->t('Keep cached models in the browser'),
+					$this->l10n->t('A file opens much faster the next time, and an unchanged one is not downloaded again. The files and their geometry stay in each user\'s browser until the login page is shown again, for example after logging out. Needs HTTPS. When switched off, they are deleted the next time the user opens Nextcloud.'),
 				),
 			],
 		];

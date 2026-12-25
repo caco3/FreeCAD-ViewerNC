@@ -15,7 +15,7 @@ It contains no FreeCAD code: it reads the file format (a zip with XML and OpenCA
 | --- | --- | --- | --- |
 | FreeCAD | `.FCStd` | the saved geometry with the object tree, colours, transparency and visibility | yes, the picture in the file |
 | STEP | `.step`, `.stp` | the assembly structure, names and colours | no |
-| STL (binary or text) | `.stl` | a single mesh without colour | no |
+| STL (binary or text) | `.stl` | a single mesh without colour, with edge lines | no |
 | 3MF | `.3mf` | the parts in their places, with names and colours | yes, if the file holds a PNG |
 
 The same viewer as a web page, without Nextcloud: [CAD Viewer 3D (web)](https://github.com/caco3/CADViewer3D-web).
@@ -26,7 +26,7 @@ The same viewer as a web page, without Nextcloud: [CAD Viewer 3D (web)](https://
 - Orbit with the left mouse button, pan with the right, zoom with the wheel; standard views, fit, edges, wireframe.
   Click an object to select it in the tree.
 - The **object tree** follows the FreeCAD document (groups, App::Part) and uses its colours, transparency and visibility.
-  Tick an object to show it; a PartDesign body shows its tip. Objects that are hidden in FreeCAD are only converted when you switch them on.
+  Click its box to go from shown to see-through to hidden; a PartDesign body shows its tip. Objects that are hidden in FreeCAD are only converted when you switch them on.
 - Everything happens **in your browser**: the server only delivers the file. FreeCAD is not needed, and the model is not
   recomputed: you see the geometry as it was saved. Files saved without the FreeCAD GUI have no visibility information:
   the objects that no other object uses are shown.

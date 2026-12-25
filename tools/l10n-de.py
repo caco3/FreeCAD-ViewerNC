@@ -48,6 +48,7 @@ T = {
     'Right': 'Rechts',
     'This file cannot be shown: {message}': 'Diese Datei kann nicht angezeigt werden: {message}',
     'Top': 'Oben',
+    'Transparent': 'Transparent',
     'View': 'Ansicht',
     'Wireframe': 'Drahtgitter',
 }

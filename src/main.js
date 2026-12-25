@@ -105,6 +105,7 @@ const FcstdView = {
 				edges: t('cadviewer3d', 'Edges'),
 				wireframe: t('cadviewer3d', 'Wireframe'),
 				objects: t('cadviewer3d', 'Objects'),
+				transparent: t('cadviewer3d', 'Transparent'),
 				preparing: t('cadviewer3d', 'Preparing {label} ({done}/{total})'),
 				convertFailed: t('cadviewer3d', 'Could not convert {label}: {message}'),
 				noWebgl: t('cadviewer3d', 'WebGL is not available in this browser, so the 3D view cannot be shown. In Chrome, switch on "Use graphics acceleration when available" in the system settings and check chrome://gpu.'),

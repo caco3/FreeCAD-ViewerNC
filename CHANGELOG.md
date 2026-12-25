@@ -4,6 +4,15 @@ All notable changes to FreeCADViewerNC. The format follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Added
+- "Save image": the current view is saved as a PNG.
+- Very large files (over 50 MB, on touch devices over 20 MB) are loaded only after you confirm.
+
+### Changed
+- The toolbar buttons look like Nextcloud buttons, and the "View" list has its arrow again.
+- Closing the viewer stops the download.
+- Tests: touch gestures, Firefox, server-side encryption and the upgrade from 0.1.0.
+
 ## 0.2.0 – 2026-12-25
 
 ### Added

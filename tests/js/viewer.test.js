@@ -43,7 +43,7 @@ describe('Viewer component', () => {
 
 	it('downloads the file and hands it to the widget with its path', async () => {
 		await mount()
-		expect(fetch).toHaveBeenCalledWith(context.source, { credentials: 'same-origin' })
+		expect(fetch).toHaveBeenCalledWith(context.source, { credentials: 'same-origin', signal: context.abort.signal })
 		const [data, options] = ui.load.mock.calls[0]
 		expect([...new Uint8Array(data)]).toEqual([1, 2, 3])
 		expect(options).toEqual({ path: 'CAD/wagon.FCStd' })
@@ -55,7 +55,7 @@ describe('Viewer component', () => {
 		const { resolve } = mountViewer.mock.calls[0][1]
 		fetch.mockClear()
 		expect(await resolve('CAD/axle.FCStd')).toBeInstanceOf(ArrayBuffer)
-		expect(fetch).toHaveBeenCalledWith(root + '/CAD/axle.FCStd', { credentials: 'same-origin' })
+		expect(fetch).toHaveBeenCalledWith(root + '/CAD/axle.FCStd', { credentials: 'same-origin', signal: context.abort.signal })
 		fetch.mockClear()
 		expect(await resolve('../bob/secret.FCStd')).toBeNull()
 		expect(fetch).not.toHaveBeenCalled()
@@ -90,5 +90,42 @@ describe('Viewer component', () => {
 		await mounted
 		expect(mountViewer).not.toHaveBeenCalled()
 		expect(fetch).not.toHaveBeenCalled()
+	})
+
+	it('stops the download when it is closed', async () => {
+		fetch.mockImplementationOnce((url, { signal }) => new Promise((resolve, reject) => {
+			signal.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')))
+		}))
+		const mounted = mount()
+		await vi.waitFor(() => expect(fetch).toHaveBeenCalled())
+		component.beforeDestroy.call(context)
+		await mounted
+		expect(context.abort.signal.aborted).toBe(true)
+		expect(console.error).not.toHaveBeenCalled()
+		expect(ui.load).not.toHaveBeenCalled()
+	})
+
+	const large = () => new Response(new Uint8Array([1, 2, 3]), { headers: { 'content-length': '60000000' } })
+
+	it('asks before loading a large file', async () => {
+		fetch.mockResolvedValueOnce(large())
+		const mounted = mount()
+		await vi.waitFor(() => expect(note()?.querySelector('button')).toBeTruthy())
+		expect(ui.load).not.toHaveBeenCalled()
+		expect(note().textContent).toContain('This file is large')
+		note().querySelector('button').click()
+		await mounted
+		expect(fetch).toHaveBeenCalledTimes(2)
+		expect(ui.load).toHaveBeenCalled()
+	})
+
+	it('does not load a large file when it is closed instead', async () => {
+		fetch.mockResolvedValueOnce(large())
+		const mounted = mount()
+		await vi.waitFor(() => expect(note()?.querySelector('button')).toBeTruthy())
+		component.beforeDestroy.call(context)
+		await mounted
+		expect(fetch).toHaveBeenCalledTimes(1)
+		expect(ui.load).not.toHaveBeenCalled()
 	})
 })

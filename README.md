@@ -20,6 +20,9 @@ It contains no FreeCAD code: it reads the file format (a zip with XML and OpenCA
   recomputed: you see the geometry as it was saved. Files saved without the FreeCAD GUI have no visibility information:
   the objects that no other object uses are shown.
 - Sketches, meshes, image planes, texts and dimensions are shown too.
+- **Save image** downloads the current view as a PNG.
+- On phones and tablets, one finger turns the model and two fingers zoom and move it.
+- Files over 50 MB (20 MB on touch devices) are loaded only after you confirm.
 - The file list shows the picture that FreeCAD stored in the file (`thumbnails/Thumbnail.png`); files without one keep the generic icon.
 - The colours follow your Nextcloud theme (light, dark, custom colours).
 

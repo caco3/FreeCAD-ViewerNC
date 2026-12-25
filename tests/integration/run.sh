@@ -4,6 +4,7 @@
 # and files (setup.sh), then runs the API checks (api.mjs) and the browser test
 # (../ui/smoke.mjs, needs Chrome or Chromium; CHROME=/path overrides /usr/bin/google-chrome).
 # KEEP=1 leaves the container running (http://localhost:8091, alice / Test-alice-2026);
+# ENCRYPTION=1 runs everything with server-side encryption; BROWSER=firefox the browser test in Firefox.
 # SKIP_PACKAGE=1 uses the existing build/freecadviewernc.
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -19,7 +20,7 @@ if [ "${SKIP_PACKAGE:-0}" != 1 ]; then
 fi
 "${COMPOSE[@]}" down -v --remove-orphans >/dev/null 2>&1
 "${COMPOSE[@]}" up -d --wait || { "${COMPOSE[@]}" logs --tail 100; exit 1; }
-"${COMPOSE[@]}" exec -T nextcloud sh /setup.sh || { "${COMPOSE[@]}" logs --tail 100; exit 1; }
+"${COMPOSE[@]}" exec -T -e ENCRYPTION="${ENCRYPTION:-0}" nextcloud sh /setup.sh || { "${COMPOSE[@]}" logs --tail 100; exit 1; }
 
 STATUS=0
 echo "# Nextcloud $NC_VERSION" | tee "$RESULTS/results.md"

@@ -2,6 +2,34 @@
 import { translate as t } from '@nextcloud/l10n'
 import { readWithProgress } from './download.js'
 import { linkedFileUrl } from './linked.js'
+import { addSaveImageButton } from './snapshot.js'
+import { styleToolbar } from './toolbar.js'
+
+// Above this size the user is asked first: the model needs a multiple of it in memory, and phones have little
+const largeFile = () => window.matchMedia?.('(pointer: coarse)').matches ? 20e6 : 50e6
+const mb = (bytes) => (bytes / 1e6).toFixed(1)
+
+/**
+ * @param {HTMLElement} note where to ask
+ * @param {number} size of the file in bytes
+ * @param {AbortSignal} signal aborted when the viewer is closed
+ * @return {Promise<boolean>} whether to load it
+ */
+function confirmLarge(note, size, signal) {
+	note.textContent = t('freecadviewernc', 'This file is large ({size} MB). Showing it can take a while and needs a lot of memory.', { size: mb(size) })
+	const button = document.createElement('button')
+	button.type = 'button'
+	button.textContent = t('freecadviewernc', 'Load anyway')
+	button.style.cssText = 'display:block;margin:8px auto'
+	note.append(button)
+	return new Promise((resolve) => {
+		button.addEventListener('click', () => {
+			note.textContent = ''
+			resolve(true)
+		})
+		signal.addEventListener('abort', () => resolve(false))
+	})
+}
 
 // The Viewer app of Nextcloud 33-35 is written in Vue 2: a handler is a Vue 2 component. This one only
 // provides an element; the view itself is the framework-free widget of fcstd-js. It, three.js and the
@@ -35,6 +63,9 @@ const FcstdView = {
 		})
 	},
 	async mounted() {
+		// Closing the viewer stops the downloads
+		this.abort = new AbortController()
+		const { signal } = this.abort
 		// The Viewer shows its spinner until a handler reports that it is loaded; the widget has its own progress note.
 		this.$emit('update:loaded', true)
 		// Dragging orbits the model; it must not swipe to the next file.
@@ -50,7 +81,7 @@ const FcstdView = {
 			// Documents that the file links to are read next to it, with the same rights as the file itself
 			resolve: async (linked) => {
 				const url = linkedFileUrl(this.source, this.filename, linked)
-				const response = url && await fetch(url, { credentials: 'same-origin' })
+				const response = url && await fetch(url, { credentials: 'same-origin', signal })
 				return response?.ok ? response.arrayBuffer() : null
 			},
 			labels: {
@@ -74,24 +105,39 @@ const FcstdView = {
 				document: t('freecadviewernc', 'Document'),
 			},
 		})
+		styleToolbar(this.$el)
+		const save = addSaveImageButton(this.$el, this.ui.scene, path, t('freecadviewernc', 'Save image'))
 		// A large file takes a while to arrive: say how far it is, on top of the still empty view
 		const note = document.createElement('div')
 		note.className = 'freecadviewernc-download'
 		note.setAttribute('role', 'status')
 		note.style.cssText = 'position:absolute;left:0;right:0;top:50%;text-align:center;color:var(--color-text-maxcontrast)'
 		this.$el.append(note)
-		const mb = (bytes) => (bytes / 1e6).toFixed(1)
-		try {
-			const response = await fetch(this.source, { credentials: 'same-origin' })
+		const get = async () => {
+			const response = await fetch(this.source, { credentials: 'same-origin', signal })
 			if (!response.ok) throw new Error('HTTP ' + response.status)
+			return response
+		}
+		try {
+			let response = await get()
+			const size = Number(response.headers.get('content-length')) || 0
+			if (size > largeFile()) {
+				// drop this download while the question is open
+				await response.body?.cancel()
+				if (!await confirmLarge(note, size, signal)) return
+				response = await get()
+			}
 			const data = await readWithProgress(response, (received, total) => {
 				note.textContent = total
 					? t('freecadviewernc', 'Downloading: {received} of {total} MB', { received: mb(received), total: mb(total) })
 					: t('freecadviewernc', 'Downloading: {received} MB', { received: mb(received) })
 			})
 			note.remove()
-			if (!this.gone) await this.ui.load(data, { path })
+			if (this.gone) return
+			await this.ui.load(data, { path })
+			if (save) save.disabled = false
 		} catch (e) {
+			if (this.gone) return
 			// the widget shows the message for a broken file; this covers the download
 			console.error('freecadviewernc', e)
 			if (note.isConnected) note.textContent = t('freecadviewernc', 'This file cannot be shown: {message}', { message: e.message })
@@ -99,6 +145,7 @@ const FcstdView = {
 	},
 	beforeDestroy() {
 		this.gone = true
+		this.abort?.abort()
 		this.ui?.dispose()
 	},
 }

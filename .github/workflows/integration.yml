@@ -47,3 +47,32 @@ jobs:
       - name: Summary
         if: always()
         run: cat tests/integration/results/results.md >> "$GITHUB_STEP_SUMMARY" || true
+
+  variants:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Server-side encryption
+            command: ENCRYPTION=1 tests/integration/run.sh
+          - name: Firefox
+            command: BROWSER=firefox tests/integration/run.sh
+          - name: Upgrade from 0.1.0
+            command: tests/integration/upgrade.sh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags: the version comes from git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Fetch the fcstd-js library (version in FCSTD_JS_REF)
+        env:
+          FCSTD_JS_TOKEN: ${{ secrets.FCSTD_JS_TOKEN }}
+        run: tools/fetch-lib.sh
+      - run: npm ci
+      - run: ${{ matrix.command }}

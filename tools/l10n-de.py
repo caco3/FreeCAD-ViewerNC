@@ -22,6 +22,10 @@ T = {
     'Front': 'Vorne',
     'Isometric': 'Isometrisch',
     'Left': 'Links',
+    'Load anyway': 'Trotzdem laden',
+    'Save image': 'Bild speichern',
+    'This file is large ({size} MB). Showing it can take a while and needs a lot of memory.':
+        'Diese Datei ist gross ({size} MB). Die Anzeige kann eine Weile dauern und braucht viel Speicher.',
     'Linked files not available: {files}': 'Verknüpfte Dateien nicht verfügbar: {files}',
     'Objects': 'Objekte',
     'WebGL is not available in this browser, so the 3D view cannot be shown. In Chrome, switch on "Use graphics acceleration when available" in the system settings and check chrome://gpu.': (

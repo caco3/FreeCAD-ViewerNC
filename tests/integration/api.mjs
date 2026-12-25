@@ -55,7 +55,9 @@ check((await preview(files['broken.FCStd'].id)).status !== 200, 'no thumbnail fo
 
 // The server delivers the file as it is stored
 const original = readFileSync(join(HERE, '../fixtures/demo.FCStd'))
-const back = Buffer.from(await (await dav('FreeCAD/demo.FCStd')).arrayBuffer())
+const download = await dav('FreeCAD/demo.FCStd')
+check(Number(download.headers.get('content-length')) === original.length, 'the download says its size (the warning for large files needs it)', download.headers.get('content-length'))
+const back = Buffer.from(await download.arrayBuffer())
 check(Buffer.compare(original, back) === 0, 'the file is delivered unchanged')
 
 // The Viewer handler is loaded on the Files page ...

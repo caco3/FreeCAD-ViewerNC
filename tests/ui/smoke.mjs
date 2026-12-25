@@ -3,6 +3,7 @@
 // (tools/make-demo-fcstd.py): the file is opened from the file list in the Viewer, the 3D view and the object tree
 // are checked (with linked.FCStd there too: a link into another file), and screenshots are taken.
 //   NC_URL=http://localhost:8081 NC_USER=admin NC_PASS=... DIR=/FreeCAD FILE=demo.FCStd node tests/ui/smoke.mjs
+// BROWSER=firefox (with FIREFOX=/path, default /usr/bin/firefox) runs it in Firefox, without the touch checks.
 import { mkdirSync } from 'node:fs'
 import puppeteer from 'puppeteer-core'
 
@@ -21,13 +22,23 @@ const check = (ok, what) => {
 }
 
 mkdirSync(SHOTS, { recursive: true })
-const browser = await puppeteer.launch({
-	executablePath: process.env.CHROME || '/usr/bin/google-chrome',
-	headless: true,
-	// Software WebGL by default (CI has no GPU); CHROME_ARGS (JSON array) replaces these flags, e.g. '["--ignore-gpu-blocklist"]' to use the real GPU
-	args: ['--no-first-run', '--lang=en-GB', ...(process.env.CHROME_ARGS ? JSON.parse(process.env.CHROME_ARGS) : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])],
-	defaultViewport: { width: 1280, height: 800 },
-})
+const FIREFOX = process.env.BROWSER === 'firefox'
+const browser = await puppeteer.launch(FIREFOX
+	? {
+			browser: 'firefox',
+			executablePath: process.env.FIREFOX || '/usr/bin/firefox',
+			headless: true,
+			// WebGL in software where there is no GPU
+			extraPrefsFirefox: { 'webgl.force-enabled': true, 'intl.accept_languages': 'en-GB' },
+			defaultViewport: { width: 1280, height: 800 },
+		}
+	: {
+			executablePath: process.env.CHROME || '/usr/bin/google-chrome',
+			headless: true,
+			// Software WebGL by default (CI has no GPU); CHROME_ARGS (JSON array) replaces these flags, e.g. '["--ignore-gpu-blocklist"]' to use the real GPU
+			args: ['--no-first-run', '--lang=en-GB', ...(process.env.CHROME_ARGS ? JSON.parse(process.env.CHROME_ARGS) : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])],
+			defaultViewport: { width: 1280, height: 800 },
+		})
 const page = await browser.newPage()
 page.setDefaultTimeout(60_000)
 page.setDefaultNavigationTimeout(120_000)
@@ -44,10 +55,11 @@ page.on('console', (m) => {
 })
 
 // The test VM's login form cannot be driven headless: log in with basic auth once, then use the session cookie.
-async function open(path, selector) {
+async function open(path, selector, page) {
 	for (let attempt = 1; ; attempt++) {
 		await page.goto(NC + path, { waitUntil: 'domcontentloaded' })
-		if (await page.$(selector)) return
+		// waited for, not looked up once: Nextcloud may still redirect while the page loads
+		if (await page.waitForSelector(selector, { timeout: 10_000 }).catch(() => null)) return
 		if (attempt === 4) throw new Error('login failed')
 		await page.setExtraHTTPHeaders({ Authorization: 'Basic ' + Buffer.from(`${USER}:${PASS}`).toString('base64') })
 		await page.goto(NC + path, { waitUntil: 'domcontentloaded' })
@@ -56,7 +68,36 @@ async function open(path, selector) {
 	}
 }
 
-await open('/index.php/apps/files/files?dir=' + encodeURIComponent(DIR), '.files-list, [data-cy-files-content]')
+await open('/index.php/apps/files/files?dir=' + encodeURIComponent(DIR), '.files-list, [data-cy-files-content]', page)
+
+/** Clicks "Save image" in a page and returns what would have been downloaded: name, size and number of colours. */
+async function savedImage(target) {
+	await target.evaluate(() => {
+		window.__saved = null
+		const create = URL.createObjectURL.bind(URL)
+		URL.createObjectURL = (blob) => {
+			window.__blob = blob
+			return create(blob)
+		}
+		HTMLAnchorElement.prototype.click = function() {
+			window.__saved = this.download
+		}
+	})
+	await target.click('.freecadviewernc-save')
+	await target.waitForFunction(() => window.__saved)
+	return target.evaluate(async () => {
+		const bitmap = await createImageBitmap(window.__blob)
+		const canvas = document.createElement('canvas')
+		canvas.width = bitmap.width
+		canvas.height = bitmap.height
+		const context = canvas.getContext('2d')
+		context.drawImage(bitmap, 0, 0)
+		const pixels = new Uint32Array(context.getImageData(0, 0, canvas.width, canvas.height).data.buffer)
+		let hash = 0
+		for (const pixel of pixels) hash = (Math.imul(hash, 31) + pixel) | 0
+		return { name: window.__saved, type: window.__blob.type, width: bitmap.width, colours: new Set(pixels).size, hash }
+	})
+}
 
 // The file list shows the picture stored in the file
 const rowSelector = `[data-cy-files-list-row-name="${FILE}"]`
@@ -89,6 +130,10 @@ check(await page.evaluate(() => {
 check(!(await page.$('.fcstd-note.error')), 'no error message')
 await page.screenshot({ path: `${SHOTS}/viewer.png` })
 
+const picture = await savedImage(page)
+check(picture.name === FILE.replace(/\.fcstd$/i, '.png') && picture.type === 'image/png' && picture.colours > 10,
+	`the view can be saved as a picture: ${picture.name}, ${picture.width} px wide, ${picture.colours} colours`)
+
 // The tree starts folded: the document and its top objects are listed; opening one shows the rest
 const shown = () => page.$$eval('.fcstd-tree .fcstd-row', (rows) => rows.filter((r) => r.offsetParent).map((r) => r.querySelector('.fcstd-label').textContent))
 check((await shown()).join() === 'Document,Demo assembly', 'the tree is folded at the start: ' + (await shown()).join())
@@ -105,7 +150,7 @@ await sleep(3000)
 check((await state())['Hidden cube'] === true, 'a hidden object can be switched on')
 check(!(await page.$('.fcstd-note.error')), 'still no error message')
 // A document that links into another file: the other file is downloaded from next to it
-await open('/index.php/apps/files/files?dir=' + encodeURIComponent(DIR), '.files-list, [data-cy-files-content]')
+await open('/index.php/apps/files/files?dir=' + encodeURIComponent(DIR), '.files-list, [data-cy-files-content]', page)
 const linkedRow = '[data-cy-files-list-row-name="linked.FCStd"]'
 if (await page.waitForSelector(linkedRow, { timeout: 10_000 }).catch(() => null)) {
 	const downloads = []
@@ -162,6 +207,37 @@ if (FILE === 'demo.FCStd') {
 	await guest.screenshot({ path: `${SHOTS}/public-file.png` })
 	check(labels.includes('Demo assembly'), 'on a public file link the 3D view opens: ' + labels.join(', '))
 	check(!note, 'on a public file link the shapes are shown without error' + (note ? ': ' + await note.evaluate((e) => e.textContent) : ''))
+}
+
+// On a phone: one finger turns the view, two fingers zoom
+if (!FIREFOX) {
+	const phone = await browser.createBrowserContext().then((c) => c.newPage())
+	await phone.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })
+	await open('/index.php/apps/files/files?dir=' + encodeURIComponent(DIR), '.files-list, [data-cy-files-content]', phone)
+	await phone.waitForSelector(rowSelector)
+	await sleep(3000)
+	await phone.click(`${rowSelector} [data-cy-files-list-row-name-link], ${rowSelector} .files-list__row-name-link`)
+	await phone.waitForSelector('.freecadviewernc-save:not([disabled])')
+	await sleep(3000)
+	const before = await savedImage(phone)
+	const finger = await phone.touchscreen.touchStart(150, 420)
+	for (let i = 1; i <= 10; i++) await finger.move(150 + i * 10, 420 + i * 5)
+	await finger.end()
+	await sleep(1500)
+	const turned = await savedImage(phone)
+	check(turned.hash !== before.hash, 'touch: one finger turns the view')
+	const left = await phone.touchscreen.touchStart(150, 420)
+	const right = await phone.touchscreen.touchStart(240, 420)
+	for (let i = 1; i <= 10; i++) {
+		await left.move(150 - i * 8, 420)
+		await right.move(240 + i * 8, 420)
+	}
+	await left.end()
+	await right.end()
+	await sleep(1500)
+	const zoomed = await savedImage(phone)
+	check(zoomed.hash !== turned.hash, 'touch: two fingers zoom')
+	await phone.screenshot({ path: `${SHOTS}/phone.png` })
 }
 
 check(errors.length === 0, 'no errors in the console' + (errors.length ? ': ' + errors.join(' | ') : ''))

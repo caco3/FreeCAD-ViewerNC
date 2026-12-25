@@ -4,6 +4,8 @@ All notable changes to CAD Viewer 3D. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## 0.3.0 – 2026-12-25
+
 **Renamed** from FreeCADViewerNC to **CAD Viewer 3D** (app id `cadviewer3d`). Nextcloud treats it as a new app: remove
 `freecadviewernc` first, then enable `cadviewer3d`.
 

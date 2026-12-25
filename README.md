@@ -34,8 +34,8 @@ The same viewer as a web page, without Nextcloud: [CAD Viewer 3D (web)](https://
 - **STEP** files show their assembly structure, names and colours. They are converted in one piece, so a large one takes
   a while before anything appears (at most ten minutes). **STL** files are a single mesh without colour.
   Neither holds a preview picture: they keep the generic icon.
-- **3MF** files show their parts with names, units and colours. The filament colours and painting that slicers such as
-  Bambu Studio store beside the model are not shown.
+- **3MF** files show their parts with names, units and colours. Files of Bambu Studio and OrcaSlicer also show the
+  filament colour of each part; painted triangles are not shown.
 - Another app that already handles STEP, STL or 3MF keeps them; FreeCAD files are not affected.
 - **Save image** downloads the current view as a PNG.
 - On phones and tablets, one finger turns the model and two fingers zoom and move it.

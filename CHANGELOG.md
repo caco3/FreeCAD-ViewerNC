@@ -4,6 +4,11 @@ All notable changes to CAD Viewer 3D. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## 0.5.1 – 2026-12-25
+
+### Fixed
+- 3MF files of Bambu Studio and OrcaSlicer show the filament colour of each part instead of grey.
+
 ## 0.5.0 – 2026-12-25
 
 ### Added

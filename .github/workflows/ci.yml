@@ -59,7 +59,7 @@ jobs:
         run: npm test
       - name: Build and package
         id: package
-        # Version from git (last tag v<x.y.z> + commits): freecadviewernc-0.2.0+3-5ff66621.tar.gz, info.xml 0.2.0-3
+        # Version from git (last tag v<x.y.z> + commits): cadviewer3d-0.2.0+3-5ff66621.tar.gz, info.xml 0.2.0-3
         run: |
           file=$(tools/package.sh | tail -1)
           echo "name=$(basename "$file" .tar.gz)" >> "$GITHUB_OUTPUT"
@@ -67,9 +67,9 @@ jobs:
         run: |
           sudo apt-get install -y -qq libxml2-utils >/dev/null
           curl -sSfo "$RUNNER_TEMP/info.xsd" https://apps.nextcloud.com/schema/apps/info.xsd
-          xmllint --noout --schema "$RUNNER_TEMP/info.xsd" appinfo/info.xml build/freecadviewernc/appinfo/info.xml
+          xmllint --noout --schema "$RUNNER_TEMP/info.xsd" appinfo/info.xml build/cadviewer3d/appinfo/info.xml
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.package.outputs.name }}
-          path: build/freecadviewernc-*.tar.gz
+          path: build/cadviewer3d-*.tar.gz
           if-no-files-found: error

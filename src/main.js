@@ -16,10 +16,10 @@ const mb = (bytes) => (bytes / 1e6).toFixed(1)
  * @return {Promise<boolean>} whether to load it
  */
 function confirmLarge(note, size, signal) {
-	note.textContent = t('freecadviewernc', 'This file is large ({size} MB). Showing it can take a while and needs a lot of memory.', { size: mb(size) })
+	note.textContent = t('cadviewer3d', 'This file is large ({size} MB). Showing it can take a while and needs a lot of memory.', { size: mb(size) })
 	const button = document.createElement('button')
 	button.type = 'button'
-	button.textContent = t('freecadviewernc', 'Load anyway')
+	button.textContent = t('cadviewer3d', 'Load anyway')
 	button.style.cssText = 'display:block;margin:8px auto'
 	note.append(button)
 	return new Promise((resolve) => {
@@ -46,7 +46,7 @@ const FcstdView = {
 	render(h) {
 		// The widget's colours follow the Nextcloud theme (light, dark, high contrast, custom colours).
 		return h('div', {
-			class: 'freecadviewernc-host',
+			class: 'cadviewer3d-host',
 			style: {
 				position: 'relative',
 				width: '100%',
@@ -85,31 +85,31 @@ const FcstdView = {
 				return response?.ok ? response.arrayBuffer() : null
 			},
 			labels: {
-				view: t('freecadviewernc', 'View'),
-				iso: t('freecadviewernc', 'Isometric'),
-				front: t('freecadviewernc', 'Front'),
-				back: t('freecadviewernc', 'Back'),
-				top: t('freecadviewernc', 'Top'),
-				bottom: t('freecadviewernc', 'Bottom'),
-				left: t('freecadviewernc', 'Left'),
-				right: t('freecadviewernc', 'Right'),
-				fit: t('freecadviewernc', 'Fit'),
-				edges: t('freecadviewernc', 'Edges'),
-				wireframe: t('freecadviewernc', 'Wireframe'),
-				objects: t('freecadviewernc', 'Objects'),
-				preparing: t('freecadviewernc', 'Preparing {label} ({done}/{total})'),
-				convertFailed: t('freecadviewernc', 'Could not convert {label}: {message}'),
-				noWebgl: t('freecadviewernc', 'WebGL is not available in this browser, so the 3D view cannot be shown. In Chrome, switch on "Use graphics acceleration when available" in the system settings and check chrome://gpu.'),
-				failed: t('freecadviewernc', 'This file cannot be shown: {message}'),
-				missing: t('freecadviewernc', 'Linked files not available: {files}'),
-				document: t('freecadviewernc', 'Document'),
+				view: t('cadviewer3d', 'View'),
+				iso: t('cadviewer3d', 'Isometric'),
+				front: t('cadviewer3d', 'Front'),
+				back: t('cadviewer3d', 'Back'),
+				top: t('cadviewer3d', 'Top'),
+				bottom: t('cadviewer3d', 'Bottom'),
+				left: t('cadviewer3d', 'Left'),
+				right: t('cadviewer3d', 'Right'),
+				fit: t('cadviewer3d', 'Fit'),
+				edges: t('cadviewer3d', 'Edges'),
+				wireframe: t('cadviewer3d', 'Wireframe'),
+				objects: t('cadviewer3d', 'Objects'),
+				preparing: t('cadviewer3d', 'Preparing {label} ({done}/{total})'),
+				convertFailed: t('cadviewer3d', 'Could not convert {label}: {message}'),
+				noWebgl: t('cadviewer3d', 'WebGL is not available in this browser, so the 3D view cannot be shown. In Chrome, switch on "Use graphics acceleration when available" in the system settings and check chrome://gpu.'),
+				failed: t('cadviewer3d', 'This file cannot be shown: {message}'),
+				missing: t('cadviewer3d', 'Linked files not available: {files}'),
+				document: t('cadviewer3d', 'Document'),
 			},
 		})
 		styleToolbar(this.$el)
-		const save = addSaveImageButton(this.$el, this.ui.scene, path, t('freecadviewernc', 'Save image'))
+		const save = addSaveImageButton(this.$el, this.ui.scene, path, t('cadviewer3d', 'Save image'))
 		// A large file takes a while to arrive: say how far it is, on top of the still empty view
 		const note = document.createElement('div')
-		note.className = 'freecadviewernc-download'
+		note.className = 'cadviewer3d-download'
 		note.setAttribute('role', 'status')
 		note.style.cssText = 'position:absolute;left:0;right:0;top:50%;text-align:center;color:var(--color-text-maxcontrast)'
 		this.$el.append(note)
@@ -129,8 +129,8 @@ const FcstdView = {
 			}
 			const data = await readWithProgress(response, (received, total) => {
 				note.textContent = total
-					? t('freecadviewernc', 'Downloading: {received} of {total} MB', { received: mb(received), total: mb(total) })
-					: t('freecadviewernc', 'Downloading: {received} MB', { received: mb(received) })
+					? t('cadviewer3d', 'Downloading: {received} of {total} MB', { received: mb(received), total: mb(total) })
+					: t('cadviewer3d', 'Downloading: {received} MB', { received: mb(received) })
 			})
 			note.remove()
 			if (this.gone) return
@@ -139,8 +139,8 @@ const FcstdView = {
 		} catch (e) {
 			if (this.gone) return
 			// the widget shows the message for a broken file; this covers the download
-			console.error('freecadviewernc', e)
-			if (note.isConnected) note.textContent = t('freecadviewernc', 'This file cannot be shown: {message}', { message: e.message })
+			console.error('cadviewer3d', e)
+			if (note.isConnected) note.textContent = t('cadviewer3d', 'This file cannot be shown: {message}', { message: e.message })
 		}
 	},
 	beforeDestroy() {
@@ -150,10 +150,18 @@ const FcstdView = {
 	},
 }
 
-window.OCA?.Viewer?.registerHandler({
-	id: 'freecadviewernc',
-	mimes: ['application/x-extension-fcstd'],
-	component: FcstdView,
-	// the Viewer's light modal (like text files and PDFs) instead of the black one it uses for images
-	theme: 'default',
-})
+// One handler for each kind of file: the Viewer refuses a whole handler if another app has one of its types already,
+// and a second 3D viewer must not take FreeCAD files away from this one.
+for (const [id, mime] of [
+	['cadviewer3d', 'application/x-extension-fcstd'],
+	['cadviewer3d-step', 'model/step'],
+	['cadviewer3d-stl', 'model/stl'],
+]) {
+	window.OCA?.Viewer?.registerHandler({
+		id,
+		mimes: [mime],
+		component: FcstdView,
+		// the Viewer's light modal (like text files and PDFs) instead of the black one it uses for images
+		theme: 'default',
+	})
+}

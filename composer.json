@@ -1,12 +1,12 @@
 {
-	"name": "caco3/freecadviewernc",
+	"name": "caco3/cadviewer3d",
 	"description": "FreeCAD viewer for Nextcloud (development tools only; the app has no Composer dependencies)",
 	"license": "AGPL-3.0-or-later",
 	"type": "project",
 	"autoload-dev": {
 		"psr-4": {
-			"OCA\\FreeCADViewerNC\\": "lib/",
-			"OCA\\FreeCADViewerNC\\Tests\\": "tests/",
+			"OCA\\CADViewer3D\\": "lib/",
+			"OCA\\CADViewer3D\\Tests\\": "tests/",
 			"OCP\\": "vendor/nextcloud/ocp/OCP/",
 			"NCU\\": "vendor/nextcloud/ocp/NCU/"
 		},

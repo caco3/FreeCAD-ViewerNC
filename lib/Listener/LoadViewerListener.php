@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FreeCADViewerNC\Listener;
+namespace OCA\CADViewer3D\Listener;
 
-use OCA\FreeCADViewerNC\AppInfo\Application;
+use OCA\CADViewer3D\AppInfo\Application;
 use OCA\Viewer\Event\LoadViewer;
 use OCP\AppFramework\Http\EmptyContentSecurityPolicy;
 use OCP\EventDispatcher\Event;

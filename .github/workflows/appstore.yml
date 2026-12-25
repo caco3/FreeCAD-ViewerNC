@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Started by hand (Actions → App Store → Run workflow): publishes an existing GitHub release on
 # apps.nextcloud.com. Signs exactly the archive attached to the release.
-# Needs the repository secrets APP_PRIVATE_KEY (content of freecadviewernc.key) and APPSTORE_TOKEN (docs/APPSTORE.md).
+# Needs the repository secrets APP_PRIVATE_KEY (content of cadviewer3d.key) and APPSTORE_TOKEN (docs/APPSTORE.md).
 name: App Store
 
 on:
@@ -36,10 +36,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: |
-          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p 'freecadviewernc-*.tar.gz' -D "$RUNNER_TEMP/release"
-          files=("$RUNNER_TEMP"/release/freecadviewernc-*.tar.gz)
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p 'cadviewer3d-*.tar.gz' -D "$RUNNER_TEMP/release"
+          files=("$RUNNER_TEMP"/release/cadviewer3d-*.tar.gz)
           [ ${#files[@]} -eq 1 ] || { echo "::error::Expected one archive, found ${#files[@]}"; exit 1; }
-          version=$(tar -xzOf "${files[0]}" freecadviewernc/appinfo/info.xml | sed -n 's:.*<version>\(.*\)</version>.*:\1:p' | head -1)
+          version=$(tar -xzOf "${files[0]}" cadviewer3d/appinfo/info.xml | sed -n 's:.*<version>\(.*\)</version>.*:\1:p' | head -1)
           [ "v$version" = "$TAG" ] || { echo "::error::Archive has version $version, not ${TAG#v}"; exit 1; }
           echo "FILE=${files[0]}" >> "$GITHUB_ENV"
           # The download address as GitHub stores it (safe for any characters in the name).
@@ -54,9 +54,9 @@ jobs:
           APPSTORE_TOKEN: ${{ secrets.APPSTORE_TOKEN }}
         run: |
           umask 077
-          printf '%s\n' "$APP_PRIVATE_KEY" > "$RUNNER_TEMP/freecadviewernc.key"
-          signature=$(openssl dgst -sha512 -sign "$RUNNER_TEMP/freecadviewernc.key" "$FILE" | openssl base64 -A)
-          rm -f "$RUNNER_TEMP/freecadviewernc.key"
+          printf '%s\n' "$APP_PRIVATE_KEY" > "$RUNNER_TEMP/cadviewer3d.key"
+          signature=$(openssl dgst -sha512 -sign "$RUNNER_TEMP/cadviewer3d.key" "$FILE" | openssl base64 -A)
+          rm -f "$RUNNER_TEMP/cadviewer3d.key"
           jq -n --arg d "$URL" --arg s "$signature" --argjson n "$NIGHTLY" \
             '{download: $d, signature: $s, nightly: $n}' > "$RUNNER_TEMP/release.json"
           curl -sS --fail-with-body -X POST https://apps.nextcloud.com/api/v1/apps/releases \

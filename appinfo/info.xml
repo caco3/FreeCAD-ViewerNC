@@ -1,22 +1,24 @@
 <?xml version="1.0"?>
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
-    <id>freecadviewernc</id>
-    <name>FreeCADViewerNC</name>
-    <summary>View FreeCAD (.FCStd) files in 3D directly in Nextcloud Files</summary>
-    <summary lang="de">FreeCAD-Dateien (.FCStd) direkt in Nextcloud Files in 3D ansehen</summary>
-    <description><![CDATA[Opens **FreeCAD** documents (`.FCStd`) in Nextcloud's file viewer, like images and PDFs, and shows the preview picture stored in the file as thumbnail in the file list.
+    <id>cadviewer3d</id>
+    <name>CAD Viewer 3D</name>
+    <summary>View FreeCAD, STEP and STL files in 3D directly in Nextcloud Files</summary>
+    <summary lang="de">FreeCAD-, STEP- und STL-Dateien direkt in Nextcloud Files in 3D ansehen</summary>
+    <description><![CDATA[Opens **FreeCAD** documents (`.FCStd`), **STEP** (`.step`, `.stp`) and **STL** (`.stl`) files in Nextcloud's file viewer, like images and PDFs. For FreeCAD documents it shows the preview picture stored in the file as thumbnail in the file list.
 
 - Interactive 3D view: orbit, pan, zoom, standard views, edges and wireframe
-- Object tree with visibility toggles, follows the groups and parts of the FreeCAD document, uses its colours and transparency
+- Object tree with visibility toggles, follows the groups and parts of the FreeCAD document or STEP assembly, uses its colours and transparency
+- The current view can be saved as a PNG picture
 - Everything runs **in your browser**: the file is only downloaded, never converted or stored on the server
 - Shows the saved geometry of every object; the model is not recomputed, so FreeCAD itself is not needed
 
 Not affiliated with the FreeCAD project or Nextcloud GmbH. Developed with AI assistance.]]></description>
-    <description lang="de"><![CDATA[Öffnet **FreeCAD**-Dokumente (`.FCStd`) im Dateibetrachter von Nextcloud, wie Bilder und PDFs, und zeigt das in der Datei gespeicherte Vorschaubild als Miniatur in der Dateiliste.
+    <description lang="de"><![CDATA[Öffnet **FreeCAD**-Dokumente (`.FCStd`), **STEP**- (`.step`, `.stp`) und **STL**-Dateien (`.stl`) im Dateibetrachter von Nextcloud, wie Bilder und PDFs. Bei FreeCAD-Dokumenten erscheint das in der Datei gespeicherte Vorschaubild als Miniatur in der Dateiliste.
 
 - Interaktive 3D-Ansicht: drehen, verschieben, zoomen, Standardansichten, Kanten und Drahtgitter
-- Objektbaum mit ein- und ausblendbaren Objekten, folgt den Gruppen und Teilen des FreeCAD-Dokuments, mit dessen Farben und Transparenz
+- Objektbaum mit ein- und ausblendbaren Objekten, folgt den Gruppen und Teilen des FreeCAD-Dokuments oder der STEP-Baugruppe, mit deren Farben und Transparenz
+- Die aktuelle Ansicht lässt sich als PNG-Bild speichern
 - Alles läuft **in deinem Browser**: Die Datei wird nur heruntergeladen, auf dem Server weder umgewandelt noch gespeichert
 - Zeigt die gespeicherte Geometrie jedes Objekts; das Modell wird nicht neu berechnet, FreeCAD selbst ist also nicht nötig
 
@@ -25,14 +27,14 @@ Nicht mit dem FreeCAD-Projekt oder der Nextcloud GmbH verbunden. Mit Unterstütz
     <version>0.0.0</version>
     <licence>AGPL-3.0-or-later</licence>
     <author homepage="https://github.com/caco3">CaCO3</author>
-    <namespace>FreeCADViewerNC</namespace>
+    <namespace>CADViewer3D</namespace>
     <category>multimedia</category>
     <category>files</category>
-    <website>https://github.com/caco3/FreeCADViewerNC</website>
-    <bugs>https://github.com/caco3/FreeCADViewerNC/issues</bugs>
-    <repository type="git">https://github.com/caco3/FreeCADViewerNC.git</repository>
-    <screenshot>https://raw.githubusercontent.com/caco3/FreeCADViewerNC/main/docs/screenshots/viewer.png</screenshot>
-    <screenshot>https://raw.githubusercontent.com/caco3/FreeCADViewerNC/main/docs/screenshots/files.png</screenshot>
+    <website>https://github.com/caco3/CADViewer3D</website>
+    <bugs>https://github.com/caco3/CADViewer3D/issues</bugs>
+    <repository type="git">https://github.com/caco3/CADViewer3D.git</repository>
+    <screenshot>https://raw.githubusercontent.com/caco3/CADViewer3D/main/docs/screenshots/viewer.png</screenshot>
+    <screenshot>https://raw.githubusercontent.com/caco3/CADViewer3D/main/docs/screenshots/files.png</screenshot>
     <dependencies>
         <php min-version="8.2"/>
         <lib>zip</lib>
@@ -40,13 +42,13 @@ Nicht mit dem FreeCAD-Projekt oder der Nextcloud GmbH verbunden. Mit Unterstütz
     </dependencies>
     <repair-steps>
         <post-migration>
-            <step>OCA\FreeCADViewerNC\Migration\RegisterMimeType</step>
+            <step>OCA\CADViewer3D\Migration\RegisterMimeType</step>
         </post-migration>
         <install>
-            <step>OCA\FreeCADViewerNC\Migration\RegisterMimeType</step>
+            <step>OCA\CADViewer3D\Migration\RegisterMimeType</step>
         </install>
         <uninstall>
-            <step>OCA\FreeCADViewerNC\Migration\UnregisterMimeType</step>
+            <step>OCA\CADViewer3D\Migration\UnregisterMimeType</step>
         </uninstall>
     </repair-steps>
 </info>

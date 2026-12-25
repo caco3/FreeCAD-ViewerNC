@@ -60,7 +60,7 @@ jobs:
             command: ENCRYPTION=1 tests/integration/run.sh
           - name: Firefox
             command: BROWSER=firefox HEADFUL=1 xvfb-run -a tests/integration/run.sh
-          - name: Upgrade from 0.1.0
+          - name: Switch from the old app id
             command: tests/integration/upgrade.sh
     steps:
       - uses: actions/checkout@v4

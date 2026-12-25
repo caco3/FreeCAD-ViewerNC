@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Every push to main: builds the app package and publishes it as the rolling pre-release "latest build"
-# (freecadviewernc-<version>.tar.gz), so the current state can be installed without a login or a tag.
+# (cadviewer3d-<version>.tar.gz), so the current state can be installed without a login or a tag.
 # Releases proper come from tags (release.yml).
 name: Build
 

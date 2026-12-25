@@ -5,12 +5,12 @@
 # (../ui/smoke.mjs, needs Chrome or Chromium; CHROME=/path overrides /usr/bin/google-chrome).
 # KEEP=1 leaves the container running (http://localhost:8091, alice / Test-alice-2026);
 # ENCRYPTION=1 runs everything with server-side encryption; BROWSER=firefox the browser test in Firefox.
-# SKIP_PACKAGE=1 uses the existing build/freecadviewernc.
+# SKIP_PACKAGE=1 uses the existing build/cadviewer3d.
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
 COMPOSE=(docker compose -f "$HERE/docker-compose.yml")
-export FREECADVIEWERNC_IT_PORT=${FREECADVIEWERNC_IT_PORT:-8091}
+export CADVIEWER3D_IT_PORT=${CADVIEWER3D_IT_PORT:-8091}
 RESULTS=$HERE/results
 export NC_VERSION=${NC_VERSION:-35}
 rm -rf "$RESULTS" && mkdir -p "$RESULTS"
@@ -28,14 +28,14 @@ echo "## API" | tee -a "$RESULTS/results.md"
 node "$HERE/api.mjs" 2>&1 | tee -a "$RESULTS/results.md"
 [ "${PIPESTATUS[0]}" -eq 0 ] || STATUS=1
 echo "## Browser" | tee -a "$RESULTS/results.md"
-NC_URL=http://localhost:$FREECADVIEWERNC_IT_PORT NC_USER=alice NC_PASS=Test-alice-2026 DIR=/FreeCAD SHOTS="$RESULTS/screenshots" \
+NC_URL=http://localhost:$CADVIEWER3D_IT_PORT NC_USER=alice NC_PASS=Test-alice-2026 DIR=/FreeCAD SHOTS="$RESULTS/screenshots" \
 	node "$ROOT/tests/ui/smoke.mjs" 2>&1 | tee -a "$RESULTS/results.md"
 [ "${PIPESTATUS[0]}" -eq 0 ] || STATUS=1
 
 # Last, as it removes the app: uninstalling takes the file type back.
 echo "## Uninstall" | tee -a "$RESULTS/results.md"
 "${COMPOSE[@]}" exec -T -u www-data nextcloud sh -c '
-	php occ app:remove freecadviewernc >/dev/null || exit 1
+	php occ app:remove cadviewer3d >/dev/null || exit 1
 	! grep -q fcstd config/mimetypemapping.json' \
 	&& echo "ok   removing the app removes the file type" | tee -a "$RESULTS/results.md" \
 	|| { echo "FAIL removing the app removes the file type" | tee -a "$RESULTS/results.md"; STATUS=1; }

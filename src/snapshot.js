@@ -13,7 +13,7 @@ export function addSaveImageButton(host, scene, path, label) {
 	if (!scene || !toolbar) return null
 	const button = document.createElement('button')
 	button.type = 'button'
-	button.className = 'freecadviewernc-save'
+	button.className = 'cadviewer3d-save'
 	button.textContent = label
 	button.disabled = true
 	button.addEventListener('click', () => {
@@ -37,5 +37,5 @@ export function addSaveImageButton(host, scene, path, label) {
  * @return {string} e.g. wagon.png
  */
 export function pictureName(path) {
-	return path.split('/').pop().replace(/\.fcstd$/i, '') + '.png'
+	return path.split('/').pop().replace(/\.(fcstd|step|stp|stl)$/i, '') + '.png'
 }

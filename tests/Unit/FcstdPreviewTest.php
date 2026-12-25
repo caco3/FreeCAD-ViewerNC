@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FreeCADViewerNC\Tests\Unit;
+namespace OCA\CADViewer3D\Tests\Unit;
 
-use OCA\FreeCADViewerNC\Preview\FcstdPreview;
+use OCA\CADViewer3D\Preview\FcstdPreview;
 use OCP\Files\File;
 use OCP\Files\Storage\IStorage;
 use OCP\ITempManager;

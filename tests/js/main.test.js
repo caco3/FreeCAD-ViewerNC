@@ -12,11 +12,13 @@ describe('Viewer handler', () => {
 		await import('../../src/main.js')
 	})
 
-	it('registers the FreeCAD file type', () => {
-		expect(handlers).toHaveLength(1)
-		expect(handlers[0].id).toBe('freecadviewernc')
-		expect(handlers[0].theme).toBe('default')
-		expect(handlers[0].mimes).toEqual(['application/x-extension-fcstd'])
+	it('registers a handler for each file type', () => {
+		expect(handlers.map((h) => [h.id, ...h.mimes])).toEqual([
+			['cadviewer3d', 'application/x-extension-fcstd'],
+			['cadviewer3d-step', 'model/step'],
+			['cadviewer3d-stl', 'model/stl'],
+		])
+		expect(handlers.every((h) => h.theme === 'default' && h.component === handlers[0].component)).toBe(true)
 	})
 
 	it('is a Vue 2 component (the Viewer app is Vue 2): render function and props, no template', () => {

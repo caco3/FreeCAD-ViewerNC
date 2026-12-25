@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "freecadviewernc",
+    "cadviewer3d",
     {
     "Back": "Hinten",
     "Bottom": "Unten",

@@ -15,7 +15,7 @@ describe('Viewer component', () => {
 	let component
 	let context
 	const mount = () => component.mounted.call(context)
-	const note = () => context.$el.querySelector('.freecadviewernc-download')
+	const note = () => context.$el.querySelector('.cadviewer3d-download')
 
 	beforeEach(async () => {
 		vi.resetModules()

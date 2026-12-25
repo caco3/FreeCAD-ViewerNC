@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FreeCADViewerNC\Tests\Unit;
+namespace OCA\CADViewer3D\Tests\Unit;
 
-use OCA\FreeCADViewerNC\Listener\LoadViewerListener;
+use OCA\CADViewer3D\Listener\LoadViewerListener;
 use OCP\EventDispatcher\Event;
 use OCP\Security\IContentSecurityPolicyManager;
 use PHPUnit\Framework\TestCase;

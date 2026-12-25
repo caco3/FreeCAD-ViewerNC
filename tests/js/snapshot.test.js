@@ -14,6 +14,8 @@ describe('saving the view as a picture', () => {
 	it('names the picture after the file', () => {
 		expect(pictureName('CAD/wagon.FCStd')).toBe('wagon.png')
 		expect(pictureName('Box Assembly.fcstd')).toBe('Box Assembly.png')
+		expect(pictureName('a/stool.STEP')).toBe('stool.png')
+		expect(pictureName('plate.stl')).toBe('plate.png')
 	})
 
 	it('draws the view and downloads the canvas', () => {

@@ -1,17 +1,22 @@
 # Changelog
 
-All notable changes to FreeCADViewerNC. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
+All notable changes to CAD Viewer 3D. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+**Renamed** from FreeCADViewerNC to **CAD Viewer 3D** (app id `cadviewer3d`). Nextcloud treats it as a new app: remove
+`freecadviewernc` first, then enable `cadviewer3d`.
+
 ### Added
+- STEP (`.step`, `.stp`) and STL files open in the 3D view (fcstd-js 0.3.0).
 - "Save image": the current view is saved as a PNG.
 - Very large files (over 50 MB, on touch devices over 20 MB) are loaded only after you confirm.
 
 ### Changed
+- New app icon: a cube with a dimension line. `app.svg` is now the white and `app-dark.svg` the dark one, as Nextcloud expects.
 - The toolbar buttons look like Nextcloud buttons, and the "View" list has its arrow again.
 - Closing the viewer stops the download.
-- Tests: touch gestures, Firefox, server-side encryption and the upgrade from 0.1.0.
+- Tests: touch gestures, Firefox, server-side encryption and the switch from FreeCADViewerNC.
 
 ## 0.2.0 – 2026-12-25
 

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FreeCADViewerNC\AppInfo;
+namespace OCA\CADViewer3D\AppInfo;
 
-use OCA\FreeCADViewerNC\Listener\LoadViewerListener;
-use OCA\FreeCADViewerNC\Preview\FcstdPreview;
+use OCA\CADViewer3D\Listener\LoadViewerListener;
+use OCA\CADViewer3D\Preview\FcstdPreview;
 use OCA\Viewer\Event\LoadViewer;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
@@ -15,8 +15,10 @@ use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
 
 class Application extends App implements IBootstrap {
-	public const APP_ID = 'freecadviewernc';
+	public const APP_ID = 'cadviewer3d';
 	public const MIME_TYPE = 'application/x-extension-fcstd';
+	/** Further file types the viewer opens: extension => type */
+	public const OTHER_TYPES = ['step' => 'model/step', 'stp' => 'model/step', 'stl' => 'model/stl'];
 
 	public function __construct() {
 		parent::__construct(self::APP_ID);

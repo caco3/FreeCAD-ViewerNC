@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FreeCADViewerNC\Tests\Unit;
+namespace OCA\CADViewer3D\Tests\Unit;
 
-use OCA\FreeCADViewerNC\Migration\UnregisterMimeType;
+use OCA\CADViewer3D\Migration\UnregisterMimeType;
 use OCP\Files\IMimeTypeLoader;
 use OCP\Migration\IOutput;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -20,7 +20,7 @@ class UnregisterMimeTypeTest extends TestCase {
 	private UnregisterMimeType $step;
 
 	protected function setUp(): void {
-		$this->dir = sys_get_temp_dir() . '/freecadviewernc-test-' . bin2hex(random_bytes(4)) . '/';
+		$this->dir = sys_get_temp_dir() . '/cadviewer3d-test-' . bin2hex(random_bytes(4)) . '/';
 		mkdir($this->dir);
 		$this->file = $this->dir . 'mimetypemapping.json';
 		\OC::$configDir = $this->dir;
@@ -39,6 +39,13 @@ class UnregisterMimeTypeTest extends TestCase {
 		$this->loader->expects($this->once())->method('updateFilecache')->with('fcstd', 7);
 		$this->step->run($this->createMock(IOutput::class));
 		$this->assertSame(['xyz' => ['application/x-xyz']], json_decode(file_get_contents($this->file), true));
+	}
+
+	public function testRemovesStepAndStlButNotWhatOthersChose(): void {
+		file_put_contents($this->file, '{"step": ["model/step"], "stp": ["model/step"], "stl": ["application/sla"]}');
+		$this->loader->expects($this->exactly(2))->method('updateFilecache');
+		$this->step->run($this->createMock(IOutput::class));
+		$this->assertSame(['stl' => ['application/sla']], json_decode(file_get_contents($this->file), true));
 	}
 
 	public function testAnEmptyMappingStaysAnObject(): void {

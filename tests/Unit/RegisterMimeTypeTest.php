@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace OCA\FreeCADViewerNC\Tests\Unit;
+namespace OCA\CADViewer3D\Tests\Unit;
 
-use OCA\FreeCADViewerNC\Migration\RegisterMimeType;
+use OCA\CADViewer3D\Migration\RegisterMimeType;
 use OCP\Files\IMimeTypeLoader;
 use OCP\Migration\IOutput;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -20,7 +20,7 @@ class RegisterMimeTypeTest extends TestCase {
 	private RegisterMimeType $step;
 
 	protected function setUp(): void {
-		$this->dir = sys_get_temp_dir() . '/freecadviewernc-test-' . bin2hex(random_bytes(4)) . '/';
+		$this->dir = sys_get_temp_dir() . '/cadviewer3d-test-' . bin2hex(random_bytes(4)) . '/';
 		mkdir($this->dir);
 		\OC::$configDir = $this->dir;
 		$this->loader = $this->createMock(IMimeTypeLoader::class);
@@ -38,16 +38,33 @@ class RegisterMimeTypeTest extends TestCase {
 	}
 
 	public function testCreatesTheMappingAndUpdatesExistingFiles(): void {
-		$this->loader->method('getId')->with('application/x-extension-fcstd')->willReturn(42);
-		$this->loader->expects($this->once())->method('updateFilecache')->with('fcstd', 42)->willReturn(3);
+		$updated = [];
+		$this->loader->method('getId')->willReturnCallback(static fn (string $type): int => strlen($type));
+		$this->loader->method('updateFilecache')->willReturnCallback(static function (string $extension, int $id) use (&$updated): int {
+			$updated[$extension] = $id;
+			return 1;
+		});
 		$this->step->run($this->output);
-		$this->assertSame(['fcstd' => ['application/x-extension-fcstd']], $this->mapping());
+		$this->assertSame(['fcstd' => ['application/x-extension-fcstd'], 'step' => ['model/step'], 'stp' => ['model/step'], 'stl' => ['model/stl']], $this->mapping());
+		$this->assertSame(['fcstd' => 29, 'step' => 10, 'stp' => 10, 'stl' => 9], $updated);
 	}
 
 	public function testKeepsTheAdminsOtherEntries(): void {
 		file_put_contents($this->dir . 'mimetypemapping.json', '{"xyz": ["application/x-xyz"], "fcstd": ["application/octet-stream"]}');
 		$this->step->run($this->output);
-		$this->assertSame(['xyz' => ['application/x-xyz'], 'fcstd' => ['application/x-extension-fcstd']], $this->mapping());
+		$this->assertSame(['xyz' => ['application/x-xyz']] + ['fcstd' => ['application/x-extension-fcstd'], 'step' => ['model/step'], 'stp' => ['model/step'], 'stl' => ['model/stl']], $this->mapping());
+	}
+
+	public function testATypeChosenByOthersForStlStays(): void {
+		file_put_contents($this->dir . 'mimetypemapping.json', '{"stl": ["application/sla"]}');
+		$updated = [];
+		$this->loader->method('updateFilecache')->willReturnCallback(static function (string $extension) use (&$updated): int {
+			$updated[] = $extension;
+			return 0;
+		});
+		$this->step->run($this->output);
+		$this->assertSame(['application/sla'], $this->mapping()['stl']);
+		$this->assertSame(['fcstd', 'step', 'stp'], $updated);
 	}
 
 	public function testRunningTwiceChangesNothing(): void {

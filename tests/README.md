@@ -5,7 +5,7 @@
 | JavaScript | `npm test` | the Viewer handler (registered for the FreeCAD file type, Vue 2 component, tells the Viewer it is loaded, theme variables, no Viewer app = no error) |
 | PHP | `vendor/bin/phpunit` | thumbnail from the zip (picture inside, none inside, no zip, not a PNG), file type step (creates/merges `mimetypemapping.json`, idempotent, invalid JSON or unwritable config reported and left alone) |
 | End to end | `tests/integration/run.sh` | everything below, in Docker (Nextcloud 35 with the packed app; `NC_VERSION=33` or `34` for the older ones); GitHub CI runs all three |
-| Variants | `ENCRYPTION=1 tests/integration/run.sh`, `BROWSER=firefox tests/integration/run.sh`, `tests/integration/upgrade.sh` | everything with server-side encryption; the browser test in Firefox; upgrade from an earlier release (`FROM`, default `v0.1.0`) followed by the API checks |
+| Variants | `ENCRYPTION=1 tests/integration/run.sh`, `BROWSER=firefox tests/integration/run.sh`, `tests/integration/upgrade.sh` | everything with server-side encryption; the browser test in Firefox; the switch from a FreeCADViewerNC release (`FROM`, default `v0.2.0`) followed by the API checks |
 | API | `tests/integration/api.mjs` (started by `run.sh`) | `.FCStd` files get the FreeCAD type (also upper case, also when uploaded later), thumbnail is the stored 64 × 64 picture, none for files without picture or no zip, file delivered unchanged, Viewer handler loaded on the Files page and on public share pages |
 | Browser | `NC_URL=… NC_USER=… NC_PASS=… DIR=/FreeCAD node tests/ui/smoke.mjs` | thumbnail in the file list, click opens the 3D view in the Viewer (software WebGL in headless Chrome), tree follows the groups, default visibility from the file, hidden object switched on, view saved as PNG, touch turns and zooms (Chrome), no errors or CSP violations |
 
@@ -18,7 +18,7 @@ user `alice` with the three fixtures of `tests/fixtures` in `/FreeCAD`. Results,
 `tests/integration/results/`.
 
 - Needs Docker, Node, Chrome or Chromium (`CHROME=/path/to/chrome`, default `/usr/bin/google-chrome`) and `fcstd-js` next to this repository (`tools/fetch-lib.sh`).
-- `KEEP=1` leaves the container running (log in as `alice` / `Test-alice-2026`); `SKIP_PACKAGE=1` reuses `build/freecadviewernc`; `FREECADVIEWERNC_IT_PORT` changes the port.
+- `KEEP=1` leaves the container running (log in as `alice` / `Test-alice-2026`); `SKIP_PACKAGE=1` reuses `build/cadviewer3d`; `CADVIEWER3D_IT_PORT` changes the port.
 
 ## Browser test against another Nextcloud
 

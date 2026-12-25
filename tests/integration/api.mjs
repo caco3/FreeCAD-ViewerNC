@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const NC = process.env.NC_URL || `http://localhost:${process.env.FREECADVIEWERNC_IT_PORT || 8091}`
+const NC = process.env.NC_URL || `http://localhost:${process.env.CADVIEWER3D_IT_PORT || 8091}`
 const ALICE = ['alice', 'Test-alice-2026']
 let failures = 0
 const check = (ok, what, detail = '') => {
@@ -39,6 +39,10 @@ for (const name of ['demo.FCStd', 'nothumb.FCStd', 'broken.FCStd']) {
 	check(files[name]?.type === 'application/x-extension-fcstd', `${name} has the FreeCAD file type`, files[name]?.type)
 }
 
+for (const [name, type] of [['assembly.step', 'model/step'], ['plate.stl', 'model/stl']]) {
+	check(files[name]?.type === type, `${name} has the type ${type}`, files[name]?.type)
+}
+
 // A file uploaded now gets the type too (and one uploaded under another case)
 const upload = await dav('FreeCAD/UPPER.FCSTD', { method: 'PUT', body: readFileSync(join(HERE, '../fixtures/demo.FCStd')) })
 check(upload.status === 201, 'upload of another .FCSTD file works', `HTTP ${upload.status}`)
@@ -63,7 +67,7 @@ check(Buffer.compare(original, back) === 0, 'the file is delivered unchanged')
 // The Viewer handler is loaded on the Files page ...
 const page = await fetch(`${NC}/index.php/apps/files/files`, { headers: { Authorization: auth(ALICE) }, redirect: 'manual' })
 const html = await page.text()
-check(/apps\/freecadviewernc\/js\/freecadviewernc-main\.mjs/.test(html), 'the Files page loads the FreeCAD handler')
+check(/apps\/cadviewer3d\/js\/cadviewer3d-main\.mjs/.test(html), 'the Files page loads the FreeCAD handler')
 
 // ... and on a public share page
 const share = await fetch(`${NC}/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json`, {
@@ -79,7 +83,7 @@ if (token) {
 	check(/worker-src[^;]*'self'/.test(csp), 'the public share page allows the 3D worker', csp)
 	check(!/unsafe-eval|wasm-unsafe-eval/.test(csp), 'the public share page does not allow eval', csp)
 	const shared = await publicPage.text()
-	check(/apps\/freecadviewernc\/js\/freecadviewernc-main\.mjs/.test(shared), 'the public share page loads the FreeCAD handler')
+	check(/apps\/cadviewer3d\/js\/cadviewer3d-main\.mjs/.test(shared), 'the public share page loads the FreeCAD handler')
 	const dl = Buffer.from(await (await fetch(`${NC}/index.php/s/${token}/download`)).arrayBuffer())
 	check(Buffer.compare(original, dl) === 0, 'the public link delivers the file unchanged')
 }

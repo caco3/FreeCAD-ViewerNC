@@ -1,17 +1,27 @@
-# FreeCADViewerNC
+# CAD Viewer 3D
 
-Opens [FreeCAD](https://www.freecad.org/) `.FCStd` files in 3D right in Nextcloud Files, like images and PDFs, and shows the picture stored in the file as thumbnail.
+Opens [FreeCAD](https://www.freecad.org/) `.FCStd`, STEP (`.step`, `.stp`) and STL files in 3D right in Nextcloud Files, like images and PDFs. FreeCAD files show the picture stored in them as thumbnail.
 
 **This is an unofficial companion app.** It is not affiliated with, endorsed by, or supported by the FreeCAD project or
-Nextcloud GmbH. Do not report problems with it to them: use the [issues of this repository](https://github.com/caco3/FreeCADViewerNC/issues).
+Nextcloud GmbH. Do not report problems with it to them: use the [issues of this repository](https://github.com/caco3/CADViewer3D/issues).
 It contains no FreeCAD code: it reads the file format (a zip with XML and OpenCASCADE BREP shapes) with the library
 [fcstd-js](https://github.com/caco3/fcstd-js), which renders it with three.js and a WebAssembly build of OpenCASCADE.
 
 ![3D view in Nextcloud](docs/screenshots/viewer.png)
 
+## Supported file types
+
+| Type | Extensions | What you see | Thumbnail |
+| --- | --- | --- | --- |
+| FreeCAD | `.FCStd` | the saved geometry with the object tree, colours, transparency and visibility | yes, the picture in the file |
+| STEP | `.step`, `.stp` | the assembly structure, names and colours | no |
+| STL (binary or text) | `.stl` | a single mesh without colour | no |
+
+The same viewer as a web page, without Nextcloud: [CAD Viewer 3D (web)](https://github.com/caco3/CADViewer3D-web).
+
 ## How it works
 
-- Click a `.FCStd` file in Files (or on a public share page): it opens in the same viewer window as images and PDFs.
+- Click a `.FCStd`, STEP or STL file in Files (or on a public share page): it opens in the same viewer window as images and PDFs.
 - Orbit with the left mouse button, pan with the right, zoom with the wheel; standard views, fit, edges, wireframe.
   Click an object to select it in the tree.
 - The **object tree** follows the FreeCAD document (groups, App::Part) and uses its colours, transparency and visibility.
@@ -20,6 +30,10 @@ It contains no FreeCAD code: it reads the file format (a zip with XML and OpenCA
   recomputed: you see the geometry as it was saved. Files saved without the FreeCAD GUI have no visibility information:
   the objects that no other object uses are shown.
 - Sketches, meshes, image planes, texts and dimensions are shown too.
+- **STEP** files show their assembly structure, names and colours. They are converted in one piece, so a large one takes
+  a while before anything appears (at most ten minutes). **STL** files are a single mesh without colour.
+  Neither holds a preview picture: they keep the generic icon.
+- Another app that already handles STEP or STL keeps them; FreeCAD files are not affected.
 - **Save image** downloads the current view as a PNG.
 - On phones and tablets, one finger turns the model and two fingers zoom and move it.
 - Files over 50 MB (20 MB on touch devices) are loaded only after you confirm.
@@ -44,8 +58,9 @@ Performance
 
 ## Install
 
-Nextcloud 33–35 (the Viewer app, shipped with Nextcloud, must be enabled). Download `freecadviewernc-<version>.tar.gz` from the releases,
-unpack it into `apps/` (or `custom_apps/`) and enable *FreeCADViewerNC* under *Apps*, or `php occ app:enable freecadviewernc`.
+
+Nextcloud 33–35 (the Viewer app, shipped with Nextcloud, must be enabled). Download `cadviewer3d-<version>.tar.gz` from the releases,
+unpack it into `apps/` (or `custom_apps/`) and enable *CAD Viewer 3D* under *Apps*, or `php occ app:enable cadviewer3d`.
 Removing the app (not only disabling it) takes the file type out of `config/mimetypemapping.json` again.
 After an update of the files, run `php occ upgrade` (the browser shows "Update required").
 
@@ -70,7 +85,7 @@ tools/fetch-lib.sh        # clones fcstd-js next to this repository if you do no
 npm install
 npm test                  # Vitest
 vendor/bin/phpunit        # composer install first (run Composer and PHP 8.2 with the zip extension in Docker if needed)
-tools/package.sh          # build/freecadviewernc-<version>.tar.gz
+tools/package.sh          # build/cadviewer3d-<version>.tar.gz
 tools/deploy.sh <ssh-host> [nextcloud-dir] [occ-prefix]
 tests/integration/run.sh  # Nextcloud 35 (NC_VERSION=33/34) in Docker with the packed app: API checks and a browser test
 ```

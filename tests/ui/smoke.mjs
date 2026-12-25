@@ -46,13 +46,13 @@ page.setDefaultNavigationTimeout(120_000)
 const errors = []
 // Uncaught errors of this app (other apps of the test system have their own: e.g. the recommendations app gets a 401)
 page.on('pageerror', (e) => {
-	if (/fcstd|wasm|eval/i.test(e.message) || /freecadviewernc/.test(e.stack || '')) errors.push(e.message)
+	if (/fcstd|wasm|eval/i.test(e.message) || /cadviewer3d/.test(e.stack || '')) errors.push(e.message)
 })
 // Console errors of this app and CSP violations (the test VM has unrelated noise from other apps).
 page.on('console', (m) => {
 	const text = m.text()
 	if (process.env.VERBOSE && !/recommendations|violates/.test(text)) console.log('console', m.type(), text.slice(0, 250))
-	if (m.type() === 'error' && (/fcstd|wasm|script-src|unsafe-eval/i.test(text) || /freecadviewernc/.test(m.location()?.url || ''))) errors.push(text)
+	if (m.type() === 'error' && (/fcstd|wasm|script-src|unsafe-eval/i.test(text) || /cadviewer3d/.test(m.location()?.url || ''))) errors.push(text)
 })
 
 // The test VM's login form cannot be driven headless: log in with basic auth once, then use the session cookie.
@@ -84,7 +84,7 @@ async function savedImage(target) {
 			window.__saved = this.download
 		}
 	})
-	await target.click('.freecadviewernc-save')
+	await target.click('.cadviewer3d-save')
 	await target.waitForFunction(() => window.__saved)
 	return target.evaluate(async () => {
 		const bitmap = await createImageBitmap(window.__blob)
@@ -164,6 +164,21 @@ if (await page.waitForSelector(linkedRow, { timeout: 10_000 }).catch(() => null)
 	await page.screenshot({ path: `${SHOTS}/linked.png` })
 }
 
+// STEP and STL files open in the same viewer
+for (const [name, expected] of [['assembly.step', ['Stool', 'Seat', 'Leg']], ['plate.stl', ['plate']]]) {
+	await open('/index.php/apps/files/files?dir=' + encodeURIComponent(DIR), '.files-list, [data-cy-files-content]', page)
+	const row = `[data-cy-files-list-row-name="${name}"]`
+	if (!await page.waitForSelector(row, { timeout: 10_000 }).catch(() => null)) continue
+	await page.click(`${row} [data-cy-files-list-row-name-link], ${row} .files-list__row-name-link`)
+	await page.waitForSelector('.cadviewer3d-save:not([disabled])', { timeout: 60_000 }).catch(() => {})
+	await sleep(2000)
+	const found = await page.$$eval('.fcstd-tree .fcstd-label', (els) => els.map((e) => e.textContent))
+	check(expected.every((l) => found.includes(l)) && !(await page.$('.fcstd-note.error')), `${name} is shown: ${found.join(', ')}`)
+	const shown = await savedImage(page)
+	check(shown.colours > 1, `${name} draws something: ${shown.colours} colours`)
+	await page.screenshot({ path: `${SHOTS}/${name.split('.')[1]}.png` })
+}
+
 // A public link to the folder: the linked document is read from inside the share, without a login
 if (FILE === 'demo.FCStd') {
 	const share = await fetch(`${NC}/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json`, {
@@ -218,7 +233,7 @@ if (!FIREFOX) {
 	await phone.waitForSelector(rowSelector)
 	await sleep(3000)
 	await phone.click(`${rowSelector} [data-cy-files-list-row-name-link], ${rowSelector} .files-list__row-name-link`)
-	await phone.waitForSelector('.freecadviewernc-save:not([disabled])')
+	await phone.waitForSelector('.cadviewer3d-save:not([disabled])')
 	await sleep(3000)
 	const before = await savedImage(phone)
 	const finger = await phone.touchscreen.touchStart(150, 420)

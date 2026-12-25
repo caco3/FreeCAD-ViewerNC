@@ -4,6 +4,7 @@
 // are checked (with linked.FCStd there too: a link into another file), and screenshots are taken.
 //   NC_URL=http://localhost:8081 NC_USER=admin NC_PASS=... DIR=/FreeCAD FILE=demo.FCStd node tests/ui/smoke.mjs
 // BROWSER=firefox (with FIREFOX=/path, default /usr/bin/firefox) runs it in Firefox, without the touch checks.
+// HEADFUL=1 opens a window: headless Firefox has no WebGL without a graphics card (CI uses xvfb-run).
 import { mkdirSync } from 'node:fs'
 import puppeteer from 'puppeteer-core'
 
@@ -27,7 +28,7 @@ const browser = await puppeteer.launch(FIREFOX
 	? {
 			browser: 'firefox',
 			executablePath: process.env.FIREFOX || '/usr/bin/firefox',
-			headless: true,
+			headless: !process.env.HEADFUL,
 			// WebGL in software where there is no GPU
 			extraPrefsFirefox: { 'webgl.force-enabled': true, 'intl.accept_languages': 'en-GB' },
 			defaultViewport: { width: 1280, height: 800 },

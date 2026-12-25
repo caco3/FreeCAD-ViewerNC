@@ -59,7 +59,7 @@ jobs:
           - name: Server-side encryption
             command: ENCRYPTION=1 tests/integration/run.sh
           - name: Firefox
-            command: BROWSER=firefox tests/integration/run.sh
+            command: BROWSER=firefox HEADFUL=1 xvfb-run -a tests/integration/run.sh
           - name: Upgrade from 0.1.0
             command: tests/integration/upgrade.sh
     steps:
@@ -76,3 +76,9 @@ jobs:
         run: tools/fetch-lib.sh
       - run: npm ci
       - run: ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: integration-results-${{ strategy.job-index }}
+          path: tests/integration/results/
+          if-no-files-found: ignore

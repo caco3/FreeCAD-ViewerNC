@@ -26,13 +26,15 @@ The same viewer as a web page, without Nextcloud: [CAD Viewer 3D (web)](https://
 - Orbit with the left mouse button, pan with the right, zoom with the wheel; standard views, fit, edges, wireframe.
   Click an object to select it in the tree.
 - The **object tree** follows the FreeCAD document (groups, App::Part) and uses its colours, transparency and visibility.
-  Click its box to go from shown to see-through to hidden; a PartDesign body shows its tip. Objects that are hidden in FreeCAD are only converted when you switch them on.
+  A PartDesign body shows its tip. Objects that are hidden in FreeCAD are only converted when you switch them on.
+- A click on an object's box in the tree goes from solid to see-through to hidden; objects that are transparent in the file start as see-through. This changes only the view, not the file.
 - Everything happens **in your browser**: the server only delivers the file. FreeCAD is not needed, and the model is not
   recomputed: you see the geometry as it was saved. Files saved without the FreeCAD GUI have no visibility information:
   the objects that no other object uses are shown.
 - Sketches, meshes, image planes, texts and dimensions are shown too.
-- **STEP** files show their assembly structure, names and colours. They are converted in one piece, so a large one takes
+- **STEP** files show their assembly structure, names and colours, but not the colour of single faces. They are converted in one piece, so a large one takes
   a while before anything appears (at most ten minutes). **STL** files are a single mesh without colour.
+  STL and 3MF files have lines where the surface folds, up to a million triangles per file.
   Neither holds a preview picture: they keep the generic icon.
 - **3MF** files show their parts with names, units and colours. Files of Bambu Studio and OrcaSlicer also show the
   filament colour of each part; painted triangles are not shown.
@@ -42,7 +44,8 @@ The same viewer as a web page, without Nextcloud: [CAD Viewer 3D (web)](https://
 - Files over 50 MB (20 MB on touch devices) are loaded only after you confirm.
 - The file list shows the picture that FreeCAD stored in the file (`thumbnails/Thumbnail.png`); files without one keep the generic icon.
 - The colours follow your Nextcloud theme (light, dark, custom colours).
-- What was converted is kept in the browser, so a file opens much faster the next time (it is still downloaded). Needs HTTPS.
+- Files and what was made from them are kept in the browser: an unchanged file opens much faster the next time and is not
+  downloaded again. See [Settings](#settings). Needs HTTPS.
 
 Links into other FreeCAD files (assemblies) are followed when those files are in the same folder structure as in FreeCAD.
 On a public link to a single file they are not available: share the folder instead.
@@ -71,7 +74,6 @@ Performance
 - [ ] Faster first load of large files (12 MB take about 23 s): in [fcstd-js](https://github.com/caco3/fcstd-js#to-do).
 
 ## Install
-
 
 Nextcloud 33–35 (the Viewer app, shipped with Nextcloud, must be enabled). Download `cadviewer3d-<version>.tar.gz` from the releases,
 unpack it into `apps/` (or `custom_apps/`) and enable *CAD Viewer 3D* under *Apps*, or `php occ app:enable cadviewer3d`.

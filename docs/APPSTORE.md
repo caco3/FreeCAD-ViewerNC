@@ -12,8 +12,8 @@ Steps 0–3 are done once by the maintainer; after that every release is publish
 - `SECURITY.md` for private vulnerability reports.
 - Release archive `cadviewer3d-<version>.tar.gz` with a single top-level folder `cadviewer3d/` (`tools/package.sh`),
   without `.git`, `node_modules`, sources or tests.
-- The app stores no settings and creates no tables; the only change outside the app folder is its entry in
-  `config/mimetypemapping.json` (the file type of `.FCStd`), which the uninstall repair step
+- The app creates no tables; it stores only the administrator's settings (app config). The only change outside the app
+  folder is its entries in `config/mimetypemapping.json`, which the uninstall repair step
   (`OCA\CADViewer3D\Migration\UnregisterMimeType`) removes, as the App Store rules require.
 - The licence texts of the bundled libraries (OpenCASCADE, occt-import-js, three.js, JSZip) are in `licenses/`.
 - The name does not contain "Nextcloud" (App Store rule).
@@ -21,8 +21,8 @@ Steps 0–3 are done once by the maintainer; after that every release is publish
 
 ## 0. Name (once, before the first submission)
 
-The app name and ID contain "FCStd", the file extension of FreeCAD, and "NC" for Nextcloud. The FreeCAD project is not
-involved; the README and the App Store description say so. The App ID cannot be changed after registration.
+The app is called *CAD Viewer 3D*, ID `cadviewer3d`. The App ID cannot be changed after registration. The FreeCAD project
+is not involved; the README and the App Store description say so.
 
 ## 1. Certificate (once)
 

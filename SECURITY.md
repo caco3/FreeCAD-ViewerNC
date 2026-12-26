@@ -12,12 +12,25 @@
   `wasm-unsafe-eval` is added.
 - FreeCAD files can hold Python (macros, `Part::FeaturePython`), but this app never runs it: it reads only the XML of the
   document and the BREP geometry. Names and labels from the file are inserted as text, never as HTML.
-- The app stores nothing: no settings, no database tables, no user data. The only thing it writes is its entry in
-  `config/mimetypemapping.json` (the file type of `.FCStd`), which is removed again when the app is uninstalled.
+- On the server the app stores only the administrator's settings (app config: which file types open, whether the browser
+  may keep files). It creates no database tables and stores no user data. Outside that it writes its entries in
+  `config/mimetypemapping.json`, which are removed again when the app is uninstalled.
 
 - A document can link to other documents. The browser downloads them with the viewer's own rights and accepts only
   `.FCStd` files below the same DAV root (the user's files, or the public share); absolute paths and `..` are refused.
   What it reads is only shown to that viewer, not sent anywhere.
+
+## What the browser keeps
+
+With "Keep cached models in the browser" on (the default) and HTTPS, the opened files (Cache API) and the geometry made
+from them (IndexedDB) stay in the user's browser, **unencrypted**. This includes files opened through a public share link.
+
+- The server is asked before a kept file is shown, with the user's rights: a file that was changed, deleted or unshared
+  is not shown from the browser's copy.
+- The app deletes both when the browser shows the login page: after logging out or when the session has expired.
+  (Nextcloud itself asks browsers to clear their storage at logout, but not Chrome.)
+- **Closing the browser without logging out keeps them.** Whoever can use that browser profile can read them with the
+  developer tools. For confidential files on shared computers, switch the setting off.
 
 ## What this does not protect against
 

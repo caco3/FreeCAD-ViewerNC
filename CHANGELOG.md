@@ -4,6 +4,13 @@ All notable changes to CAD Viewer 3D. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## 0.7.1 – 2026-12-26
+
+### Fixed
+
+- Objects that are transparent in the file start as see-through in the object tree, keep that transparency in this state,
+  and are solid when shown as solid.
+
 ## 0.7.0 – 2026-12-25
 
 ### Added
